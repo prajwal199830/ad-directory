@@ -1,1157 +1,299 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta charset="UTF-8">
+<title>AdTech Tools | VAST Tag Tester, Web Ad Tag Tester & HTML CSS JS Runner | PubsRate</title>
+<meta name="description" content="Free AdTech tools for publishers, AdOps teams and developers. Test VAST video ad tags, web advertising tags and run HTML CSS JavaScript code online with live preview.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pubsrate.com/tools/">
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AdTech Tools | VAST Tag Tester, Web Ad Tag Tester & HTML CSS JS Runner | PubsRate">
+<meta property="og:description" content="Free AdTech testing tools for VAST video advertising tags, web advertising tags and HTML CSS JS code.">
+<meta property="og:url" content="https://pubsrate.com/tools/">
+<meta property="og:site_name" content="PubsRate">
 
-    <!-- =========================
-         SEO
-    ========================== -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AdTech Tools | VAST, Web Ad Tag & HTML Runner | PubsRate">
+<meta name="twitter:description" content="Free tools for testing VAST video ad tags, web advertising tags and running HTML CSS JS code.">
 
-    <title>
-        AdTech Tools | VAST Tag Tester & Web Ad Tag Tester | PubsRate
-    </title>
-
-    <meta
-        name="description"
-        content="Free AdTech tools for publishers, AdOps teams and developers. Test VAST video ad tags and web advertising tags, validate implementations and troubleshoot common ad tag issues."
-    >
-
-    <meta
-        name="robots"
-        content="index, follow"
-    >
-
-    <link
-        rel="canonical"
-        href="https://pubsrate.com/tools/"
-    >
-
-
-    <!-- =========================
-         OPEN GRAPH
-    ========================== -->
-
-    <meta
-        property="og:type"
-        content="website"
-    >
-
-    <meta
-        property="og:title"
-        content="AdTech Tools | VAST Tag Tester & Web Ad Tag Tester | PubsRate"
-    >
-
-    <meta
-        property="og:description"
-        content="Free AdTech testing tools for VAST video advertising tags and web advertising tags."
-    >
-
-    <meta
-        property="og:url"
-        content="https://pubsrate.com/tools/"
-    >
-
-    <meta
-        property="og:site_name"
-        content="PubsRate"
-    >
-
-
-    <!-- =========================
-         TWITTER / X
-    ========================== -->
-
-    <meta
-        name="twitter:card"
-        content="summary"
-    >
-
-    <meta
-        name="twitter:title"
-        content="AdTech Tools | VAST & Web Ad Tag Testing | PubsRate"
-    >
-
-    <meta
-        name="twitter:description"
-        content="Free tools for testing VAST video ad tags and web advertising tags."
-    >
-
-
-    <!-- =========================
-         STRUCTURED DATA
-    ========================== -->
-
-    <script type="application/ld+json">
-
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-        "@context": "https://schema.org",
-        "@graph": [
-
-            {
-                "@type": "WebSite",
-                "@id": "https://pubsrate.com/#website",
-                "url": "https://pubsrate.com/",
-                "name": "PubsRate",
-                "description": "Publisher, advertising and AdTech resources, tools and community.",
-                "publisher": {
-                    "@type": "Organization",
-                    "name": "PubsRate",
-                    "url": "https://pubsrate.com/"
-                }
-            },
-
-            {
-                "@type": "CollectionPage",
-                "@id": "https://pubsrate.com/tools/#webpage",
-                "url": "https://pubsrate.com/tools/",
-                "name": "AdTech Tools | VAST Tag Tester & Web Ad Tag Tester",
-                "description": "Free AdTech tools for testing VAST video advertising tags and web advertising tags.",
-                "isPartOf": {
-                    "@id": "https://pubsrate.com/#website"
-                },
-                "about": [
-                    {
-                        "@type": "Thing",
-                        "name": "AdTech"
-                    },
-                    {
-                        "@type": "Thing",
-                        "name": "Digital Advertising"
-                    },
-                    {
-                        "@type": "Thing",
-                        "name": "VAST"
-                    },
-                    {
-                        "@type": "Thing",
-                        "name": "Advertising Tags"
-                    }
-                ]
-            },
-
-            {
-                "@type": "ItemList",
-                "name": "PubsRate AdTech Tools",
-                "itemListElement": [
-
-                    {
-                        "@type": "ListItem",
-                        "position": 1,
-                        "name": "Web Ad Tag Tester",
-                        "url": "https://pubsrate.com/tools/web-ad-tag-tester.html"
-                    },
-
-                    {
-                        "@type": "ListItem",
-                        "position": 2,
-                        "name": "Video / VAST Tag Tester",
-                        "url": "https://pubsrate.com/tools/vast-tag-tester.html"
-                    },
-
-                    {
-                        "@type": "ListItem",
-                        "position": 3,
-                        "name": "Ad Request URL Decoder",
-                        "url": "https://pubsrate.com/tools/ad-request-url-decoder.html"
-                    },
-
-                    {
-                        "@type": "ListItem",
-                        "position": 4,
-                        "name": "VMAP Validator",
-                        "url": "https://pubsrate.com/tools/vmap-validator.html"
-                    },
-
-                    {
-                        "@type": "ListItem",
-                        "position": 5,
-                        "name": "Prebid.js Configuration Checker",
-                        "url": "https://pubsrate.com/tools/prebid-config-checker.html"
-                    }
-
-                ]
-            }
-
-        ]
+      "@type": "WebSite",
+      "@id": "https://pubsrate.com/#website",
+      "url": "https://pubsrate.com/",
+      "name": "PubsRate",
+      "description": "Publisher, advertising and AdTech resources, tools and community.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "PubsRate",
+        "url": "https://pubsrate.com/"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://pubsrate.com/tools/#webpage",
+      "url": "https://pubsrate.com/tools/",
+      "name": "AdTech Tools | VAST Tag Tester, Web Ad Tag Tester & HTML CSS JS Runner",
+      "description": "Free AdTech tools for testing VAST video advertising tags, web advertising tags and running HTML CSS JS code.",
+      "isPartOf": { "@id": "https://pubsrate.com/#website" },
+      "about": [
+        { "@type": "Thing", "name": "AdTech" },
+        { "@type": "Thing", "name": "Digital Advertising" },
+        { "@type": "Thing", "name": "VAST" },
+        { "@type": "Thing", "name": "Advertising Tags" },
+        { "@type": "Thing", "name": "HTML CSS JavaScript" }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "PubsRate AdTech Tools",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Web Ad Tag Tester",
+          "url": "https://pubsrate.com/tools/web-ad-tag-tester.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Video / VAST Tag Tester",
+          "url": "https://pubsrate.com/tools/vast-tag-tester.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Ad Request URL Decoder",
+          "url": "https://pubsrate.com/tools/ad-request-url-decoder.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "VMAP Validator",
+          "url": "https://pubsrate.com/tools/vmap-validator.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "Prebid.js Configuration Checker",
+          "url": "https://pubsrate.com/tools/prebid-config-checker.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "HTML CSS JS Runner",
+          "url": "https://pubsrate.com/tools/html-css-js-runner.html"
+        }
+      ]
     }
-
-    </script>
-
-
-    <style>
-
-        * {
-            box-sizing: border-box;
-        }
-
-
-        body {
-            margin: 0;
-
-            font-family:
-                Arial,
-                Helvetica,
-                sans-serif;
-
-            background: #f5f7fb;
-
-            color: #1f2937;
-        }
-
-
-        /* =========================
-           HEADER
-        ========================== */
-
-        header {
-            background: #111827;
-
-            color: white;
-
-            padding: 18px 20px;
-        }
-
-
-        .header-container {
-            max-width: 1150px;
-
-            margin: auto;
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-        }
-
-
-        .logo {
-            font-size: 27px;
-
-            font-weight: bold;
-        }
-
-
-        .logo span {
-            color: #38bdf8;
-        }
-
-
-        nav a {
-            color: white;
-
-            text-decoration: none;
-
-            margin-left: 25px;
-
-            font-size: 15px;
-        }
-
-
-        nav a:hover {
-            color: #38bdf8;
-        }
-
-
-        /* =========================
-           MAIN
-        ========================== */
-
-        .container {
-            max-width: 1100px;
-
-            margin: auto;
-
-            padding: 50px 20px;
-        }
-
-
-        /* =========================
-           HERO
-        ========================== */
-
-        .hero {
-            background: white;
-
-            padding: 50px 40px;
-
-            border-radius: 18px;
-
-            text-align: center;
-
-            box-shadow:
-                0 4px 15px rgba(0,0,0,0.06);
-
-            margin-bottom: 40px;
-        }
-
-
-        .hero h1 {
-            font-size: 42px;
-
-            margin:
-                0 0 15px;
-        }
-
-
-        .hero p {
-            max-width: 760px;
-
-            margin: auto;
-
-            color: #64748b;
-
-            font-size: 18px;
-
-            line-height: 1.7;
-        }
-
-
-        /* =========================
-           TOOLS GRID
-        ========================== */
-
-        .tools-grid {
-            display: grid;
-
-            grid-template-columns:
-                repeat(2, 1fr);
-
-            gap: 25px;
-
-            margin-bottom: 45px;
-        }
-
-
-        /* =========================
-           TOOL CARD
-        ========================== */
-
-        .tool-card {
-            background: white;
-
-            padding: 35px;
-
-            border-radius: 16px;
-
-            box-shadow:
-                0 4px 15px rgba(0,0,0,0.06);
-
-            border: 1px solid #e5e7eb;
-
-            transition:
-                transform 0.2s,
-                box-shadow 0.2s;
-        }
-
-
-        .tool-card:hover {
-            transform:
-                translateY(-5px);
-
-            box-shadow:
-                0 8px 22px rgba(0,0,0,0.09);
-        }
-
-
-        /* =========================
-           TOOL ICON
-        ========================== */
-
-        .tool-icon {
-            width: 65px;
-
-            height: 65px;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            border-radius: 14px;
-
-            background: #eff6ff;
-
-            font-size: 32px;
-
-            margin-bottom: 20px;
-        }
-
-
-        /* =========================
-           TOOL TITLE
-        ========================== */
-
-        .tool-card h2 {
-            margin:
-                0 0 12px;
-
-            font-size: 24px;
-        }
-
-
-        /* =========================
-           TOOL DESCRIPTION
-        ========================== */
-
-        .tool-card p {
-            color: #64748b;
-
-            line-height: 1.7;
-
-            min-height: 105px;
-        }
-
-
-        /* =========================
-           FEATURES
-        ========================== */
-
-        .features {
-            list-style: none;
-
-            padding: 0;
-
-            margin: 20px 0;
-        }
-
-
-        .features li {
-            margin-bottom: 10px;
-
-            font-size: 14px;
-
-            color: #475569;
-        }
-
-
-        /* =========================
-           BUTTON
-        ========================== */
-
-        .tool-button {
-            display: inline-block;
-
-            margin-top: 10px;
-
-            background: #2563eb;
-
-            color: white;
-
-            padding: 12px 20px;
-
-            border-radius: 8px;
-
-            text-decoration: none;
-
-            font-weight: bold;
-        }
-
-
-        .tool-button:hover {
-            background: #1d4ed8;
-        }
-
-
-        /* =========================
-           SEO CONTENT
-        ========================== */
-
-        .seo-content {
-            background: white;
-
-            margin-top: 10px;
-
-            padding: 40px;
-
-            border-radius: 16px;
-
-            border: 1px solid #e5e7eb;
-
-            box-shadow:
-                0 4px 15px rgba(0,0,0,0.05);
-        }
-
-
-        .seo-content h2 {
-            margin:
-                0 0 12px;
-
-            font-size: 25px;
-
-            color: #111827;
-        }
-
-
-        .seo-content h2:not(:first-child) {
-            margin-top: 35px;
-        }
-
-
-        .seo-content p {
-            color: #64748b;
-
-            line-height: 1.8;
-
-            font-size: 16px;
-
-            margin:
-                0 0 15px;
-        }
-
-
-        .seo-content a {
-            color: #2563eb;
-
-            font-weight: 700;
-
-            text-decoration: none;
-        }
-
-
-        .seo-content a:hover {
-            text-decoration: underline;
-        }
-
-
-        /* =========================
-           FOOTER
-        ========================== */
-
-        footer {
-            text-align: center;
-
-            padding: 50px 20px;
-
-            color: #64748b;
-        }
-
-
-        /* =========================
-           MOBILE
-        ========================== */
-
-        @media (max-width: 750px) {
-
-            .header-container {
-                flex-direction: column;
-
-                gap: 15px;
-            }
-
-
-            nav a {
-                margin:
-                    0 8px;
-            }
-
-
-            .container {
-                padding:
-                    30px 15px;
-            }
-
-
-            .hero {
-                padding:
-                    35px 25px;
-            }
-
-
-            .hero h1 {
-                font-size: 34px;
-            }
-
-
-            .hero p {
-                font-size: 16px;
-            }
-
-
-            .tools-grid {
-                grid-template-columns: 1fr;
-
-                gap: 20px;
-            }
-
-
-            .tool-card {
-                padding: 28px;
-            }
-
-
-            .tool-card p {
-                min-height: auto;
-            }
-
-
-            .seo-content {
-                padding: 25px;
-            }
-
-
-            .seo-content h2 {
-                font-size: 22px;
-            }
-
-        }
-
-    </style>
-
+  ]
+}
+</script>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f5f7fb;color:#1f2937}
+header{background:#111827;color:#fff;padding:18px 20px}
+.header-container{max-width:1150px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:27px;font-weight:bold}
+.logo span{color:#38bdf8}
+nav a{color:#fff;text-decoration:none;margin-left:25px;font-size:15px}
+nav a:hover{color:#38bdf8}
+.container{max-width:1100px;margin:auto;padding:50px 20px}
+.hero{background:#fff;padding:50px 40px;border-radius:18px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,.06);margin-bottom:40px}
+.hero h1{font-size:42px;margin:0 0 15px}
+.hero p{max-width:760px;margin:auto;color:#64748b;font-size:18px;line-height:1.7}
+.tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px;margin-bottom:45px}
+.tool-card{background:#fff;padding:35px;border-radius:16px;box-shadow:0 4px 15px rgba(0,0,0,.06);border:1px solid #e5e7eb;transition:transform .2s,box-shadow .2s}
+.tool-card:hover{transform:translateY(-5px);box-shadow:0 8px 22px rgba(0,0,0,.09)}
+.tool-icon{width:65px;height:65px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#eff6ff;font-size:32px;margin-bottom:20px}
+.tool-card h2{margin:0 0 12px;font-size:24px}
+.tool-card p{color:#64748b;line-height:1.7;min-height:105px}
+.features{list-style:none;padding:0;margin:20px 0}
+.features li{margin-bottom:10px;font-size:14px;color:#475569}
+.tool-button{display:inline-block;margin-top:10px;background:#2563eb;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold}
+.tool-button:hover{background:#1d4ed8}
+.seo-content{background:#fff;margin-top:10px;padding:40px;border-radius:16px;border:1px solid #e5e7eb;box-shadow:0 4px 15px rgba(0,0,0,.05)}
+.seo-content h2{margin:0 0 12px;font-size:25px;color:#111827}
+.seo-content h2:not(:first-child){margin-top:35px}
+.seo-content p{color:#64748b;line-height:1.8;font-size:16px;margin:0 0 15px}
+.seo-content a{color:#2563eb;font-weight:700;text-decoration:none}
+.seo-content a:hover{text-decoration:underline}
+footer{text-align:center;padding:50px 20px;color:#64748b}
+@media(max-width:750px){
+.header-container{flex-direction:column;gap:15px}
+nav a{margin:0 8px}
+.container{padding:30px 15px}
+.hero{padding:35px 25px}
+.hero h1{font-size:34px}
+.hero p{font-size:16px}
+.tools-grid{grid-template-columns:1fr;gap:20px}
+.tool-card{padding:28px}
+.tool-card p{min-height:auto}
+.seo-content{padding:25px}
+.seo-content h2{font-size:22px}
+}
+</style>
 </head>
-
-
 <body>
 
-
-<!-- =========================
-     HEADER
-========================= -->
-
 <header>
-
-    <div class="header-container">
-
-        <div class="logo">
-            Pubs<span>Rate</span>
-        </div>
-
-
-        <nav>
-
-            <a href="../index.html">
-                Home
-            </a>
-
-            <a href="../publishers/">
-                Publishers and Content Owners
-            </a>
-
-            <a href="../advertising/">
-                Advertising
-            </a>
-
-            <a href="../tools/">
-                Tools
-            </a>
-            <a href="../community/">
-                Community
-            </a>
-
-        </nav>
-
-    </div>
-
+<div class="header-container">
+<div class="logo">Pubs<span>Rate</span></div>
+<nav>
+<a href="../index.html">Home</a>
+<a href="../publishers/">Publishers and Content Owners</a>
+<a href="../advertising/">Advertising</a>
+<a href="../tools/">Tools</a>
+<a href="../community/">Community</a>
+</nav>
+</div>
 </header>
-
-
 
 <main class="container">
 
-
-<!-- =========================
-     HERO
-========================= -->
-
 <section class="hero">
-
-    <h1>
-        🛠️ AdTech Tools for Publishers & AdOps
-    </h1>
-
-    <p>
-        Free tools for testing, validating and troubleshooting
-        advertising implementations across web and video.
-        Test VAST video ad tags and web advertising tags
-        with practical tools built for publishers, AdOps teams,
-        developers and AdTech professionals.
-    </p>
-
+<h1>🛠 AdTech Tools for Publishers &amp; AdOps</h1>
+<p>Free tools for testing, validating and troubleshooting advertising implementations across web and video. Test VAST video ad tags, web advertising tags and run HTML CSS JS code with practical tools built for publishers, AdOps teams, developers and AdTech professionals.</p>
 </section>
-
-
-
-<!-- =========================
-     TOOLS
-========================= -->
 
 <section class="tools-grid">
 
-
-    <!-- =====================
-         WEB TAG TESTER
-    ====================== -->
-
-    <article class="tool-card">
-
-        <div class="tool-icon">
-            🌐
-        </div>
-
-
-        <h2>
-            Web Ad Tag Tester
-        </h2>
-
-
-        <p>
-            Analyze Google Publisher Tag (GPT)
-            implementations and identify common
-            configuration issues in web advertising.
-        </p>
-
-
-        <ul class="features">
-
-            <li>
-                ✅ GPT library detection
-            </li>
-
-            <li>
-                ✅ GAM ad-unit detection
-            </li>
-
-            <li>
-                ✅ Ad size detection
-            </li>
-
-            <li>
-                ✅ Slot ID validation
-            </li>
-
-            <li>
-                ✅ Targeting detection
-            </li>
-
-            <li>
-                ✅ GPT configuration checks
-            </li>
-
-        </ul>
-
-
-        <a
-            class="tool-button"
-            href="web-ad-tag-tester.html">
-
-            Test Web Ad Tag →
-
-        </a>
-
-    </article>
-
-
-
-    <!-- =====================
-         VAST TESTER
-    ====================== -->
-
-    <article class="tool-card">
-
-        <div class="tool-icon">
-            🎥
-        </div>
-
-
-        <h2>
-            Video / VAST Tag Tester
-        </h2>
-
-
-        <p>
-            Validate VAST video advertising tags,
-            inspect creatives and test compatible
-            video media files using the PubsRate
-            VAST player.
-        </p>
-
-
-        <ul class="features">
-
-            <li>
-                ✅ VAST version detection
-            </li>
-
-            <li>
-                ✅ Impression validation
-            </li>
-
-            <li>
-                ✅ Creative detection
-            </li>
-
-            <li>
-                ✅ Media file detection
-            </li>
-
-            <li>
-                ✅ Tracking event detection
-            </li>
-
-            <li>
-                ✅ Video playback testing
-            </li>
-
-        </ul>
-
-
-        <a
-            class="tool-button"
-            href="vast-tag-tester.html">
-
-            Test VAST Tag →
-
-        </a>
-
-    </article>
-
-
-
-    <!-- =====================
-         AD REQUEST URL DECODER
-    ====================== -->
-
-    <article class="tool-card">
-
-        <div class="tool-icon">
-            🔍
-        </div>
-
-
-        <h2>
-            Ad Request URL Decoder
-        </h2>
-
-
-        <p>
-            Decode and inspect advertising request URLs
-            to understand parameters, targeting values,
-            ad units and other information passed in an
-            ad request.
-        </p>
-
-
-        <ul class="features">
-
-            <li>
-                ✅ Decode URL parameters
-            </li>
-
-            <li>
-                ✅ Inspect query parameters
-            </li>
-
-            <li>
-                ✅ Identify ad-related values
-            </li>
-
-            <li>
-                ✅ View decoded parameters
-            </li>
-
-            <li>
-                ✅ Copy decoded results
-            </li>
-
-        </ul>
-
-
-        <a
-            class="tool-button"
-            href="ad-request-url-decoder.html">
-
-            Decode Ad Request →
-
-        </a>
-
-    </article>
-
-
-
-    <!-- =====================
-         VMAP VALIDATOR
-    ====================== -->
-
-    <article class="tool-card">
-
-        <div class="tool-icon">
-            📋
-        </div>
-
-
-        <h2>
-            VMAP Validator
-        </h2>
-
-
-        <p>
-            Validate VMAP video advertising documents
-            and inspect ad break structures, VAST
-            references and common VMAP configuration
-            issues.
-        </p>
-
-
-        <ul class="features">
-
-            <li>
-                ✅ VMAP structure validation
-            </li>
-
-            <li>
-                ✅ Ad break detection
-            </li>
-
-            <li>
-                ✅ VAST reference inspection
-            </li>
-
-            <li>
-                ✅ Break timing analysis
-            </li>
-
-            <li>
-                ✅ Validation error detection
-            </li>
-
-        </ul>
-
-
-        <a
-            class="tool-button"
-            href="vmattag.html">
-
-            Validate VMAP →
-
-        </a>
-
-    </article>
-
-
-
-    <!-- =====================
-         PREBID CONFIG CHECKER
-    ====================== -->
-
-    <article class="tool-card">
-
-        <div class="tool-icon">
-            ⚙️
-        </div>
-
-
-        <h2>
-            Prebid.js Configuration Checker
-        </h2>
-
-
-        <p>
-            Inspect Prebid.js configuration and identify
-            common setup issues in header bidding
-            implementations.
-        </p>
-
-
-        <ul class="features">
-
-            <li>
-                ✅ Inspect Prebid configuration
-            </li>
-
-            <li>
-                ✅ Analyze bidder settings
-            </li>
-
-            <li>
-                ✅ Check ad unit configuration
-            </li>
-
-            <li>
-                ✅ Inspect media types
-            </li>
-
-            <li>
-                ✅ Identify configuration issues
-            </li>
-
-        </ul>
-
-
-        <a
-            class="tool-button"
-            href="prebid-configuration-checker.html">
-
-            Check Prebid Config →
-
-        </a>
-
-    </article>
-
+<article class="tool-card">
+<div class="tool-icon">🌐</div>
+<h2>Web Ad Tag Tester</h2>
+<p>Analyze Google Publisher Tag (GPT) implementations and identify common configuration issues in web advertising.</p>
+<ul class="features">
+<li>✅ GPT library detection</li>
+<li>✅ GAM ad-unit detection</li>
+<li>✅ Ad size detection</li>
+<li>✅ Slot ID validation</li>
+<li>✅ Targeting detection</li>
+<li>✅ GPT configuration checks</li>
+</ul>
+<a class="tool-button" href="web-ad-tag-tester.html">Test Web Ad Tag →</a>
+</article>
+
+<article class="tool-card">
+<div class="tool-icon">🎥</div>
+<h2>Video / VAST Tag Tester</h2>
+<p>Validate VAST video advertising tags, inspect creatives and test compatible video media files using the PubsRate VAST player.</p>
+<ul class="features">
+<li>✅ VAST version detection</li>
+<li>✅ Impression validation</li>
+<li>✅ Creative detection</li>
+<li>✅ Media file detection</li>
+<li>✅ Tracking event detection</li>
+<li>✅ Video playback testing</li>
+</ul>
+<a class="tool-button" href="vast-tag-tester.html">Test VAST Tag →</a>
+</article>
+
+<article class="tool-card">
+<div class="tool-icon">🔍</div>
+<h2>Ad Request URL Decoder</h2>
+<p>Decode and inspect advertising request URLs to understand parameters, targeting values, ad units and other information passed in an ad request.</p>
+<ul class="features">
+<li>✅ Decode URL parameters</li>
+<li>✅ Inspect query parameters</li>
+<li>✅ Identify ad-related values</li>
+<li>✅ View decoded parameters</li>
+<li>✅ Copy decoded results</li>
+</ul>
+<a class="tool-button" href="ad-request-url-decoder.html">Decode Ad Request →</a>
+</article>
+
+<article class="tool-card">
+<div class="tool-icon">📋</div>
+<h2>VMAP Validator</h2>
+<p>Validate VMAP video advertising documents and inspect ad break structures, VAST references and common VMAP configuration issues.</p>
+<ul class="features">
+<li>✅ VMAP structure validation</li>
+<li>✅ Ad break detection</li>
+<li>✅ VAST reference inspection</li>
+<li>✅ Break timing analysis</li>
+<li>✅ Validation error detection</li>
+</ul>
+<a class="tool-button" href="vmattag.html">Validate VMAP →</a>
+</article>
+
+<article class="tool-card">
+<div class="tool-icon">⚙</div>
+<h2>Prebid.js Configuration Checker</h2>
+<p>Inspect Prebid.js configuration and identify common setup issues in header bidding implementations.</p>
+<ul class="features">
+<li>✅ Inspect Prebid configuration</li>
+<li>✅ Analyze bidder settings</li>
+<li>✅ Check ad unit configuration</li>
+<li>✅ Inspect media types</li>
+<li>✅ Identify configuration issues</li>
+</ul>
+<a class="tool-button" href="prebid-configuration-checker.html">Check Prebid Config →</a>
+</article>
+
+<article class="tool-card">
+<div class="tool-icon">💻</div>
+<h2>HTML CSS JS Runner</h2>
+<p>Write and run HTML, CSS and JavaScript code online with live preview. Test ad tags, GPT code, Prebid code and custom publisher implementations instantly.</p>
+<ul class="features">
+<li>✅ HTML, CSS and JS tabs</li>
+<li>✅ Live preview with Auto Run</li>
+<li>✅ Console log and error output</li>
+<li>✅ Hide console for full viewport</li>
+<li>✅ Full preview mode</li>
+<li>✅ Download as single HTML file</li>
+</ul>
+<a class="tool-button" href="html-css-js-runner.html">Run HTML CSS JS →</a>
+</article>
 
 </section>
-
-
-
-<!-- =========================
-     SEO / DESCRIPTION
-========================= -->
 
 <section class="seo-content">
 
-    <h2>
-        Free AdTech Testing Tools
-    </h2>
+<h2>Free AdTech Testing Tools</h2>
+<p>PubsRate provides practical advertising technology tools for publishers, AdOps professionals, developers and advertising teams. Use these tools to inspect advertising implementations and troubleshoot common issues with web and video advertising.</p>
 
-    <p>
-        PubsRate provides practical advertising technology
-        tools for publishers, AdOps professionals, developers
-        and advertising teams. Use these tools to inspect
-        advertising implementations and troubleshoot common
-        issues with web and video advertising.
-    </p>
+<h2>VAST Tag Testing</h2>
+<p>The PubsRate VAST Tag Tester helps you inspect and validate VAST video advertising tags. You can check VAST versions, impressions, creatives, media files and tracking events before deploying a video ad tag.</p>
+<p><a href="vast-tag-tester.html">Test a VAST ad tag →</a></p>
 
+<h2>Web Ad Tag Testing</h2>
+<p>The Web Ad Tag Tester is designed to help inspect Google Publisher Tag implementations and common web advertising configurations. Use it to identify ad units, sizes, slot IDs, targeting information and other GPT configuration details.</p>
+<p><a href="web-ad-tag-tester.html">Test a web ad tag →</a></p>
 
-    <h2>
-        VAST Tag Testing
-    </h2>
+<h2>Ad Request URL Analysis</h2>
+<p>Advertising request URLs can contain important information about ad units, targeting, inventory, sizes and other parameters. The PubsRate Ad Request URL Decoder makes it easier to decode and inspect these parameters in a readable format.</p>
+<p><a href="ad-request-url-decoder.html">Decode an ad request URL →</a></p>
 
-    <p>
-        The PubsRate VAST Tag Tester helps you inspect and
-        validate VAST video advertising tags. You can check
-        VAST versions, impressions, creatives, media files
-        and tracking events before deploying a video ad tag.
-    </p>
+<h2>VMAP Validation</h2>
+<p>VMAP is used to describe advertising break schedules for video content. The PubsRate VMAP Validator helps inspect VMAP documents, ad breaks, timing information and VAST references.</p>
+<p><a href="vmattag.html">Validate a VMAP document →</a></p>
 
-    <p>
-        <a href="vast-tag-tester.html">
-            Test a VAST ad tag →
-        </a>
-    </p>
+<h2>Prebid.js Configuration</h2>
+<p>Prebid.js is widely used for header bidding implementations. The PubsRate Prebid.js Configuration Checker helps publishers and AdOps professionals inspect configuration settings, ad units, bidders and media types.</p>
+<p><a href="prebid-configuration-checker.html">Check Prebid.js configuration →</a></p>
 
+<h2>HTML CSS JS Runner</h2>
+<p>The PubsRate HTML CSS JS Runner lets you write and test HTML, CSS and JavaScript code directly in your browser. Publishers and AdOps teams can use it to test GPT ad tags, Prebid implementations, custom ad code and landing page changes with live preview and console output, without uploading files to a server.</p>
+<p><a href="html-css-js-runner.html">Run HTML CSS JS code →</a></p>
 
-    <h2>
-        Web Ad Tag Testing
-    </h2>
+<h2>Who Are These Tools For?</h2>
+<p>These tools are useful for publishers, AdOps teams, advertising operations specialists, web developers, video engineers and AdTech professionals working with digital advertising implementations.</p>
 
-    <p>
-        The Web Ad Tag Tester is designed to help inspect
-        Google Publisher Tag implementations and common
-        web advertising configurations. Use it to identify
-        ad units, sizes, slot IDs, targeting information and
-        other GPT configuration details.
-    </p>
-
-    <p>
-        <a href="web-ad-tag-tester.html">
-            Test a web ad tag →
-        </a>
-    </p>
-
-
-    <h2>
-        Ad Request URL Analysis
-    </h2>
-
-    <p>
-        Advertising request URLs can contain important
-        information about ad units, targeting, inventory,
-        sizes and other parameters. The PubsRate Ad Request
-        URL Decoder makes it easier to decode and inspect
-        these parameters in a readable format.
-    </p>
-
-    <p>
-        <a href="ad-request-url-decoder.html">
-            Decode an ad request URL →
-        </a>
-    </p>
-
-
-    <h2>
-        VMAP Validation
-    </h2>
-
-    <p>
-        VMAP is used to describe advertising break schedules
-        for video content. The PubsRate VMAP Validator helps
-        inspect VMAP documents, ad breaks, timing information
-        and VAST references.
-    </p>
-
-    <p>
-        <a href="vmattag.html">
-            Validate a VMAP document →
-        </a>
-    </p>
-
-
-    <h2>
-        Prebid.js Configuration
-    </h2>
-
-    <p>
-        Prebid.js is widely used for header bidding
-        implementations. The PubsRate Prebid.js Configuration
-        Checker helps publishers and AdOps professionals
-        inspect configuration settings, ad units, bidders
-        and media types.
-    </p>
-
-    <p>
-        <a href="prebid-configuration-checker.html">
-            Check Prebid.js configuration →
-        </a>
-    </p>
-
-
-    <h2>
-        Who Are These Tools For?
-    </h2>
-
-    <p>
-        These tools are useful for publishers, AdOps teams,
-        advertising operations specialists, web developers,
-        video engineers and AdTech professionals working with
-        digital advertising implementations.
-    </p>
-
-
-    <h2>
-        More AdTech Resources
-    </h2>
-
-    <p>
-        Learn more about digital advertising, publisher
-        monetization, VAST, programmatic advertising and
-        other AdTech concepts through the
-        <a href="../advertising/">
-            PubsRate Advertising resources
-        </a>.
-    </p>
+<h2>More AdTech Resources</h2>
+<p>Learn more about digital advertising, publisher monetization, VAST, programmatic advertising and other AdTech concepts through the <a href="../advertising/">PubsRate Advertising resources</a>.</p>
 
 </section>
 
-
 </main>
 
-
-
-<!-- =========================
-     FOOTER
-========================= -->
-
-<footer>
-
-    © 2026 PubsRate. All rights reserved.
-
-</footer>
-
+<footer>© 2026 PubsRate. All rights reserved.</footer>
 
 </body>
-
 </html>
