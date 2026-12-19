@@ -1,1221 +1,480 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Web Ad Tag Tester | GPT & GAM Tag Validator | PubsRate</title>
-
-    <meta name="description"
-          content="Test and troubleshoot Google Publisher Tag implementations. Check GPT libraries, ad units, slot IDs, sizes, targeting and common configuration issues.">
-
-    <meta name="robots" content="index, follow">
-
-
-    <style>
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-
-            font-family:
-                Arial,
-                Helvetica,
-                sans-serif;
-
-            background: #f5f7fb;
-
-            color: #1f2937;
-        }
-
-
-        /* =========================
-           HEADER
-        ========================= */
-
-        header {
-            background: #111827;
-
-            color: white;
-
-            padding: 18px 20px;
-        }
-
-        .header-container {
-            max-width: 1150px;
-
-            margin: auto;
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 27px;
-
-            font-weight: bold;
-        }
-
-        .logo span {
-            color: #38bdf8;
-        }
-
-        nav a {
-            color: white;
-
-            text-decoration: none;
-
-            margin-left: 24px;
-
-            font-size: 15px;
-        }
-
-        nav a:hover {
-            color: #38bdf8;
-        }
-
-
-        /* =========================
-           MAIN
-        ========================= */
-
-        .container {
-            max-width: 1100px;
-
-            margin: auto;
-
-            padding: 45px 20px;
-        }
-
-
-        /* =========================
-           HERO
-        ========================= */
-
-        .hero {
-            background: white;
-
-            padding: 40px;
-
-            border-radius: 18px;
-
-            box-shadow:
-                0 4px 15px rgba(0,0,0,0.06);
-
-            margin-bottom: 30px;
-        }
-
-        .hero h1 {
-            margin:
-                0 0 12px;
-
-            font-size: 36px;
-        }
-
-        .hero p {
-            color: #64748b;
-
-            line-height: 1.7;
-
-            max-width: 800px;
-        }
-
-
-        /* =========================
-           TEST BOX
-        ========================= */
-
-        .test-box {
-            background: white;
-
-            padding: 30px;
-
-            border-radius: 16px;
-
-            box-shadow:
-                0 4px 15px rgba(0,0,0,0.06);
-
-            margin-bottom: 30px;
-        }
-
-        .test-box h2 {
-            margin-top: 0;
-        }
-
-        .test-box p {
-            color: #64748b;
-
-            line-height: 1.6;
-        }
-
-
-        /* =========================
-           TEXTAREA
-        ========================= */
-
-        textarea {
-            width: 100%;
-
-            min-height: 300px;
-
-            resize: vertical;
-
-            padding: 16px;
-
-            border:
-                1px solid #cbd5e1;
-
-            border-radius: 10px;
-
-            font-family:
-                Consolas,
-                Monaco,
-                monospace;
-
-            font-size: 14px;
-
-            line-height: 1.6;
-
-            outline: none;
-        }
-
-        textarea:focus {
-            border-color: #2563eb;
-
-            box-shadow:
-                0 0 0 3px rgba(37,99,235,0.10);
-        }
-
-
-        /* =========================
-           BUTTONS
-        ========================= */
-
-        .button-row {
-            display: flex;
-
-            gap: 12px;
-
-            margin-top: 18px;
-
-            flex-wrap: wrap;
-        }
-
-        button {
-            border: none;
-
-            cursor: pointer;
-
-            padding: 12px 20px;
-
-            border-radius: 8px;
-
-            font-weight: bold;
-
-            font-size: 14px;
-        }
-
-        .primary-button {
-            background: #2563eb;
-
-            color: white;
-        }
-
-        .primary-button:hover {
-            background: #1d4ed8;
-        }
-
-        .secondary-button {
-            background: #e2e8f0;
-
-            color: #334155;
-        }
-
-        .secondary-button:hover {
-            background: #cbd5e1;
-        }
-
-
-        /* =========================
-           RESULTS
-        ========================= */
-
-        #results {
-            display: none;
-        }
-
-        .result-header {
-            background: #111827;
-
-            color: white;
-
-            padding: 25px;
-
-            border-radius:
-                14px 14px 0 0;
-        }
-
-        .result-header h2 {
-            margin: 0 0 8px;
-        }
-
-        .result-header p {
-            margin: 0;
-
-            color: #cbd5e1;
-        }
-
-
-        /* =========================
-           CHECK GRID
-        ========================= */
-
-        .checks {
-            background: white;
-
-            padding: 25px;
-
-            display: grid;
-
-            grid-template-columns:
-                repeat(2, 1fr);
-
-            gap: 15px;
-
-            border-radius:
-                0 0 14px 14px;
-
-            box-shadow:
-                0 4px 15px rgba(0,0,0,0.06);
-        }
-
-        .check {
-            padding: 17px;
-
-            border-radius: 10px;
-
-            border:
-                1px solid #e2e8f0;
-
-            background: #f8fafc;
-        }
-
-        .check-title {
-            font-weight: bold;
-
-            margin-bottom: 6px;
-        }
-
-        .check-message {
-            color: #64748b;
-
-            font-size: 14px;
-
-            line-height: 1.5;
-        }
-
-        .success {
-            border-left:
-                5px solid #16a34a;
-        }
-
-        .warning {
-            border-left:
-                5px solid #f59e0b;
-        }
-
-        .error {
-            border-left:
-                5px solid #dc2626;
-        }
-
-
-        /* =========================
-           DETAILS
-        ========================= */
-
-        .details {
-            margin-top: 25px;
-
-            background: white;
-
-            padding: 25px;
-
-            border-radius: 14px;
-
-            box-shadow:
-                0 4px 15px rgba(0,0,0,0.06);
-        }
-
-        .details h3 {
-            margin-top: 0;
-        }
-
-        .detail-row {
-            display: flex;
-
-            justify-content: space-between;
-
-            gap: 20px;
-
-            padding: 12px 0;
-
-            border-bottom:
-                1px solid #e2e8f0;
-        }
-
-        .detail-row:last-child {
-            border-bottom: none;
-        }
-
-        .detail-label {
-            font-weight: bold;
-        }
-
-        .detail-value {
-            color: #64748b;
-
-            text-align: right;
-
-            word-break: break-word;
-        }
-
-
-        /* =========================
-           TEST SLOT
-        ========================= */
-
-        .test-slot {
-            margin-top: 30px;
-
-            background: white;
-
-            padding: 25px;
-
-            border-radius: 14px;
-
-            box-shadow:
-                0 4px 15px rgba(0,0,0,0.06);
-        }
-
-        .slot-container {
-            min-height: 250px;
-
-            border:
-                2px dashed #cbd5e1;
-
-            display: flex;
-
-            align-items: center;
-
-            justify-content: center;
-
-            text-align: center;
-
-            padding: 20px;
-
-            background: #f8fafc;
-        }
-
-        .slot-placeholder {
-            color: #64748b;
-        }
-
-
-        /* =========================
-           INFORMATION
-        ========================= */
-
-        .info {
-            margin-top: 30px;
-
-            background: #eff6ff;
-
-            border:
-                1px solid #bfdbfe;
-
-            padding: 25px;
-
-            border-radius: 14px;
-        }
-
-        .info h3 {
-            margin-top: 0;
-        }
-
-        .info p {
-            color: #475569;
-
-            line-height: 1.7;
-        }
-
-
-        /* =========================
-           FOOTER
-        ========================= */
-
-        footer {
-            text-align: center;
-
-            padding: 45px 20px;
-
-            color: #64748b;
-        }
-
-
-        /* =========================
-           MOBILE
-        ========================= */
-
-        @media (max-width: 750px) {
-
-            .header-container {
-                flex-direction: column;
-
-                gap: 15px;
-            }
-
-            nav a {
-                margin: 0 7px;
-            }
-
-            .hero {
-                padding: 30px 25px;
-            }
-
-            .hero h1 {
-                font-size: 30px;
-            }
-
-            .checks {
-                grid-template-columns: 1fr;
-            }
-
-            .detail-row {
-                flex-direction: column;
-
-                gap: 5px;
-            }
-
-            .detail-value {
-                text-align: left;
-            }
-
-        }
-
-    </style>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<!-- ============ SEO ============ -->
+<title>Ad Tag Tester - Test GPT, GAM & Prebid Ad Tags Online Free</title>
+<meta name="description" content="Free online Ad Tag Tester to test Google Ad Manager (GAM) GPT tags, Prebid.js header bidding, VAST video ads and banner ads. Check filled/unfilled, ad request parameters, cust_params, PPID, SSP bids and full network requests instantly.">
+<meta name="keywords" content="ad tag tester, gpt tag tester, gam tag tester, google ad manager tester, prebid tester, header bidding tester, vast tag tester, banner ad tester, ad request checker, test ad tag online, gpt ad tester, doubleclick tag tester, ad unit tester, cust_params checker, ppid tester, ssp bid checker, ad ops tool, publisher ad tester">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Ad Tag Tester">
+<link rel="canonical" href="https://YOURDOMAIN.com/ad-tag-tester/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ad Tag Tester - Test GPT, GAM & Prebid Ad Tags Online Free">
+<meta property="og:description" content="Paste your GPT / Prebid / VAST tag and instantly check filled or unfilled, full ad request, parameters and SSP bids. Free ad ops tool for publishers.">
+<meta property="og:url" content="https://YOURDOMAIN.com/ad-tag-tester/">
+<meta property="og:site_name" content="Ad Tag Tester">
+<meta property="og:image" content="https://YOURDOMAIN.com/og-ad-tag-tester.png">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ad Tag Tester - Test GPT, GAM & Prebid Tags Free">
+<meta name="twitter:description" content="Free online tool to test GAM GPT tags, Prebid header bidding and VAST ads. See full requests, params, filled/unfilled.">
+<meta name="twitter:image" content="https://YOURDOMAIN.com/og-ad-tag-tester.png">
+
+<!-- Schema: WebApplication -->
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"Ad Tag Tester",
+ "url":"https://YOURDOMAIN.com/ad-tag-tester/",
+ "applicationCategory":"DeveloperApplication",
+ "operatingSystem":"Web",
+ "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+ "description":"Free online Ad Tag Tester for Google Ad Manager GPT tags, Prebid.js header bidding, VAST video ads and banner ads. Check filled/unfilled, parameters, cust_params, PPID and SSP bids.",
+ "featureList":["GPT tag testing","GAM ad request checker","Prebid.js auction tester","SSP bid / no-bid checker","VAST tag tester","cust_params and PPID checker","Full network request viewer"]
+}
+</script>
+
+<!-- Schema: FAQ -->
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"FAQPage",
+ "mainEntity":[
+  {"@type":"Question","name":"What is an Ad Tag Tester?",
+   "acceptedAnswer":{"@type":"Answer","text":"An Ad Tag Tester is a free online tool where publishers paste a GPT, GAM, Prebid or VAST ad tag to check if the ad request fires, whether the slot is filled or unfilled, and what parameters are sent to the ad server."}},
+  {"@type":"Question","name":"How do I test a GPT tag online?",
+   "acceptedAnswer":{"@type":"Answer","text":"Paste your Google Publisher Tag code, add the page URL, click Run. The tester shows the full doubleclick ad request, iu, sz, cust_params, PPID and filled/unfilled status."}},
+  {"@type":"Question","name":"Can I test Prebid.js header bidding?",
+   "acceptedAnswer":{"@type":"Answer","text":"Yes. Select Test Banner Ads With Prebid, paste your Prebid + GPT code, and see every SSP bid or no-bid, winner CPM and hb_pb targeting sent to GAM."}},
+  {"@type":"Question","name":"Is this ad tag tester free?",
+   "acceptedAnswer":{"@type":"Answer","text":"Yes, it is completely free with no signup required."}}
+ ]
+}
+</script>
+<!-- ============ /SEO ============ -->
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
+body{background:#0f1115;color:#fff}
+.tool{height:100vh;display:flex;flex-direction:column}
+header{display:flex;gap:10px;align-items:center;padding:10px 16px;background:#1a1d24;flex-wrap:wrap}
+header h1{font-size:18px;margin-right:auto}
+button{border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+#run{background:#16a34a;color:#fff}#clear,#openTab{background:#262a35;color:#fff}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 16px;background:#111318}
+.mode{background:#1a1d24;border:2px solid #262a35;color:#fff;padding:18px;border-radius:16px;text-align:left}
+.mode b{font-size:17px;display:block;margin-bottom:5px}
+.mode span{color:#9aa0aa;font-size:13px;font-weight:400;display:block}
+.mode.active{border-color:#f97316;background:#1c1207}.mode.active span{color:#fdba74}
+.settings{background:#15181f;border-bottom:2px solid #6366f1;padding:10px 16px;display:grid;grid-template-columns:2fr 1.4fr 1fr auto;gap:10px;align-items:end}
+@media(max-width:900px){.settings,.modes{grid-template-columns:1fr}}
+.settings label{font-size:11px;font-weight:800;color:#fdba74;text-transform:uppercase;display:block;margin-bottom:5px}
+.settings input{width:100%;background:#262a35;color:#fff;border:1px solid #333;border-radius:9px;padding:10px}
+.settings .checks{display:flex;gap:12px;padding-bottom:10px}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0}
+@media(max-width:900px){main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}}
+.left{display:flex;flex-direction:column;border-right:1px solid #262a35;min-height:0}
+.tabs{display:flex;background:#1a1d24}.tabs button{background:none;color:#9aa0aa;border-radius:0;padding:12px 18px}
+.tabs button.active{color:#fff;border-bottom:3px solid #6366f1}
+textarea{flex:1;background:#111318;color:#e5e7eb;border:0;padding:16px;font-family:Consolas,monospace;font-size:13px;line-height:1.6;resize:none;outline:none;display:none}
+textarea.active{display:block}
+.right{display:flex;flex-direction:column;min-height:0;background:#fff}
+#preview{flex:1;border:0;width:100%;background:#fff;min-height:200px}
+.panel{height:52%;background:#111318;display:flex;flex-direction:column;border-top:3px solid #6366f1;min-height:0}
+.panelTabs{display:flex;background:#1a1d24;align-items:center;flex-wrap:wrap}
+.panelTabs button{background:none;color:#9aa0aa;border-radius:0;padding:11px 10px;font-size:13px}
+.panelTabs button.active{color:#fff;border-bottom:3px solid #f97316}
+.chip{background:#262a35;padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700;margin-left:6px}
+.chip.ad{background:#7c2d12;color:#fdba74}
+#filter{background:#262a35;color:#fff;border:0;padding:8px;border-radius:8px;margin-left:auto;margin-right:8px;width:100px}
+#logs,#params,#ads,#prebid,#video{flex:1;overflow:auto;padding:10px;font-size:12px;line-height:1.7}
+#logs{font-family:Consolas,monospace}#params,#ads,#prebid,#video{display:none}
+.log{padding:7px 9px;border-bottom:1px solid #1f232e;word-break:break-all;white-space:pre-wrap}
+.log.ad{background:#1c1207;border-left:3px solid #f97316}.log.error{background:#2a0a0a;border-left:3px solid #ef4444;color:#fca5a5}
+.log.gpt{background:#0a1f14;border-left:3px solid #22c55e}.log.prebid{background:#1a1033;border-left:3px solid #8b5cf6}
+.log.video{background:#082f2e;border-left:3px solid #14b8a6}
+.tag{font-weight:800;padding:2px 6px;border-radius:5px;background:#262a35;margin-right:6px}
+.time{color:#9aa0aa}.url{color:#93c5fd;word-break:break-all}
+.card{background:#15181f;border:1px solid #262a35;border-radius:12px;padding:12px;margin-bottom:10px}
+.card.filled{border-left:5px solid #22c55e}.card.unfilled{border-left:5px solid #ef4444}.card.pending{border-left:5px solid #f59e0b}
+.card.videoCard{border-left:5px solid #14b8a6}
+h3{font-size:13px;word-break:break-all;color:#93c5fd;font-family:Consolas,monospace}
+.sub{color:#9aa0aa;font-size:12px;margin-bottom:8px}
+.important{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}
+.imp{background:#1c1207;border:1px solid #7c2d12;border-radius:10px;padding:9px}
+.imp span{display:block;color:#fdba74;font-size:11px;font-weight:800;text-transform:uppercase}.imp b{word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td{border-bottom:1px solid #222;padding:6px;word-break:break-all}
+td:first-child{color:#86efac;width:170px;font-weight:700;font-family:Consolas,monospace}
+h4{margin:12px 0 6px;color:#fdba74}.empty{color:#9aa0aa;text-align:center;padding:30px}
+.fillSummary{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;text-align:center}
+.fillSummary div{background:#15181f;border:1px solid #262a35;border-radius:12px;padding:12px}
+.fillSummary b{font-size:20px;display:block}.fillSummary span{color:#9aa0aa;font-size:11px;font-weight:700}
+.badge{display:inline-block;padding:4px 10px;border-radius:99px;font-weight:800;font-size:12px;margin-bottom:8px}
+.badge.filled{background:#052e16;color:#86efac}.badge.unfilled{background:#2a0a0a;color:#fca5a5}.badge.pending{background:#2a1a05;color:#fcd34d}
+.sspRow{display:flex;gap:8px;align-items:center;padding:9px;border:1px solid #222;border-radius:10px;margin-bottom:7px;background:#111318}
+.sspRow.bid{border-left:4px solid #22c55e}.sspRow.nobid{border-left:4px solid #ef4444}
+.sspRow .cpm{margin-left:auto;font-weight:800;color:#86efac}
+/* SEO content */
+.seo{max-width:900px;margin:0 auto;padding:50px 20px;line-height:1.8;color:#d1d5db}
+.seo h2{color:#fff;font-size:28px;margin:34px 0 12px}
+.seo h3{color:#fdba74;font-family:system-ui;font-size:19px;margin:24px 0 8px}
+.seo p,.seo li{font-size:16px}.seo ul{padding-left:22px}
+.seo a{color:#93c5fd}
+</style>
 </head>
-
-
 <body>
 
-
-<!-- =========================
-     HEADER
-========================= -->
-
+<div class="tool">
 <header>
-
-    <div class="header-container">
-
-        <div class="logo">
-            Pubs<span>Rate</span>
-        </div>
-
-        <nav>
-
-            <a href="../index.html">
-                Home
-            </a>
-
-            <a href="../publishers/">
-                Publishers
-            </a>
-
-            <a href="../advertising/">
-                Advertising
-            </a>
-
-            <a href="index.html">
-                Tools
-            </a>
-
-        </nav>
-
-    </div>
-
+<h1>🧪 Ad Tag Tester</h1>
+<button id="openTab">↗ Open in New Tab</button>
+<button id="clear">Clear</button>
+<button id="run">▶ Run Fresh Request</button>
 </header>
 
-
-
-<main class="container">
-
-
-<!-- =========================
-     HERO
-========================= -->
-
-<section class="hero">
-
-    <h1>
-        🌐 Web Ad Tag Tester
-    </h1>
-
-    <p>
-        Test and troubleshoot Google Publisher Tag (GPT)
-        implementations. Paste your web advertising code
-        below and PubsRate will analyze the implementation
-        for common configuration issues.
-    </p>
-
+<section class="modes">
+<button class="mode active" id="modeWithout"><b>1. Test Banner Ads Without Prebid</b>
+<span>Only GPT / GAM tag</span></button>
+<button class="mode" id="modeWith"><b>2. Test Banner Ads With Prebid</b>
+<span>Prebid first, then GAM</span></button>
 </section>
 
-
-
-<!-- =========================
-     INPUT
-========================= -->
-
-<section class="test-box">
-
-    <h2>
-        Paste Your Web Ad Tag
-    </h2>
-
-    <p>
-        Paste the GPT / GAM implementation code you want
-        to analyze.
-    </p>
-
-
-    <textarea
-        id="tagInput"
-        placeholder="Paste your Google Publisher Tag code here...
-
-Example:
-
-<script async src='https://securepubads.g.doubleclick.net/tag/js/gpt.js'></script>
-
-<script>
-window.googletag = window.googletag || {cmd: []};
-
-googletag.cmd.push(function() {
-
-    googletag.defineSlot(
-        '/123456/example',
-        [300, 250],
-        'div-gpt-ad-example'
-    ).addService(googletag.pubads());
-
-    googletag.enableServices();
-
-});
-</script>
-
-<div id='div-gpt-ad-example'></div>
-
-<script>
-googletag.cmd.push(function() {
-    googletag.display('div-gpt-ad-example');
-});
-</script>"
-    ></textarea>
-
-
-    <div class="button-row">
-
-        <button
-            class="primary-button"
-            onclick="analyzeTag()">
-
-            🔍 Analyze Tag
-
-        </button>
-
-
-        <button
-            class="secondary-button"
-            onclick="clearTag()">
-
-            Clear
-
-        </button>
-
-    </div>
-
+<section class="settings">
+<div><label for="pageUrl">🌐 Page URL / Description URL</label>
+<input type="url" id="pageUrl" placeholder="https://example.com/article"></div>
+<div><label for="custParams">🎯 Custom Targeting</label>
+<input type="text" id="custParams" placeholder="section=news,page_type=article"></div>
+<div><label for="ppid">👤 PPID</label><input type="text" id="ppid" placeholder="user-12345"></div>
+<div class="checks">
+<label style="color:#fff;text-transform:none"><input type="checkbox" id="npa"> NPA</label>
+<label style="color:#fff;text-transform:none"><input type="checkbox" id="tfcd"> TFCD</label>
+</div>
 </section>
 
-
-
-<!-- =========================
-     RESULTS
-========================= -->
-
-<section id="results">
-
-    <div class="result-header">
-
-        <h2>
-            Tag Analysis
-        </h2>
-
-        <p id="summary">
-            Analysis completed.
-        </p>
-
-    </div>
-
-
-    <div
-        class="checks"
-        id="checks">
-    </div>
-
-
-    <div class="details">
-
-        <h3>
-            Detected Configuration
-        </h3>
-
-
-        <div class="detail-row">
-
-            <div class="detail-label">
-                Ad Unit
-            </div>
-
-            <div
-                class="detail-value"
-                id="adUnit">
-
-                Not detected
-
-            </div>
-
-        </div>
-
-
-        <div class="detail-row">
-
-            <div class="detail-label">
-                Slot ID
-            </div>
-
-            <div
-                class="detail-value"
-                id="slotId">
-
-                Not detected
-
-            </div>
-
-        </div>
-
-
-        <div class="detail-row">
-
-            <div class="detail-label">
-                Ad Size
-            </div>
-
-            <div
-                class="detail-value"
-                id="adSize">
-
-                Not detected
-
-            </div>
-
-        </div>
-
-
-        <div class="detail-row">
-
-            <div class="detail-label">
-                Targeting
-            </div>
-
-            <div
-                class="detail-value"
-                id="targeting">
-
-                Not detected
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- TEST SLOT -->
-
-    <div class="test-slot">
-
-        <h3>
-            Test Environment
-        </h3>
-
-        <div class="slot-container">
-
-            <div class="slot-placeholder">
-
-                🧪
-
-                <br><br>
-
-                The diagnostic test environment
-                is ready.
-
-                <br>
-
-                Actual ad delivery depends on the
-                publisher's GAM configuration,
-                consent settings, network conditions
-                and other factors.
-
-            </div>
-
-        </div>
-
-    </div>
-
+<main>
+<section class="left">
+<div class="tabs">
+<button class="active" data-tab="html">HTML</button>
+<button data-tab="css">CSS</button>
+<button data-tab="js">JS</button>
+</div>
+<textarea id="html" class="active" spellcheck="false" placeholder="Paste your ad code here..."></textarea>
+<textarea id="css" spellcheck="false" placeholder="CSS (optional)"></textarea>
+<textarea id="js" spellcheck="false" placeholder="JS (optional)"></textarea>
 </section>
 
+<section class="right">
+<iframe id="preview" title="Ad preview" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; storage-access"
+ allowfullscreen referrerpolicy="unsafe-url"
+ sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-modals allow-storage-access-by-user-activation"></iframe>
 
-
-<!-- =========================
-     INFORMATION
-========================= -->
-
-<section class="info">
-
-    <h3>
-        About Web Ad Tag Testing
-    </h3>
-
-    <p>
-        Google Publisher Tag implementations can involve
-        several components, including the GPT library,
-        ad units, slot IDs, sizes, targeting and ad-serving
-        configuration.
-    </p>
-
-    <p>
-        This tool performs client-side code checks to help
-        identify common implementation issues. It does not
-        replace Google Ad Manager diagnostics or the
-        publisher's own browser and network debugging tools.
-    </p>
-
+<div class="panel">
+<div class="panelTabs">
+<button class="active" data-panel="logs">📡 Requests</button>
+<button data-panel="video">🎬 Video <span id="videoBadge"></span></button>
+<button data-panel="prebid">⚡ Prebid <span id="prebidBadge"></span></button>
+<button data-panel="params">🔍 Params <span id="paramBadge"></span></button>
+<button data-panel="ads">📺 Ads <span id="adsBadge"></span></button>
+<span class="chip" id="total">0</span><span class="chip ad" id="adCount">0 ad</span>
+<input id="filter" placeholder="Filter..." aria-label="Filter requests">
+</div>
+<div id="logs"><div class="empty">Paste code and click ▶ Run</div></div>
+<div id="video"><div class="fillSummary">
+<div><b id="playerCount">0</b><span>🎬 PLAYER</span></div>
+<div><b id="vastFilled" style="color:#86efac">0</b><span>✅ VAST FILLED</span></div>
+<div><b id="vastEmpty" style="color:#fca5a5">0</b><span>❌ VAST EMPTY</span></div></div>
+<div id="videoList"><div class="empty">No player yet</div></div></div>
+<div id="prebid"><div id="prebidList"><div class="empty">No Prebid auction yet</div></div></div>
+<div id="params"><div class="empty">No parameters yet</div></div>
+<div id="ads"><div id="adsList"><div class="empty">No GAM slot yet</div></div></div>
+</div>
 </section>
-
-
 </main>
+</div>
 
+<!-- ============ SEO CONTENT ============ -->
+<article class="seo">
+<h2>Free Online Ad Tag Tester for GPT, GAM and Prebid</h2>
+<p>This <strong>ad tag tester</strong> helps publishers and ad ops teams test any banner ad tag, Google Publisher Tag (GPT), Google Ad Manager (GAM) tag, Prebid.js header bidding setup or VAST video ad tag online, without deploying code on a live website. Paste your tag, add the page URL, and instantly see the full ad request, every parameter and whether the slot is filled or unfilled.</p>
 
+<h2>How to Test an Ad Tag Online</h2>
+<ul>
+<li><strong>Without Prebid:</strong> select mode 1, paste your GPT head + body code, click Run.</li>
+<li><strong>With Prebid:</strong> select mode 2, paste your Prebid.js + GPT code to see SSP bids first, then GAM.</li>
+<li>Add a <strong>description URL / page URL</strong> so the request looks like it came from the real page.</li>
+<li>Check the <strong>Requests</strong> tab for the full doubleclick.net ad request and all pixels.</li>
+<li>Check <strong>Params</strong> for iu, sz, url, cust_params, PPID and hb_pb targeting.</li>
+<li>Check <strong>Ads</strong> for filled / unfilled, advertiser, line item and creative ID.</li>
+</ul>
 
-<footer>
+<h2>GPT Tag Tester and GAM Request Checker</h2>
+<p>Debug Google Ad Manager tags faster. See slotRequested and slotRenderEnded events, ad unit path, size, correlator, custom targeting key-values, publisher provided ID (PPID), non-personalized ads (NPA) and child-directed treatment (TFCD) in one place.</p>
 
-    © 2026 PubsRate. All rights reserved.
+<h2>Prebid.js Header Bidding Tester</h2>
+<p>Run a live Prebid auction and see which SSPs bid or no-bid, the winning CPM, and the hb_pb, hb_bidder and hb_size targeting sent to GAM. Works with PubMatic, Magnite / Rubicon, OpenX, AppNexus, Criteo, Index Exchange and other Prebid bidders.</p>
 
-</footer>
+<h2>VAST Tag Tester and Video Player Checker</h2>
+<p>Test outstream and in-page video tags, detect the video player, VAST request and VAST filled or empty response, including third-party cookie check URLs.</p>
 
-
+<h2>Frequently Asked Questions</h2>
+<h3>What is an ad tag tester?</h3>
+<p>An ad tag tester is a tool to verify an ad tag fires correctly, sends the right parameters to the ad server, and returns a filled ad before going live.</p>
+<h3>How do I test a GPT tag?</h3>
+<p>Paste the GPT code from Google Ad Manager, enter the page URL where the tag will run, and click Run Fresh Request.</p>
+<h3>Can I test Prebid and GAM together?</h3>
+<p>Yes, mode 2 runs Prebid first, shows every SSP result, then shows the GAM filled or unfilled result.</p>
+<h3>Is this tool free?</h3>
+<p>Yes, this ad tag tester is free and needs no signup.</p>
+</article>
 
 <script>
-
-function analyzeTag() {
-
-    const code =
-        document.getElementById("tagInput").value.trim();
-
-
-    if (!code) {
-
-        alert(
-            "Please paste a web ad tag before analyzing."
-        );
-
-        return;
-    }
-
-
-    const checks =
-        document.getElementById("checks");
-
-    checks.innerHTML = "";
-
-
-    let passed = 0;
-
-    let warnings = 0;
-
-    let errors = 0;
-
-
-    function addCheck(
-        title,
-        message,
-        status
-    ) {
-
-        const div =
-            document.createElement("div");
-
-        div.className =
-            "check " + status;
-
-
-        div.innerHTML = `
-
-            <div class="check-title">
-                ${status === "success" ? "✅" :
-                  status === "warning" ? "⚠️" : "❌"}
-
-                ${title}
-            </div>
-
-            <div class="check-message">
-                ${message}
-            </div>
-
-        `;
-
-
-        checks.appendChild(div);
-
-
-        if (status === "success") {
-
-            passed++;
-
-        } else if (status === "warning") {
-
-            warnings++;
-
-        } else {
-
-            errors++;
-
-        }
-
-    }
-
-
-    /* =========================
-       GPT LIBRARY
-    ========================= */
-
-    const gptLibrary =
-        code.includes(
-            "securepubads.g.doubleclick.net/tag/js/gpt.js"
-        );
-
-
-    if (gptLibrary) {
-
-        addCheck(
-            "GPT Library",
-            "Google Publisher Tag library reference detected.",
-            "success"
-        );
-
-    } else {
-
-        addCheck(
-            "GPT Library",
-            "GPT library reference was not detected.",
-            "warning"
-        );
-
-    }
-
-
-    /* =========================
-       GOOGLE TAG
-    ========================= */
-
-    const googletag =
-        code.includes("googletag");
-
-
-    if (googletag) {
-
-        addCheck(
-            "googletag Object",
-            "googletag implementation detected.",
-            "success"
-        );
-
-    } else {
-
-        addCheck(
-            "googletag Object",
-            "googletag object was not detected.",
-            "error"
-        );
-
-    }
-
-
-    /* =========================
-       DEFINE SLOT
-    ========================= */
-
-    const defineSlot =
-        code.includes("defineSlot(");
-
-
-    if (defineSlot) {
-
-        addCheck(
-            "Ad Slot Definition",
-            "defineSlot() was detected.",
-            "success"
-        );
-
-    } else {
-
-        addCheck(
-            "Ad Slot Definition",
-            "defineSlot() was not detected.",
-            "error"
-        );
-
-    }
-
-
-    /* =========================
-       DISPLAY
-    ========================= */
-
-    const display =
-        code.includes("googletag.display");
-
-
-    if (display) {
-
-        addCheck(
-            "Ad Slot Display",
-            "googletag.display() was detected.",
-            "success"
-        );
-
-    } else {
-
-        addCheck(
-            "Ad Slot Display",
-            "googletag.display() was not detected.",
-            "warning"
-        );
-
-    }
-
-
-    /* =========================
-       ENABLE SERVICES
-    ========================= */
-
-    const enableServices =
-        code.includes("enableServices");
-
-
-    if (enableServices) {
-
-        addCheck(
-            "GPT Services",
-            "enableServices() was detected.",
-            "success"
-        );
-
-    } else {
-
-        addCheck(
-            "GPT Services",
-            "enableServices() was not detected.",
-            "warning"
-        );
-
-    }
-
-
-    /* =========================
-       SLOT ID
-    ========================= */
-
-    const slotMatch =
-        code.match(
-            /defineSlot\s*\(\s*['"]([^'"]+)['"]\s*,[\s\S]*?,\s*['"]([^'"]+)['"]/
-        );
-
-
-    if (slotMatch) {
-
-        document.getElementById("adUnit").textContent =
-            slotMatch[1];
-
-        document.getElementById("slotId").textContent =
-            slotMatch[2];
-
-    } else {
-
-        document.getElementById("adUnit").textContent =
-            "Not detected";
-
-        document.getElementById("slotId").textContent =
-            "Not detected";
-
-    }
-
-
-    /* =========================
-       SIZE
-    ========================= */
-
-    const sizeMatch =
-        code.match(
-            /\[\s*(\d+)\s*,\s*(\d+)\s*\]/
-        );
-
-
-    if (sizeMatch) {
-
-        document.getElementById("adSize").textContent =
-            sizeMatch[1] +
-            " × " +
-            sizeMatch[2];
-
-        addCheck(
-            "Ad Size",
-            "A fixed ad size was detected.",
-            "success"
-        );
-
-    } else {
-
-        document.getElementById("adSize").textContent =
-            "Not detected";
-
-        addCheck(
-            "Ad Size",
-            "A standard fixed ad size was not detected.",
-            "warning"
-        );
-
-    }
-
-
-    /* =========================
-       TARGETING
-    ========================= */
-
-    const targeting =
-        code.includes("setTargeting");
-
-
-    if (targeting) {
-
-        document.getElementById("targeting").textContent =
-            "Custom targeting detected";
-
-        addCheck(
-            "Targeting",
-            "Custom key-value targeting was detected.",
-            "success"
-        );
-
-    } else {
-
-        document.getElementById("targeting").textContent =
-            "No custom targeting detected";
-
-        addCheck(
-            "Targeting",
-            "No setTargeting() implementation detected. This is not necessarily an error.",
-            "warning"
-        );
-
-    }
-
-
-    /* =========================
-       COMMAND QUEUE
-    ========================= */
-
-    const commandQueue =
-        code.includes("googletag.cmd.push");
-
-
-    if (commandQueue) {
-
-        addCheck(
-            "GPT Command Queue",
-            "googletag.cmd.push() was detected.",
-            "success"
-        );
-
-    } else {
-
-        addCheck(
-            "GPT Command Queue",
-            "GPT command queue usage was not detected.",
-            "warning"
-        );
-
-    }
-
-
-    /* =========================
-       SUMMARY
-    ========================= */
-
-    document.getElementById("summary").textContent =
-
-        passed +
-        " checks passed • " +
-        warnings +
-        " warnings • " +
-        errors +
-        " errors";
-
-
-    document.getElementById("results").style.display =
-        "block";
-
-
-    document.getElementById("results")
-        .scrollIntoView({
-            behavior: "smooth"
-        });
-
+const $=id=>document.getElementById(id);
+let mode='without';
+let total=0,ads=0,paramCount=0,filled=0,unfilled=0,sspBid=0,sspNoBid=0,players=0,vastFilled=0,vastEmpty=0;
+let slotCards={},auctionCards={},auctionBidders={};
+const AD_DOMAINS=['doubleclick','googlesyndication','prebid','pubmatic','rubicon','openx','appnexus','adnxs','criteo','taboola','outbrain','adkernel','magnite','indexww','ureka','vidmax','upremium','teads','connatix','primis'];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const IMPORTANT=['iu','sz','url','description_url','ppid','cust_params','hb_pb','hb_bidder','correlator'];
+
+function setMode(m){
+ mode=m;
+ $('modeWithout').classList.toggle('active',m==='without');
+ $('modeWith').classList.toggle('active',m==='with');
+ const panel=m==='with'?'prebid':'ads';
+ document.querySelectorAll('.panelTabs button').forEach(b=>b.classList.toggle('active',b.dataset.panel===panel));
+ ['logs','video','prebid','params','ads'].forEach(id=>$(id).style.display=id===panel?'block':'none');
 }
+$('modeWithout').onclick=()=>setMode('without');
+$('modeWith').onclick=()=>setMode('with');
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button,textarea').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');$(b.dataset.tab).classList.add('active');});
+document.querySelectorAll('.panelTabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.panelTabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ ['logs','video','prebid','params','ads'].forEach(id=>$(id).style.display=id===b.dataset.panel?'block':'none');});
 
-
-
-function clearTag() {
-
-    document.getElementById("tagInput").value = "";
-
-    document.getElementById("results").style.display =
-        "none";
-
+function updateBadges(){
+ $('adsBadge').textContent=(filled+unfilled)?`(${filled}✅ ${unfilled}❌)`:'';
+ $('prebidBadge').textContent=(sspBid+sspNoBid)?`(${sspBid}✅ ${sspNoBid}❌)`:'';
+ $('videoBadge').textContent=players?`(${players}🎬)`:'';
+ $('playerCount').textContent=players;$('vastFilled').textContent=vastFilled;$('vastEmpty').textContent=vastEmpty;
 }
-
+function handleVideo(d){
+ addLog('VIDEO',d.event+(d.detail?' - '+d.detail:''),d.url||'',false,true);
+ if(!players&&!vastFilled&&!vastEmpty)$('videoList').innerHTML='';
+ const card=document.createElement('div');card.className='card videoCard';
+ if(d.event==='PLAYER_DETECTED'){players++;updateBadges();
+  card.innerHTML=`<span class="badge filled">🎬 PLAYER</span><h3>${esc(d.detail)}</h3><div class="sub">${esc(d.url||'')}</div>`;
+ }else if(d.event==='VAST_RESPONSE'){
+  d.filled?vastFilled++:vastEmpty++;updateBadges();
+  card.className='card '+(d.filled?'filled':'unfilled');
+  card.innerHTML=`<span class="badge ${d.filled?'filled':'unfilled'}">${d.filled?'✅ VAST FILLED':'❌ VAST EMPTY'}</span><h3>${esc(d.url)}</h3>`;
+ }else card.innerHTML=`<span class="badge pending">${esc(d.event)}</span><h3>${esc(d.url||d.detail||'')}</h3>`;
+ $('videoList').prepend(card);
+}
+function getAuctionCard(id,units){
+ if(auctionCards[id])return auctionCards[id];
+ if(!Object.keys(auctionCards).length)$('prebidList').innerHTML='';
+ const c=document.createElement('div');c.className='card';c.style.borderLeft='5px solid #8b5cf6';
+ c.innerHTML=`<span class="badge pending">⚡ PREBID</span><h3>${esc(id)}</h3><div class="sub">${esc((units||[]).join(', '))}</div><div class="ssps"></div><div class="winner"></div><div class="targeting"></div>`;
+ $('prebidList').prepend(c);auctionCards[id]=c;auctionBidders[id]={};return c;
+}
+function upsertSSP(aid,bidder,status,data={}){
+ const card=getAuctionCard(aid),key=bidder+'_'+(data.adUnitCode||'');
+ let row=auctionBidders[aid][key];
+ if(!row){row=document.createElement('div');card.querySelector('.ssps').appendChild(row);auctionBidders[aid][key]=row;}
+ const prev=row.dataset.status;if(prev==='bid'&&status!=='bid')return;
+ if(status==='bid'&&prev!=='bid'){sspBid++;if(prev==='nobid')sspNoBid--;}
+ if(status==='nobid'&&!prev)sspNoBid++;
+ row.dataset.status=status;updateBadges();
+ row.className='sspRow '+(status==='bid'?'bid':'nobid');
+ row.innerHTML=`${status==='bid'?'✅ BID':'❌ NO BID'} <b>${esc(bidder)}</b>${data.cpm!=null?`<span class="cpm">$${Number(data.cpm).toFixed(2)}</span>`:''}`;
+}
+function handlePrebid(d){
+ addLog('PREBID',d.event+(d.bidder?' → '+d.bidder:''),'',true);
+ if(d.event==='auctionInit'){getAuctionCard(d.auctionId,d.adUnits);
+  (d.bidders||[]).forEach(b=>{upsertSSP(d.auctionId,b.bidder,'pending',{adUnitCode:b.adUnitCode});
+   auctionBidders[d.auctionId][b.bidder+'_'+b.adUnitCode].dataset.status='pending';});}
+ if(d.event==='bidResponse')upsertSSP(d.auctionId,d.bidder,'bid',d);
+ if(d.event==='noBid')upsertSSP(d.auctionId,d.bidder,'nobid',d);
+ if(d.event==='auctionEnd'){
+  Object.entries(auctionBidders[d.auctionId]||{}).forEach(([k,r])=>{
+   if(r.dataset.status==='pending'){r.dataset.status='';upsertSSP(d.auctionId,k.split('_')[0],'nobid',{});}});
+  (d.bidsReceived||[]).forEach(b=>upsertSSP(d.auctionId,b.bidder,'bid',b));
+  const card=getAuctionCard(d.auctionId);
+  card.querySelector('.winner').innerHTML=d.winner
+   ?`<h4>🏆 Winner</h4><div class="sspRow bid">🏆 <b>${esc(d.winner.bidder)}</b><span class="cpm">$${Number(d.winner.cpm).toFixed(2)}</span></div>`
+   :`<h4>🏆 Winner</h4><div class="sspRow nobid">❌ No bid</div>`;
+  if(d.targeting&&Object.keys(d.targeting).length)
+   card.querySelector('.targeting').innerHTML=`<h4>hb_* Targeting</h4><table>${Object.entries(d.targeting).map(([u,kv])=>`<tr><td>${esc(u)}</td><td>${Object.entries(kv).map(([k,v])=>esc(k)+'='+esc(v)).join('<br>')}</td></tr>`).join('')}</table>`;
+ }
+}
+function handleGpt(d){
+ if(d.event==='slotRequested'){
+  if(!Object.keys(slotCards).length)$('adsList').innerHTML='';
+  const c=document.createElement('div');c.className='card pending';
+  c.innerHTML=`<span class="badge pending">⏳ GAM REQUESTED</span><h3>${esc(d.adUnit)}</h3>`;
+  $('adsList').prepend(c);slotCards[d.slotId]=c;
+ }
+ if(d.event==='slotRenderEnded'){
+  const c=slotCards[d.slotId]||document.createElement('div');
+  if(!slotCards[d.slotId])$('adsList').prepend(c);
+  const ok=!d.isEmpty;ok?filled++:unfilled++;updateBadges();
+  c.className='card '+(ok?'filled':'unfilled');
+  c.innerHTML=`<span class="badge ${ok?'filled':'unfilled'}">${ok?'✅ GAM FILLED':'❌ GAM UNFILLED'}</span>
+  <h3>${esc(d.adUnit)}</h3><div class="sub">Size ${esc(d.size||'-')}</div>
+  <table><tr><td>Advertiser</td><td>${esc(d.advertiserId||'-')}</td></tr>
+  <tr><td>Line Item</td><td>${esc(d.lineItemId||'-')}</td></tr>
+  <tr><td>Creative</td><td>${esc(d.creativeId||'-')}</td></tr></table>`;
+ }
+}
+function addParams(url){
+ let u;try{u=new URL(url)}catch{return}
+ const entries=[...u.searchParams.entries()];if(!entries.length)return;
+ if(!(/gampad|pagead|prebid|vast|upremium/.test(url)||u.searchParams.has('iu')))return;
+ paramCount++;$('paramBadge').textContent='('+paramCount+')';
+ if(paramCount===1)$('params').innerHTML='';
+ const get=k=>u.searchParams.get(k),cust=get('cust_params')||'';
+ const custEntries=cust?[...new URLSearchParams(cust).entries()]:[];
+ const card=document.createElement('div');card.className='card';card.style.borderLeft='4px solid #f97316';
+ card.innerHTML=`<h3>#${paramCount} ${esc(u.host+u.pathname)}</h3>
+ <div class="important">${IMPORTANT.filter(k=>get(k)).map(k=>`<div class="imp"><span>${k}</span><b>${esc(get(k))}</b></div>`).join('')}</div>
+ ${custEntries.length?`<h4>cust_params</h4><table>${custEntries.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>`:''}
+ <h4>All</h4><table>${entries.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>`;
+ $('params').prepend(card);
+}
+function addLog(type,text,url='',isPrebid=false,isVideo=false){
+ const isAd=AD_DOMAINS.some(d=>(url||text).toLowerCase().includes(d));
+ if(type==='NET'){total++;if(isAd)ads++;}
+ $('total').textContent=total;$('adCount').textContent=ads+' ad';
+ const div=document.createElement('div');
+ div.className='log '+(isVideo?'video':isPrebid?'prebid':type==='GPT'?'gpt':type==='ERROR'?'error':isAd?'ad':'');
+ div.dataset.search=(type+' '+text+' '+url).toLowerCase();
+ div.innerHTML=`<span class="time">${new Date().toLocaleTimeString()}</span> <span class="tag">${isVideo?'🎬 VIDEO':isPrebid?'⚡ PREBID':isAd?'🔥 AD':type}</span> ${esc(text)}`+(url?`\n<span class="url">${esc(url)}</span>`:'');
+ $('logs').appendChild(div);$('logs').scrollTop=$('logs').scrollHeight;
+ if(url&&isAd)addParams(url);
+}
+$('filter').oninput=()=>{const q=$('filter').value.toLowerCase();
+ document.querySelectorAll('.log').forEach(l=>l.style.display=!q||l.dataset.search.includes(q)?'block':'none');};
+function reset(){
+ $('logs').innerHTML='';total=ads=paramCount=filled=unfilled=sspBid=sspNoBid=players=vastFilled=vastEmpty=0;
+ slotCards={};auctionCards={};auctionBidders={};$('paramBadge').textContent='';updateBadges();
+ $('params').innerHTML='<div class="empty">No parameters yet</div>';
+ $('adsList').innerHTML='<div class="empty">No GAM slot yet</div>';
+ $('prebidList').innerHTML='<div class="empty">No Prebid auction yet</div>';
+ $('videoList').innerHTML='<div class="empty">No player yet</div>';
+}
+$('clear').onclick=()=>{reset();addLog('SYS','Cleared')};
+window.addEventListener('message',e=>{
+ if(!e.data||e.data.source!=='ad-tester')return;
+ if(e.data.type==='GPT_EVENT'){handleGpt(e.data);addLog('GPT',e.data.event+' → '+e.data.adUnit);return;}
+ if(e.data.type==='PREBID_EVENT'){handlePrebid(e.data);return;}
+ if(e.data.type==='VIDEO_EVENT'){handleVideo(e.data);return;}
+ addLog(e.data.type,e.data.text,e.data.url||'');
+});
+function settingsScript(){
+ const custObj={};
+ $('custParams').value.split(',').forEach(p=>{const [k,...v]=p.split('=');if(k&&v.length)custObj[k.trim()]=v.join('=').trim();});
+ const s={pageUrl:$('pageUrl').value.trim(),ppid:$('ppid').value.trim(),custObj,
+  npa:$('npa').checked,tfcd:$('tfcd').checked,fresh:Date.now()};
+ return '<script>window.__S__='+JSON.stringify(s)+';'+
+ 'try{if(window.__S__.pageUrl)Object.defineProperty(document,"referrer",{get:()=>window.__S__.pageUrl});}catch(e){}'+
+ 'window.googletag=window.googletag||{cmd:[]};'+
+ 'googletag.cmd.push(function(){try{var s=window.__S__;'+
+ 'googletag.pubads().setForceSafeFrame(false);'+
+ 'if(s.pageUrl){googletag.pubads().set("page_url",s.pageUrl);googletag.pubads().setTargeting("description_url",s.pageUrl);}'+
+ 'Object.entries(s.custObj).forEach(e=>googletag.pubads().setTargeting(e[0],e[1]));'+
+ 'if(s.ppid)googletag.pubads().setPublisherProvidedId(s.ppid);'+
+ 'if(s.npa)googletag.pubads().setPrivacySettings({nonPersonalizedAds:true});'+
+ 'if(s.tfcd)googletag.pubads().setPrivacySettings({childDirectedTreatment:true});'+
+ '}catch(e){console.error(e)}});'+
+ 'window.pbjs=window.pbjs||{que:[]};'+
+ 'pbjs.que.push(function(){try{var s=window.__S__;if(s.pageUrl)pbjs.setConfig({ortb2:{site:{page:s.pageUrl,ref:s.pageUrl,domain:new URL(s.pageUrl).hostname}}});}catch(e){}});'+
+ '<\/script>';
+}
+const hookScript=`<script>
+(function(){
+ const send=(t,x,u)=>parent.postMessage({source:'ad-tester',type:t,text:x,url:u},'*');
+ const sendV=d=>parent.postMessage({source:'ad-tester',type:'VIDEO_EVENT',...d},'*');
+ const isVast=u=>/vast|output=xml/i.test(String(u));
+ function report(k,url,x=''){if(!url)return;try{url=new URL(String(url),location.href).href}catch(e){}
+  send('NET',k+' '+x,url);
+  if(/3rdpartycookiecheck/.test(url))sendV({event:'COOKIE_CHECK',url});
+  if(isVast(url))sendV({event:'VAST_REQUEST',url});}
+ ['log','warn','error'].forEach(m=>{const o=console[m];console[m]=(...a)=>{
+  send(m=='error'?'ERROR':'CONSOLE',a.map(x=>{try{return typeof x=='object'?JSON.stringify(x):x}catch{return x}}).join(' '));o.apply(console,a)}});
+ window.onerror=m=>send('ERROR',String(m));
+ const oF=window.fetch;window.fetch=function(u,o){const url=u&&u.url||u;report('FETCH',url,o&&o.method||'GET');return oF.apply(this,arguments)};
+ const oO=XMLHttpRequest.prototype.open;XMLHttpRequest.prototype.open=function(m,u){report('XHR',u,m);return oO.apply(this,arguments)};
+ ['HTMLImageElement','HTMLIFrameElement','HTMLScriptElement','HTMLVideoElement'].forEach(n=>{
+  const p=window[n]&&window[n].prototype,d=p&&Object.getOwnPropertyDescriptor(p,'src');if(!d||!d.set)return;
+  Object.defineProperty(p,'src',{set(v){report(n+' SRC',v);return d.set.call(this,v)},get(){return d.get.call(this)}});});
+ new MutationObserver(ms=>ms.forEach(m=>{
+  m.addedNodes.forEach(node=>{if(node.nodeType!==1)return;
+   if(node.src)report(node.tagName+' ADDED',node.src);
+   if(node.querySelectorAll)node.querySelectorAll('[src]').forEach(el=>report(el.tagName+' ADDED',el.src));});
+ })).observe(document.documentElement,{childList:true,subtree:true});
+ try{new PerformanceObserver(l=>l.getEntries().forEach(e=>report(e.initiatorType,e.name,Math.round(e.duration)+'ms'))).observe({type:'resource',buffered:true})}catch(e){}
+ let t=0;const iv=setInterval(()=>{t++;
+  if(window.googletag&&googletag.pubads){clearInterval(iv);googletag.cmd.push(()=>{
+   ['slotRequested','slotRenderEnded','impressionViewable'].forEach(ev=>{
+    googletag.pubads().addEventListener(ev,e=>{
+     parent.postMessage({source:'ad-tester',type:'GPT_EVENT',event:ev,adUnit:e.slot.getAdUnitPath(),slotId:e.slot.getSlotElementId(),isEmpty:e.isEmpty,size:e.size?e.size.join('x'):null,advertiserId:e.advertiserId,campaignId:e.campaignId,creativeId:e.creativeId,lineItemId:e.lineItemId},'*');});});
+  });}
+  if(t>60)clearInterval(iv);
+ },200);
+ let pt=0,att=false;const piv=setInterval(()=>{pt++;
+  if(window.pbjs&&pbjs.onEvent&&!att){att=true;clearInterval(piv);
+   const sendPb=d=>parent.postMessage({source:'ad-tester',type:'PREBID_EVENT',...d},'*');
+   const bd=b=>({bidder:b.bidderCode||b.bidder,adUnitCode:b.adUnitCode,cpm:b.cpm,auctionId:b.auctionId});
+   pbjs.onEvent('auctionInit',a=>{const bidders=[];(a.adUnits||[]).forEach(u=>(u.bids||[]).forEach(b=>bidders.push({bidder:b.bidder,adUnitCode:u.code})));
+    sendPb({event:'auctionInit',auctionId:a.auctionId,adUnits:(a.adUnits||[]).map(u=>u.code),bidders});});
+   pbjs.onEvent('bidResponse',b=>sendPb({event:'bidResponse',...bd(b)}));
+   pbjs.onEvent('noBid',b=>sendPb({event:'noBid',auctionId:b.auctionId,bidder:b.bidder,adUnitCode:b.adUnitCode}));
+   pbjs.onEvent('auctionEnd',a=>{
+    let winner=null,targeting={};
+    try{const all=pbjs.getHighestCpmBids();if(all.length)winner=bd(all.sort((x,y)=>y.cpm-x.cpm)[0]);}catch(e){}
+    try{targeting=pbjs.getAdserverTargeting();}catch(e){}
+    sendPb({event:'auctionEnd',auctionId:a.auctionId,bidsReceived:(a.bidsReceived||[]).map(bd),winner,targeting});});
+  }
+  if(pt>100)clearInterval(piv);},200);
+ send('SYS','Listening...');
+})();
+<\/script>`;
+function buildPreviewHtml(){
+ return `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="referrer" content="unsafe-url">
+ <style>body{font-family:Arial}${$('css').value}</style>
+ ${settingsScript()}${hookScript}</head><body>
+ <div style="max-width:760px;margin:0 auto;padding:24px;font-family:Arial;line-height:1.7;color:#111">
+ <h1>Test Article Page</h1>
+ ${'<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>'.repeat(4)}
+ <div style="margin:30px auto;text-align:center;border:2px dashed #f97316;padding:10px;background:#fff7ed">
+ <div style="font-size:11px;color:#999;letter-spacing:2px">ADVERTISEMENT</div>
+ ${$('html').value}
+ </div>
+ ${'<p>Lorem ipsum dolor sit amet.</p>'.repeat(10)}
+ </div>
+ <script>try{${$('js').value}}catch(e){console.error(e.message)}<\/script>
+ <script>setTimeout(()=>window.scrollTo({top:350,behavior:'smooth'}),800);<\/script>
+ </body></html>`;
+}
+$('run').onclick=()=>{
+ if(!$('html').value.trim()){alert('Paste your ad code first');return;}
+ reset();$('preview').srcdoc=buildPreviewHtml();
+ addLog('SYS','▶ '+(mode==='with'?'WITH PREBID':'WITHOUT PREBID'));
+};
+$('openTab').onclick=()=>{
+ if(!$('html').value.trim()){alert('Paste your ad code first');return;}
+ window.open(URL.createObjectURL(new Blob([buildPreviewHtml()],{type:'text/html'})),'_blank');
+};
 </script>
-
-
 </body>
-
 </html>
