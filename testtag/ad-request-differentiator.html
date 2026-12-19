@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ad Request Differentiator - Compare High CPM vs Low CPM Ad Request | PubsRate</title>
+<meta name="description" content="Compare two GAM ad requests and find what is wrong. Paste high CPM filled request and low CPM or unfilled request to compare ad unit, sizes, cust_params, PPID, description URL and targeting.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pubsrate.com/tools/ad-request-differentiator.html">
+
+<meta property="og:title" content="Ad Request Differentiator - Compare High CPM vs Low CPM Request">
+<meta property="og:description" content="Find why one ad request gets high CPM and another gets low CPM or unfilled. Compare GAM parameters side by side.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pubsrate.com/tools/ad-request-differentiator.html">
+<meta property="og:site_name" content="PubsRate">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+:root{
+  --bg:#0b1220;--panel:#111a2e;--border:#24324d;--text:#f8fafc;--muted:#94a3b8;
+  --primary:#38bdf8;--primary2:#7c3aed;--green:#22c55e;--red:#ef4444;--amber:#f59e0b;
+}
+body{background:radial-gradient(circle at 15% 0%,rgba(56,189,248,.22),transparent 35%),radial-gradient(circle at 88% 8%,rgba(124,58,237,.22),transparent 35%),var(--bg);color:var(--text);min-height:100vh}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 22px;background:rgba(11,18,32,.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.logo{font-size:23px;font-weight:950}
+.logo span{background:linear-gradient(90deg,var(--primary),#a78bfa,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{display:block;font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.6px}
+.header-link{border:1px solid var(--border);background:var(--panel);padding:10px 15px;border-radius:99px;font-weight:900;color:var(--muted)}
+main{max-width:1400px;margin:auto;padding:22px}
+.hero{text-align:center;padding:24px 0}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.08;letter-spacing:-1.2px}
+.hero h1 span{background:linear-gradient(90deg,var(--primary),#a78bfa,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:860px;margin:13px auto 0;font-size:16px;line-height:1.7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.panel{background:rgba(17,26,46,.88);border:1px solid var(--border);border-radius:22px;overflow:hidden;box-shadow:0 22px 55px rgba(0,0,0,.28)}
+.panel.good{border-color:rgba(34,197,94,.55)}
+.panel.bad{border-color:rgba(239,68,68,.55)}
+.panel-head{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.panel-head h2{font-size:18px}
+.panel-head p{color:var(--muted);font-size:13px;margin-top:3px}
+.badge{display:inline-block;padding:5px 10px;border-radius:99px;font-size:11px;font-weight:950}
+.badge.green{background:rgba(34,197,94,.15);color:#86efac;border:1px solid rgba(34,197,94,.4)}
+.badge.red{background:rgba(239,68,68,.15);color:#fca5a5;border:1px solid rgba(239,68,68,.4)}
+.badge.amber{background:rgba(245,158,11,.15);color:#fcd34d;border:1px solid rgba(245,158,11,.4)}
+.badge.blue{background:rgba(56,189,248,.15);color:#7dd3fc;border:1px solid rgba(56,189,248,.4)}
+textarea{width:100%;height:230px;resize:vertical;border:0;outline:0;padding:17px;background:#070d1a;color:#dbeafe;font-family:Consolas,Monaco,monospace;font-size:13px;line-height:1.6}
+.actions{display:flex;gap:11px;flex-wrap:wrap;justify-content:center;margin:20px 0}
+.compare-btn{border:0;color:#fff;font-weight:950;font-size:17px;padding:15px 28px;border-radius:15px;cursor:pointer;background:linear-gradient(135deg,var(--primary),var(--primary2));box-shadow:0 16px 36px rgba(56,189,248,.28)}
+.secondary-btn{border:1px solid var(--border);background:var(--panel);color:var(--text);font-weight:900;padding:15px 20px;border-radius:15px;cursor:pointer}
+button{transition:transform .18s,filter .18s}
+button:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:16px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:rgba(17,26,46,.88);border:1px solid var(--border);border-radius:17px;padding:17px;text-align:center}
+.stat b{display:block;font-size:27px}
+.stat span{color:var(--muted);font-size:12px;font-weight:850;text-transform:uppercase}
+.result{display:none}
+.verdict{padding:22px;border-radius:22px;margin-bottom:16px;border:1px solid var(--border);background:linear-gradient(135deg,rgba(56,189,248,.16),rgba(124,58,237,.16))}
+.verdict h2{font-size:25px;margin-bottom:8px}
+.verdict p{color:#cbd5e1;line-height:1.7}
+.issue{display:flex;gap:13px;padding:16px;border:1px solid var(--border);border-radius:16px;margin-bottom:11px;background:rgba(255,255,255,.035)}
+.issue-icon{font-size:24px}
+.issue h3{font-size:16px;margin-bottom:5px}
+.issue p{color:var(--muted);line-height:1.65;font-size:14px;word-break:break-all}
+.section{margin-top:16px}
+.section-head{padding:16px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{border:1px solid var(--border);background:#0f172a;color:var(--muted);padding:8px 13px;border-radius:99px;font-weight:900;cursor:pointer}
+.filter-btn.active{color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary2));border-color:transparent}
+.table-wrap{overflow:auto;max-height:680px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:900px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;word-break:break-all}
+th{position:sticky;top:0;background:#0f172a;color:var(--muted);z-index:2}
+td.param{font-weight:950;color:#7dd3fc;width:210px}
+tr.diff{background:rgba(245,158,11,.07)}
+tr.missing{background:rgba(239,68,68,.07)}
+tr.same{opacity:.72}
+.mono{font-family:Consolas,Monaco,monospace;font-size:12.5px;color:#dbeafe}
+.empty{color:var(--muted);text-align:center;padding:36px}
+.seo{margin-top:22px;padding:26px;border-radius:22px;background:rgba(17,26,46,.72);border:1px solid var(--border)}
+.seo h2{margin-bottom:10px}
+.seo p{color:var(--muted);line-height:1.8}
+.seo a{color:#38bdf8;font-weight:800}
+footer{text-align:center;color:var(--muted);padding:30px 20px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="../">Pubs<span>Rate</span><small>AD REQUEST DIFFERENTIATOR</small></a>
+  <a class="header-link" href="./">All AdTech Tools</a>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Ad Request <span>Differentiator</span></h1>
+    <p>Paste the high CPM / filled request first and the low CPM / unfilled request second. This tool compares both GAM requests and confirms what is different and what is likely wrong.</p>
+  </section>
+
+  <div class="grid">
+    <section class="panel good">
+      <div class="panel-head">
+        <div>
+          <h2>✅ Request 1: High CPM / Filled</h2>
+          <p>Paste the good gampad/ads request URL</p>
+        </div>
+        <span class="badge green">GOOD REQUEST</span>
+      </div>
+      <textarea id="request1" spellcheck="false" placeholder="Paste high CPM / filled ad request here...
+
+Example:
+https://securepubads.g.doubleclick.net/gampad/ads?iu=/12345678/site/home_top&sz=728x90|970x250&cust_params=..."></textarea>
+    </section>
+
+    <section class="panel bad">
+      <div class="panel-head">
+        <div>
+          <h2>❌ Request 2: Low CPM / Unfilled</h2>
+          <p>Paste the bad gampad/ads request URL</p>
+        </div>
+        <span class="badge red">PROBLEM REQUEST</span>
+      </div>
+      <textarea id="request2" spellcheck="false" placeholder="Paste low CPM / unfilled ad request here...
+
+Example:
+https://securepubads.g.doubleclick.net/gampad/ads?iu=/12345678/site/home_top&sz=728x90&cust_params=..."></textarea>
+    </section>
+  </div>
+
+  <div class="actions">
+    <button class="compare-btn" id="compareBtn">🔍 Compare Requests</button>
+    <button class="secondary-btn" id="swapBtn">⇄ Swap</button>
+    <button class="secondary-btn" id="sampleBtn">Load Sample</button>
+    <button class="secondary-btn" id="clearBtn">Clear</button>
+    <button class="secondary-btn" id="copyBtn">Copy Report</button>
+  </div>
+
+  <div class="result" id="result">
+    <div class="stats">
+      <div class="stat"><b id="statScore">0%</b><span>Similarity</span></div>
+      <div class="stat"><b id="statDiff">0</b><span>Differences</span></div>
+      <div class="stat"><b id="statMissing">0</b><span>Missing</span></div>
+      <div class="stat"><b id="statCritical">0</b><span>Critical Issues</span></div>
+    </div>
+
+    <section class="verdict">
+      <h2 id="verdictTitle">Comparison Result</h2>
+      <p id="verdictText"></p>
+    </section>
+
+    <section class="panel section">
+      <div class="section-head">
+        <h2>🩺 What Is Wrong?</h2>
+        <span class="badge amber">DIAGNOSIS</span>
+      </div>
+      <div style="padding:16px" id="issues"></div>
+    </section>
+
+    <section class="panel section">
+      <div class="section-head">
+        <h2>📋 Parameter by Parameter Difference</h2>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="diff">Different</button>
+          <button class="filter-btn" data-filter="missing">Missing</button>
+          <button class="filter-btn" data-filter="same">Same</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Status</th>
+              <th>✅ High CPM / Filled</th>
+              <th>❌ Low CPM / Unfilled</th>
+              <th>Meaning</th>
+            </tr>
+          </thead>
+          <tbody id="compareTable"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section class="seo">
+    <h2>Compare High CPM vs Low CPM Ad Requests</h2>
+    <p>
+      The PubsRate Ad Request Differentiator helps publishers and AdOps teams find why one Google Ad Manager request gets high CPM
+      while another gets low CPM or remains unfilled. Compare ad unit, sizes, cust_params, PPID, description URL, page URL,
+      targeting, GDPR, NPA, TFCD and other GAM parameters side by side.
+    </p>
+    <p style="margin-top:12px">
+      More tools: <a href="./">All AdTech Tools</a> •
+      <a href="phone-vs-laptop-ad-request-tester.html">Phone vs Laptop Ad Request Tester</a> •
+      <a href="ad-request-url-decoder.html">Ad Request URL Decoder</a> •
+      <a href="web-ad-tag-tester.html">Web Ad Tag Tester</a>
+    </p>
+  </section>
+</main>
+
+<footer>© 2026 PubsRate • Ad Request Differentiator</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let lastReport = "";
+let lastRows = [];
+let activeFilter = "all";
+
+const IGNORE_PARAMS = new Set([
+  "correlator","tile","prev_iu_szs","prev_scp","scp","output","impl","env",
+  "gdfp_req","adk","adf","loc","ref","dt","cc","frm","sdr","adx","vpa",
+  "vpmute","vpos","vconp","wta","hl","s","u_tz","u_his","u_h","u_w",
+  "u_ah","u_aw","u_cd","u_nplug","u_nmime","biw","bih","brdim","vis",
+  "rsz","abl","pp","psd","dtd","xpc","pvsid","lmt","eid","crd"
+]);
+
+const PARAM_MEANING = {
+  iu:"Ad unit path. Different ad unit can have different demand, floors and line items.",
+  iu_parts:"Ad unit parts used in multi-size / SRA request.",
+  sz:"Ad sizes requested. Missing bigger sizes can reduce competition and CPM.",
+  cust_params:"Page-level custom targeting. Missing or wrong values can block premium line items.",
+  ppid:"Publisher Provided ID. Missing PPID can reduce identity / audience demand.",
+  description_url:"Description URL for video / outstream. Wrong or missing value can cause unfilled.",
+  url:"Page URL sent to GAM. Wrong domain/page can affect brand safety, floors and demand.",
+  gdpr:"GDPR applies flag. Difference can change consent and eligible demand.",
+  gdpr_consent:"GDPR consent string. Missing/invalid consent can reduce personalized demand.",
+  us_privacy:"US privacy string. Difference can limit demand.",
+  npa:"Non-personalized ads flag. npa=1 can reduce CPM.",
+  tfcd:"Tag for child-directed treatment. tfcd=1 can heavily limit demand.",
+  tfua:"Tag for users under age of consent. Can limit demand.",
+  gdfp_req:"GAM request flag.",
+  output:"Response output type.",
+  impl:"Implementation type.",
+  env:"Environment, for example video player environment.",
+  vpa:"Video play type: autoplay / click-to-play.",
+  vpmute:"Video muted status.",
+  vpos:"Video position: preroll / midroll / postroll.",
+  description_url:"Video description URL.",
+  unviewed_position_start:"Delayed impression / viewability related parameter.",
+  adsid:"Ad session ID.",
+  sid:"Session ID.",
+  cookie:"Cookie related value.",
+  lmt:"Limit ad tracking flag. lmt=1 can reduce CPM."
+};
+
+function extractUrl(text) {
+  text = text.trim();
+  const match = text.match(/https?:\/\/[^\s"'<>]+/i);
+  return match ? match[0].replace(/&amp;/g, "&") : text.replace(/&amp;/g, "&");
+}
+
+function safeDecode(value) {
+  try { return decodeURIComponent(String(value).replace(/\+/g, " ")); }
+  catch { return String(value); }
+}
+
+function parseNestedParams(value, prefix, output) {
+  if (!value) return;
+  safeDecode(value).split("&").forEach(pair => {
+    if (!pair) return;
+    const index = pair.indexOf("=");
+    const key = index >= 0 ? pair.slice(0, index) : pair;
+    const val = index >= 0 ? pair.slice(index + 1) : "";
+    output[prefix + "." + safeDecode(key)] = safeDecode(val);
+  });
+}
+
+function parseRequest(text) {
+  const raw = extractUrl(text);
+  const output = {};
+
+  let query = "";
+  try {
+    const url = new URL(raw);
+    output["_host"] = url.hostname;
+    output["_path"] = url.pathname;
+    query = url.search.replace(/^\?/, "");
+  } catch {
+    query = raw.includes("?") ? raw.split("?").slice(1).join("?") : raw;
+  }
+
+  new URLSearchParams(query).forEach((value, key) => {
+    output[key] = value;
+  });
+
+  if (output.cust_params) parseNestedParams(output.cust_params, "cust_params", output);
+  if (output.scp) parseNestedParams(output.scp, "scp", output);
+  if (output.prev_scp) parseNestedParams(output.prev_scp, "prev_scp", output);
+
+  return output;
+}
+
+function normalize(value) {
+  return String(value ?? "").trim();
+}
+
+function sizeList(value) {
+  if (!value) return [];
+  return safeDecode(value).split(/[|,]/).map(v => v.trim()).filter(Boolean);
+}
+
+function escapeHTML(value) {
+  return String(value ?? "")
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#039;");
+}
+
+function compareRequests() {
+  const text1 = $("request1").value.trim();
+  const text2 = $("request2").value.trim();
+
+  if (!text1 || !text2) {
+    alert("Paste both requests first.\n\nRequest 1 = High CPM / Filled\nRequest 2 = Low CPM / Unfilled");
+    return;
+  }
+
+  const good = parseRequest(text1);
+  const bad = parseRequest(text2);
+
+  const keys = [...new Set([...Object.keys(good), ...Object.keys(bad)])]
+    .filter(key => !IGNORE_PARAMS.has(key))
+    .sort((a,b) => importance(b) - importance(a) || a.localeCompare(b));
+
+  lastRows = keys.map(key => {
+    const v1 = normalize(good[key]);
+    const v2 = normalize(bad[key]);
+
+    let status = "same";
+    if (v1 && !v2) status = "missing";
+    else if (!v1 && v2) status = "extra";
+    else if (v1 !== v2) status = "diff";
+
+    return { key, v1, v2, status };
+  });
+
+  const issues = diagnose(good, bad, lastRows);
+
+  const diffCount = lastRows.filter(r => r.status === "diff").length;
+  const missingCount = lastRows.filter(r => r.status === "missing").length;
+  const sameCount = lastRows.filter(r => r.status === "same").length;
+  const similarity = keys.length ? Math.round((sameCount / keys.length) * 100) : 100;
+  const critical = issues.filter(i => i.level === "critical").length;
+
+  $("statScore").textContent = similarity + "%";
+  $("statDiff").textContent = diffCount;
+  $("statMissing").textContent = missingCount;
+  $("statCritical").textContent = critical;
+
+  if (critical > 0) {
+    $("verdictTitle").textContent = "🚨 Likely reason found";
+    $("verdictText").textContent =
+      `Both requests are ${similarity}% similar, but ${critical} critical difference(s) can explain low CPM / unfilled. Fix the red issues first, then test again.`;
+  } else if (diffCount + missingCount > 0) {
+    $("verdictTitle").textContent = "⚠️ Differences found";
+    $("verdictText").textContent =
+      `Both requests are ${similarity}% similar. No single critical blocker was confirmed, but the differences below can affect demand, floors, targeting or eligibility.`;
+  } else {
+    $("verdictTitle").textContent = "✅ Requests look almost same";
+    $("verdictText").textContent =
+      "Important parameters are matching. Low CPM / unfilled may be due to time, geo, user, advertiser budget, floor, frequency cap, line item priority, or demand fluctuation, not request setup.";
+  }
+
+  $("issues").innerHTML = issues.length
+    ? issues.map(issue => `
+      <div class="issue">
+        <div class="issue-icon">${issue.icon}</div>
+        <div>
+          <h3>${escapeHTML(issue.title)} <span class="badge ${issue.level === "critical" ? "red" : issue.level === "warning" ? "amber" : "blue"}">${issue.level.toUpperCase()}</span></h3>
+          <p>${escapeHTML(issue.detail)}</p>
+          <p><b>Fix:</b> ${escapeHTML(issue.fix)}</p>
+        </div>
+      </div>`).join("")
+    : `<div class="empty">No major issue found in important parameters.</div>`;
+
+  renderTable();
+  $("result").style.display = "block";
+  $("result").scrollIntoView({behavior:"smooth", block:"start"});
+
+  lastReport = buildReport(similarity, issues, lastRows);
+}
+
+function importance(key) {
+  const order = ["iu","sz","cust_params","description_url","url","ppid","gdpr","gdpr_consent","npa","tfcd","tfua","us_privacy","lmt"];
+  const index = order.indexOf(key);
+  if (index >= 0) return 100 - index;
+  if (key.startsWith("cust_params.")) return 70;
+  if (key.startsWith("scp.")) return 60;
+  return 10;
+}
+
+function diagnose(good, bad, rows) {
+  const issues = [];
+
+  function add(level, icon, title, detail, fix) {
+    issues.push({level, icon, title, detail, fix});
+  }
+
+  if (good.iu && bad.iu && good.iu !== bad.iu) {
+    add("critical","🎯","Different ad unit",
+      `Good request ad unit is ${good.iu}, but problem request is ${bad.iu}. Different ad units can have different line items, floors, demand and CPM.`,
+      "Confirm both tags are using the intended ad unit. Check GAM line item targeting for the low CPM ad unit.");
+  }
+
+  if (good.iu && !bad.iu) {
+    add("critical","🎯","Ad unit missing in problem request",
+      "The high CPM request has iu, but the low CPM / unfilled request does not.",
+      "Check GPT defineSlot() ad unit path in the problem tag.");
+  }
+
+  const goodSizes = sizeList(good.sz);
+  const badSizes = sizeList(bad.sz);
+  const missingSizes = goodSizes.filter(size => !badSizes.includes(size));
+
+  if (missingSizes.length) {
+    add("critical","📐","Important ad sizes missing",
+      `Good request has ${goodSizes.join(", ")}. Problem request has ${badSizes.join(", ") || "no sizes"}. Missing: ${missingSizes.join(", ")}.`,
+      "Add the missing sizes in defineSlot / size mapping. Bigger sizes like 970x250, 300x600, 336x280 usually bring more competition.");
+  }
+
+  if (good.cust_params && !bad.cust_params) {
+    add("critical","🏷️","cust_params missing",
+      `Good request sends cust_params=${good.cust_params}, but problem request sends no cust_params. Premium line items may be targeted on these key-values.`,
+      "Add the same page-level / slot-level targeting using googletag.pubads().setTargeting() or slot.setTargeting().");
+  } else {
+    rows
+      .filter(r => r.key.startsWith("cust_params.") && r.status !== "same")
+      .slice(0, 8)
+      .forEach(r => {
+        add(r.status === "missing" ? "critical" : "warning","🏷️",
+          `Targeting difference: ${r.key.replace("cust_params.","")}`,
+          `Good value: ${r.v1 || "missing"} | Problem value: ${r.v2 || "missing"}.`,
+          "Match this key-value exactly. Check spelling, case, category, section, device, page type and template targeting.");
+      });
+  }
+
+  if (good.ppid && !bad.ppid) {
+    add("warning","🪪","PPID missing",
+      "Good request has PPID, problem request does not. This can reduce audience / identity based demand.",
+      "Set PPID using googletag.pubads().setPublisherProvidedId() before display, if PPID is used on the good page.");
+  }
+
+  if (good.description_url && !bad.description_url) {
+    add("critical","🎥","description_url missing",
+      `Good request has description_url=${good.description_url}, but problem request does not. For video/outstream this can cause unfilled or low demand.`,
+      "Add description_url in the video tag / GPT request exactly like the working request.");
+  } else if (good.description_url && bad.description_url && good.description_url !== bad.description_url) {
+    add("warning","🎥","description_url is different",
+      `Good: ${good.description_url} | Problem: ${bad.description_url}`,
+      "Confirm the problem page domain/path is approved and matches the inventory / line item targeting.");
+  }
+
+  if (good.url && bad.url && good.url !== bad.url) {
+    let goodHost = "", badHost = "";
+    try { goodHost = new URL(good.url).hostname; } catch {}
+    try { badHost = new URL(bad.url).hostname; } catch {}
+
+    add(goodHost && badHost && goodHost !== badHost ? "critical" : "warning","🌐",
+      goodHost !== badHost ? "Different page domain" : "Different page URL",
+      `Good URL: ${good.url} | Problem URL: ${bad.url}`,
+      "Check if the problem domain/page is approved in GAM, AdX, line items, floors and brand safety settings.");
+  }
+
+  if (bad.npa === "1" && good.npa !== "1") {
+    add("critical","🚫","Non-personalized ads enabled",
+      "Problem request has npa=1. This can reduce personalized demand and CPM.",
+      "Check consent / privacy settings. Do not set npa=1 unless required.");
+  }
+
+  if (bad.tfcd === "1" && good.tfcd !== "1") {
+    add("critical","👶","Child-directed treatment enabled",
+      "Problem request has tfcd=1. This can heavily limit demand.",
+      "Remove setTagForChildDirectedTreatment(1) unless the inventory is truly child-directed.");
+  }
+
+  if (bad.tfua === "1" && good.tfua !== "1") {
+    add("warning","⚠️","Under-age treatment enabled",
+      "Problem request has tfua=1, good request does not.",
+      "Check setTagForUnderAgeOfConsent() usage.");
+  }
+
+  if (good.gdpr_consent && !bad.gdpr_consent) {
+    add("warning","🇪🇺","GDPR consent missing",
+      "Good request has gdpr_consent, problem request does not. EU demand can drop without consent string.",
+      "Check CMP loading order. GPT should load / request after consent is available.");
+  }
+
+  if (bad.lmt === "1" && good.lmt !== "1") {
+    add("warning","📍","Limit ad tracking enabled",
+      "Problem request has lmt=1. This can reduce targeting and CPM.",
+      "Check app / device privacy setting and SDK configuration.");
+  }
+
+  if (good._host && bad._host && good._host !== bad._host) {
+    add("warning","🖥️","Different ad server host",
+      `Good host: ${good._host} | Problem host: ${bad._host}`,
+      "Confirm both requests are from the same GAM network / implementation type.");
+  }
+
+  const ignoredOnly = rows.every(r => r.status === "same");
+  if (ignoredOnly) {
+    add("info","✅","No important request difference",
+      "After ignoring correlator, tile and random values, both requests look same.",
+      "Check geo, time, floor, frequency cap, line item budget/pacing, advertiser demand and user segment.");
+  }
+
+  return issues;
+}
+
+function renderTable() {
+  const rows = lastRows.filter(row => {
+    if (activeFilter === "all") return true;
+    if (activeFilter === "diff") return row.status === "diff" || row.status === "extra";
+    if (activeFilter === "missing") return row.status === "missing";
+    if (activeFilter === "same") return row.status === "same";
+    return true;
+  });
+
+  $("compareTable").innerHTML = rows.length
+    ? rows.map(row => {
+      const badge =
+        row.status === "same" ? `<span class="badge green">SAME</span>` :
+        row.status === "missing" ? `<span class="badge red">MISSING</span>` :
+        row.status === "extra" ? `<span class="badge amber">EXTRA</span>` :
+        `<span class="badge amber">DIFFERENT</span>`;
+
+      const meaning =
+        PARAM_MEANING[row.key] ||
+        (row.key.startsWith("cust_params.") ? "Custom targeting key-value inside cust_params." :
+         row.key.startsWith("scp.") ? "Slot-level custom targeting." : "-");
+
+      return `
+        <tr class="${row.status}">
+          <td class="param">${escapeHTML(row.key)}</td>
+          <td>${badge}</td>
+          <td class="mono">${escapeHTML(row.v1 || "-")}</td>
+          <td class="mono">${escapeHTML(row.v2 || "-")}</td>
+          <td>${escapeHTML(meaning)}</td>
+        </tr>`;
+    }).join("")
+    : `<tr><td colspan="5" class="empty">No parameters in this filter.</td></tr>`;
+}
+
+function buildReport(similarity, issues, rows) {
+  let report = `Ad Request Differentiator Report\nSimilarity: ${similarity}%\n\nWhat is wrong:\n`;
+
+  issues.forEach((issue, index) => {
+    report += `${index + 1}. [${issue.level.toUpperCase()}] ${issue.title}\n${issue.detail}\nFix: ${issue.fix}\n\n`;
+  });
+
+  report += `Differences:\n`;
+  rows.filter(r => r.status !== "same").forEach(r => {
+    report += `- ${r.key}: Good="${r.v1 || "-"}" | Problem="${r.v2 || "-"}" | ${r.status}\n`;
+  });
+
+  return report;
+}
+
+document.querySelectorAll("[data-filter]").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    renderTable();
+  };
+});
+
+$("compareBtn").onclick = compareRequests;
+
+$("swapBtn").onclick = () => {
+  const temp = $("request1").value;
+  $("request1").value = $("request2").value;
+  $("request2").value = temp;
+};
+
+$("clearBtn").onclick = () => {
+  $("request1").value = "";
+  $("request2").value = "";
+  $("result").style.display = "none";
+  lastReport = "";
+  lastRows = [];
+};
+
+$("copyBtn").onclick = async () => {
+  if (!lastReport) {
+    alert("Compare requests first.");
+    return;
+  }
+  await navigator.clipboard.writeText(lastReport);
+  $("copyBtn").textContent = "Copied ✓";
+  setTimeout(() => $("copyBtn").textContent = "Copy Report", 1400);
+};
+
+$("sampleBtn").onclick = () => {
+  $("request1").value =
+    "https://securepubads.g.doubleclick.net/gampad/ads?iu=/12345678/example.com/home_top&sz=728x90|970x250|300x250&cust_params=section%3Dhome%26device%3Ddesktop%26page_type%3Darticle&ppid=user123&description_url=https%3A%2F%2Fexample.com%2F&url=https%3A%2F%2Fexample.com%2Farticle&correlator=111111";
+
+  $("request2").value =
+    "https://securepubads.g.doubleclick.net/gampad/ads?iu=/12345678/example.com/home_top&sz=728x90&cust_params=section%3Dhome%26device%3Dmobile&url=https%3A%2F%2Fexample.com%2Farticle&npa=1&correlator=222222";
+
+  compareRequests();
+};
+</script>
+
+</body>
+</html>
