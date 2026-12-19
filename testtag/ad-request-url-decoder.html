@@ -1,1700 +1,279 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-
-    <!-- =========================
-         GOOGLE ANALYTICS
-    ========================== -->
-
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZK40W0H1B0"></script>
-
-    <script>
-        window.dataLayer = window.dataLayer || [];
-
-        function gtag() {
-            dataLayer.push(arguments);
-        }
-
-        gtag('js', new Date());
-
-        gtag('config', 'G-ZK40W0H1B0');
-    </script>
-
-
-    <!-- =========================
-         SEO
-    ========================== -->
-
-    <title>
-        Ad Request URL Decoder | PubsRate AdTech Tools
-    </title>
-
-    <meta
-        name="description"
-        content="Free Ad Request URL Decoder for decoding and analyzing advertising request URLs, parameters, values and tracking information."
-    >
-
-    <meta
-        name="robots"
-        content="index, follow"
-    >
-
-    <link
-        rel="canonical"
-        href="https://pubsrate.com/tools/ad-request-url-decoder.html"
-    >
-
-
-    <!-- =========================
-         OPEN GRAPH
-    ========================== -->
-
-    <meta
-        property="og:type"
-        content="website"
-    >
-
-    <meta
-        property="og:title"
-        content="Ad Request URL Decoder | PubsRate"
-    >
-
-    <meta
-        property="og:description"
-        content="Decode and analyze advertising request URLs and their parameters with PubsRate's free AdTech tool."
-    >
-
-    <meta
-        property="og:url"
-        content="https://pubsrate.com/tools/ad-request-url-decoder.html"
-    >
-
-    <meta
-        property="og:site_name"
-        content="PubsRate"
-    >
-
-
-    <style>
-
-        * {
-            box-sizing: border-box;
-        }
-
-
-        body {
-            margin: 0;
-
-            font-family:
-                Arial,
-                Helvetica,
-                sans-serif;
-
-            background: #f5f7fb;
-
-            color: #1f2937;
-        }
-
-
-        /* =========================
-           HEADER
-        ========================== */
-
-        header {
-            background: #111827;
-
-            color: white;
-
-            padding: 18px 20px;
-        }
-
-
-        .header-container {
-            max-width: 1150px;
-
-            margin: auto;
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-        }
-
-
-        .logo {
-            font-size: 27px;
-
-            font-weight: bold;
-
-            color: white;
-
-            text-decoration: none;
-        }
-
-
-        .logo span {
-            color: #38bdf8;
-        }
-
-
-        nav a {
-            color: white;
-
-            text-decoration: none;
-
-            margin-left: 25px;
-
-            font-size: 15px;
-        }
-
-
-        nav a:hover {
-            color: #38bdf8;
-        }
-
-
-        /* =========================
-           MAIN
-        ========================== */
-
-        .container {
-            max-width: 1150px;
-
-            margin: auto;
-
-            padding: 40px 20px;
-        }
-
-
-        /* =========================
-           HERO
-        ========================== */
-
-        .hero {
-            background: white;
-
-            padding: 40px;
-
-            border-radius: 18px;
-
-            box-shadow:
-                0 4px 15px rgba(0,0,0,0.07);
-
-            margin-bottom: 30px;
-        }
-
-
-        .badge {
-            display: inline-block;
-
-            background: #e0f2fe;
-
-            color: #0369a1;
-
-            padding:
-                7px 13px;
-
-            border-radius: 20px;
-
-            font-size: 13px;
-
-            font-weight: bold;
-
-            margin-bottom: 15px;
-        }
-
-
-        .hero h1 {
-            margin:
-                0 0 15px;
-
-            font-size: 40px;
-        }
-
-
-        .hero p {
-            max-width: 850px;
-
-            color: #64748b;
-
-            line-height: 1.7;
-
-            font-size: 17px;
-        }
-
-
-        /* =========================
-           TOOL CARD
-        ========================== */
-
-        .tool-card {
-            background: white;
-
-            padding: 30px;
-
-            border-radius: 16px;
-
-            box-shadow:
-                0 4px 15px rgba(0,0,0,0.06);
-
-            margin-bottom: 30px;
-        }
-
-
-        .tool-card h2 {
-            margin-top: 0;
-
-            font-size: 25px;
-        }
-
-
-        textarea {
-            width: 100%;
-
-            min-height: 180px;
-
-            padding: 16px;
-
-            border:
-                1px solid #cbd5e1;
-
-            border-radius: 10px;
-
-            font-family:
-                Consolas,
-                Monaco,
-                monospace;
-
-            font-size: 14px;
-
-            line-height: 1.6;
-
-            resize: vertical;
-
-            outline: none;
-        }
-
-
-        textarea:focus {
-            border-color: #2563eb;
-
-            box-shadow:
-                0 0 0 3px
-                rgba(37,99,235,0.10);
-        }
-
-
-        /* =========================
-           BUTTONS
-        ========================== */
-
-        .buttons {
-            display: flex;
-
-            gap: 12px;
-
-            flex-wrap: wrap;
-
-            margin-top: 15px;
-        }
-
-
-        button {
-            border: none;
-
-            cursor: pointer;
-
-            padding:
-                12px 20px;
-
-            border-radius: 8px;
-
-            font-size: 15px;
-
-            font-weight: bold;
-        }
-
-
-        .decode-btn {
-            background: #2563eb;
-
-            color: white;
-        }
-
-
-        .decode-btn:hover {
-            background: #1d4ed8;
-        }
-
-
-        .example-btn {
-            background: #e2e8f0;
-
-            color: #1e293b;
-        }
-
-
-        .example-btn:hover {
-            background: #cbd5e1;
-        }
-
-
-        .clear-btn {
-            background: #fee2e2;
-
-            color: #991b1b;
-        }
-
-
-        .clear-btn:hover {
-            background: #fecaca;
-        }
-
-
-        /* =========================
-           RESULT
-        ========================== */
-
-        .result {
-            display: none;
-
-            margin-top: 25px;
-        }
-
-
-        .result.visible {
-            display: block;
-        }
-
-
-        .result-header {
-            background: #ecfdf5;
-
-            border:
-                1px solid #86efac;
-
-            border-radius: 12px;
-
-            padding: 20px;
-
-            margin-bottom: 20px;
-        }
-
-
-        .result-header h3 {
-            margin:
-                0 0 8px;
-
-            font-size: 21px;
-        }
-
-
-        .result-header p {
-            margin: 0;
-
-            color: #475569;
-        }
-
-
-        /* =========================
-           URL SUMMARY
-        ========================== */
-
-        .url-summary {
-            display: grid;
-
-            grid-template-columns:
-                repeat(3, 1fr);
-
-            gap: 15px;
-
-            margin-bottom: 20px;
-        }
-
-
-        .summary-card {
-            background: #f8fafc;
-
-            border:
-                1px solid #e2e8f0;
-
-            border-radius: 10px;
-
-            padding: 18px;
-
-            text-align: center;
-        }
-
-
-        .summary-number {
-            font-size: 27px;
-
-            font-weight: bold;
-
-            color: #2563eb;
-        }
-
-
-        .summary-label {
-            font-size: 13px;
-
-            color: #64748b;
-
-            margin-top: 5px;
-        }
-
-
-        /* =========================
-           BASE URL
-        ========================== */
-
-        .base-url {
-            background: #f8fafc;
-
-            border:
-                1px solid #e2e8f0;
-
-            padding: 18px;
-
-            border-radius: 10px;
-
-            margin-bottom: 20px;
-        }
-
-
-        .base-url strong {
-            display: block;
-
-            margin-bottom: 8px;
-        }
-
-
-        .base-url code {
-            display: block;
-
-            word-break: break-all;
-
-            color: #334155;
-
-            line-height: 1.6;
-        }
-
-
-        /* =========================
-           PARAMETERS
-        ========================== */
-
-        .parameter-table-wrapper {
-            overflow-x: auto;
-
-            border:
-                1px solid #e2e8f0;
-
-            border-radius: 10px;
-        }
-
-
-        table {
-            width: 100%;
-
-            border-collapse: collapse;
-
-            min-width: 650px;
-        }
-
-
-        th {
-            background: #111827;
-
-            color: white;
-
-            text-align: left;
-
-            padding: 13px;
-
-            font-size: 14px;
-        }
-
-
-        td {
-            padding: 13px;
-
-            border-bottom:
-                1px solid #e2e8f0;
-
-            vertical-align: top;
-
-            font-size: 14px;
-        }
-
-
-        tr:last-child td {
-            border-bottom: none;
-        }
-
-
-        td:first-child {
-            font-weight: bold;
-
-            color: #2563eb;
-
-            width: 25%;
-        }
-
-
-        td:nth-child(2) {
-            color: #475569;
-
-            word-break: break-word;
-        }
-
-
-        td:nth-child(3) {
-            color: #1f2937;
-
-            word-break: break-word;
-        }
-
-
-        /* =========================
-           HIGHLIGHTS
-        ========================== */
-
-        .highlight-section {
-            margin-top: 25px;
-        }
-
-
-        .highlight-section h3 {
-            font-size: 20px;
-
-            margin-bottom: 12px;
-        }
-
-
-        .highlight-list {
-            display: grid;
-
-            grid-template-columns:
-                repeat(2, 1fr);
-
-            gap: 12px;
-        }
-
-
-        .highlight-card {
-            background: #f8fafc;
-
-            border:
-                1px solid #e2e8f0;
-
-            border-radius: 10px;
-
-            padding: 15px;
-        }
-
-
-        .highlight-card strong {
-            display: block;
-
-            color: #2563eb;
-
-            margin-bottom: 5px;
-        }
-
-
-        .highlight-card span {
-            color: #64748b;
-
-            font-size: 14px;
-
-            word-break: break-word;
-
-            line-height: 1.5;
-        }
-
-
-        /* =========================
-           INFORMATION
-        ========================== */
-
-        .info-section {
-            background: white;
-
-            padding: 30px;
-
-            border-radius: 16px;
-
-            box-shadow:
-                0 4px 15px rgba(0,0,0,0.05);
-
-            margin-bottom: 30px;
-        }
-
-
-        .info-section h2 {
-            margin-top: 0;
-
-            font-size: 25px;
-        }
-
-
-        .info-section h3 {
-            margin-top: 25px;
-
-            font-size: 19px;
-        }
-
-
-        .info-section p {
-            color: #64748b;
-
-            line-height: 1.7;
-        }
-
-
-        .info-section ul {
-            color: #64748b;
-
-            line-height: 1.8;
-        }
-
-
-        code {
-            background: #f1f5f9;
-
-            padding:
-                2px 6px;
-
-            border-radius: 4px;
-
-            font-family: monospace;
-        }
-
-
-        /* =========================
-           FOOTER
-        ========================== */
-
-        footer {
-            text-align: center;
-
-            padding: 45px 20px;
-
-            color: #64748b;
-        }
-
-
-        /* =========================
-           MOBILE
-        ========================== */
-
-        @media (max-width: 800px) {
-
-            .header-container {
-                flex-direction: column;
-
-                gap: 15px;
-            }
-
-
-            nav a {
-                margin:
-                    0 7px;
-
-                font-size: 14px;
-            }
-
-
-            .hero {
-                padding: 28px;
-            }
-
-
-            .hero h1 {
-                font-size: 32px;
-            }
-
-
-            .tool-card {
-                padding: 22px;
-            }
-
-
-            .url-summary {
-                grid-template-columns:
-                    1fr;
-            }
-
-
-            .highlight-list {
-                grid-template-columns:
-                    1fr;
-            }
-
-        }
-
-    </style>
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GAM Request Replay Tool - Filled Unfilled & Creative Preview</title>
+<meta name="description" content="Paste GAM gampad/ads request, replay it, check filled or unfilled status, creative ID, advertiser ID and preview returned creative.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pubsrate.com/testtag/gam-request-replay.html">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
+body{background:#0f1115;color:#fff}.tool{min-height:100vh;display:flex;flex-direction:column}
+header{display:flex;gap:10px;align-items:center;padding:10px 16px;background:#1a1d24;flex-wrap:wrap}
+header h1{font-size:18px;margin-right:auto}
+button{border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+#run{background:#16a34a;color:#fff}#parse{background:#f59e0b;color:#000}#clear{background:#262a35;color:#fff}
+.status{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:14px 16px;background:#111318}
+@media(max-width:900px){.status{grid-template-columns:1fr}}
+.box{background:#1a1d24;border:2px solid #262a35;border-radius:16px;padding:16px}
+.box small{color:#9aa0aa;text-transform:uppercase;font-weight:800;font-size:11px}
+.box b{display:block;font-size:22px;margin-top:5px;word-break:break-all}
+.box.filled{border-color:#22c55e;background:#052e16}
+.box.unfilled{border-color:#ef4444;background:#2a0a0a}
+.settings{background:#15181f;border-bottom:2px solid #f59e0b;padding:10px 16px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+@media(max-width:900px){.settings{grid-template-columns:1fr}}
+.settings label{font-size:11px;font-weight:800;color:#fcd34d;text-transform:uppercase;display:block;margin-bottom:5px}
+.settings input{width:100%;background:#262a35;color:#fff;border:1px solid #333;border-radius:9px;padding:10px}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.left,.right{display:flex;flex-direction:column;min-height:0}
+.left{border-right:1px solid #262a35}
+h2{font-size:13px;padding:12px 16px;background:#1a1d24;color:#fcd34d;text-transform:uppercase}
+textarea{background:#111318;color:#e5e7eb;border:0;padding:16px;font-family:Consolas,monospace;font-size:12px;line-height:1.6;resize:vertical;outline:none;min-height:130px}
+#params{flex:1;overflow:auto;padding:10px;max-height:420px}
+.row{display:grid;grid-template-columns:170px 1fr 34px;gap:8px;margin-bottom:7px}
+.row input{background:#1a1d24;color:#fff;border:1px solid #262a35;border-radius:8px;padding:9px;font-family:Consolas,monospace;font-size:12px;width:100%}
+.row input:first-child{color:#fcd34d;font-weight:700}
+.del{background:#2a0a0a;color:#fca5a5;padding:0}
+#logs{overflow:auto;padding:10px;font-family:Consolas,monospace;font-size:12px;line-height:1.7;max-height:260px}
+.log{padding:7px 9px;border-bottom:1px solid #1f232e;word-break:break-all;white-space:pre-wrap}
+.log.ad{background:#2a1a05;border-left:3px solid #f59e0b}
+.log.ok{background:#0a1f14;border-left:3px solid #22c55e}
+.log.error{background:#2a0a0a;border-left:3px solid #ef4444;color:#fca5a5}
+.url{color:#93c5fd}.empty{color:#9aa0aa;text-align:center;padding:24px}
+#preview{width:100%;height:360px;border:0;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td{border-bottom:1px solid #222;padding:7px;word-break:break-all}
+td:first-child{color:#fcd34d;width:190px;font-weight:700;font-family:Consolas,monospace}
+#creativeInfo{padding:10px}
+.seo{max-width:900px;margin:0 auto;padding:50px 20px;line-height:1.8;color:#d1d5db}
+.seo h2{background:none;color:#fff;font-size:28px;text-transform:none;padding:0}
+</style>
 </head>
-
-
 <body>
+<div class="tool">
+<header><h1>GAM Request Replay Tool</h1>
+<button id="clear">Clear</button>
+<button id="parse">Parse Parameters</button>
+<button id="run">Replay + Check Filled</button></header>
 
-
-<!-- =========================
-     HEADER
-========================= -->
-
-<header>
-
-    <div class="header-container">
-
-        <a
-            href="../index.html"
-            class="logo"
-        >
-            Pubs<span>Rate</span>
-        </a>
-
-
-        <nav>
-
-            <a href="../index.html">
-                Home
-            </a>
-
-            <a href="../publishers/">
-                Publishers
-            </a>
-
-            <a href="../advertising/">
-                Advertising
-            </a>
-
-            <a href="../tools/">
-                Tools
-            </a>
-
-        </nav>
-
-    </div>
-
-</header>
-
-
-<main class="container">
-
-
-<!-- =========================
-     HERO
-========================= -->
-
-<section class="hero">
-
-    <div class="badge">
-        🔍 ADTECH DEBUGGING TOOL
-    </div>
-
-
-    <h1>
-        Ad Request URL Decoder
-    </h1>
-
-
-    <p>
-        Decode and analyze advertising request URLs.
-        Quickly separate the base URL, query parameters
-        and decoded values to help troubleshoot ad requests,
-        targeting parameters and AdTech integrations.
-    </p>
-
+<section class="status">
+<div class="box" id="statusBox"><small>Ad Status</small><b id="statusText">Not Run</b></div>
+<div class="box"><small>Creative ID</small><b id="creativeId">-</b></div>
+<div class="box"><small>Size / Ad Unit</small><b id="sizeText" style="font-size:15px">-</b></div>
 </section>
 
-
-<!-- =========================
-     DECODER
-========================= -->
-
-<section class="tool-card">
-
-    <h2>
-        Paste Ad Request URL
-    </h2>
-
-
-    <p style="color:#64748b; line-height:1.6;">
-
-        Paste an advertising request URL below.
-        The tool runs entirely in your browser and
-        does not send the URL to a server.
-
-    </p>
-
-
-    <textarea
-        id="urlInput"
-        placeholder="https://example.com/ad?site=example.com&size=300x250&format=json"
-    ></textarea>
-
-
-    <div class="buttons">
-
-        <button
-            class="decode-btn"
-            onclick="decodeURL()"
-        >
-            Decode URL
-        </button>
-
-
-        <button
-            class="example-btn"
-            onclick="loadExample()"
-        >
-            Load Example
-        </button>
-
-
-        <button
-            class="clear-btn"
-            onclick="clearDecoder()"
-        >
-            Clear
-        </button>
-
-    </div>
-
-
-    <!-- =========================
-         RESULT
-    ========================== -->
-
-    <div
-        id="result"
-        class="result"
-    >
-
-        <div
-            id="resultHeader"
-            class="result-header"
-        ></div>
-
-
-        <div
-            id="summary"
-            class="url-summary"
-        ></div>
-
-
-        <div
-            id="baseURL"
-            class="base-url"
-        ></div>
-
-
-        <div class="parameter-table-wrapper">
-
-            <table>
-
-                <thead>
-
-                    <tr>
-
-                        <th>
-                            Parameter
-                        </th>
-
-                        <th>
-                            Encoded Value
-                        </th>
-
-                        <th>
-                            Decoded Value
-                        </th>
-
-                    </tr>
-
-                </thead>
-
-
-                <tbody
-                    id="parameterBody"
-                ></tbody>
-
-            </table>
-
-        </div>
-
-
-        <div
-            id="highlights"
-            class="highlight-section"
-        ></div>
-
-    </div>
-
+<section class="settings">
+<div><label>Ad Unit Path - auto detected, edit if wrong</label>
+<input id="adUnit" placeholder="/182251254/your_ad_unit"></div>
+<div><label>Size</label><input id="size" placeholder="970x250"></div>
+<div><label>PPID</label><input id="ppid" placeholder="optional"></div>
 </section>
 
-
-<!-- =========================
-     INFORMATION
-========================= -->
-
-<section class="info-section">
-
-    <h2>
-        What is an Ad Request URL?
-    </h2>
-
-
-    <p>
-        An ad request URL is a URL used by an advertising
-        platform, ad server, SDK or video player to request
-        advertising information. It can contain many
-        parameters describing the publisher, ad placement,
-        device, content, targeting and other request details.
-    </p>
-
-
-    <h3>
-        Why decode an ad request?
-    </h3>
-
-
-    <p>
-        Advertising request URLs can become difficult to read
-        because parameter values are often URL encoded.
-        Decoding the URL makes it easier to understand the
-        information being passed between advertising systems.
-    </p>
-
-
-    <h3>
-        Common advertising URL parameters
-    </h3>
-
-
-    <ul>
-
-        <li>
-            <strong>sz / size</strong> — ad slot dimensions
-        </li>
-
-        <li>
-            <strong>iu</strong> — inventory or ad unit path
-        </li>
-
-        <li>
-            <strong>site</strong> — website or domain information
-        </li>
-
-        <li>
-            <strong>description_url</strong> — content or page URL
-        </li>
-
-        <li>
-            <strong>correlator</strong> — request/cache-busting value
-        </li>
-
-        <li>
-            <strong>output</strong> — requested response format
-        </li>
-
-        <li>
-            <strong>env</strong> — advertising environment
-        </li>
-
-        <li>
-            <strong>gdfp_req</strong> — Google ad request indicator
-        </li>
-
-    </ul>
-
-
-    <h3>
-        URL encoding
-    </h3>
-
-
-    <p>
-        Characters such as spaces, ampersands and special
-        characters can be encoded inside URLs. For example,
-        <code>%20</code> represents a space and
-        <code>%3A</code> represents a colon. This tool
-        converts URL-encoded values into a readable format.
-    </p>
-
+<main>
+<section class="left">
+<h2>1. Paste Full GAM Request</h2>
+<textarea id="input" spellcheck="false" placeholder="https://securepubads.g.doubleclick.net/gampad/ads?..."></textarea>
+<h2>2. Edit Parameters</h2>
+<div id="params"><div class="empty">Paste request and click Parse</div></div>
+<h2>3. New Raw Request</h2>
+<textarea id="output" readonly></textarea>
 </section>
 
-
-<!-- =========================
-     SEO CONTENT
-========================= -->
-
-<section class="info-section">
-
-    <h2>
-        Ad Request URL Decoder for AdTech Professionals
-    </h2>
-
-
-    <p>
-        PubsRate's Ad Request URL Decoder is designed for
-        publishers, AdOps professionals, developers and
-        advertising technology teams who need to inspect
-        advertising request URLs quickly.
-    </p>
-
-
-    <h2>
-        Troubleshooting Advertising Requests
-    </h2>
-
-
-    <p>
-        When troubleshooting an advertising implementation,
-        inspecting the request URL can help identify missing
-        parameters, incorrect values, unexpected encoding
-        and configuration problems.
-    </p>
-
-
-    <h2>
-        Google Ad Manager and Ad Request URLs
-    </h2>
-
-
-    <p>
-        Google Ad Manager and other advertising platforms can
-        generate complex request URLs containing inventory,
-        size, targeting, cache-busting and other information.
-        Decoding these values can make debugging easier.
-    </p>
-
-
-    <h2>
-        Free Advertising URL Decoder
-    </h2>
-
-
-    <p>
-        This PubsRate tool processes the URL locally in your
-        browser. It is designed as a quick utility for
-        inspecting advertising requests without requiring
-        additional software.
-    </p>
-
+<section class="right">
+<h2>Creative Preview</h2>
+<iframe id="preview" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+<h2>Creative Details</h2>
+<div id="creativeInfo"><div class="empty">No creative yet</div></div>
+<h2>Requests</h2>
+<div id="logs"><div class="empty">No call yet</div></div>
 </section>
-
-
 </main>
+</div>
 
-
-<!-- =========================
-     FOOTER
-========================= -->
-
-<footer>
-
-    © 2026 PubsRate. All rights reserved.
-
-</footer>
-
+<article class="seo">
+<h2>GAM Filled Unfilled Checker</h2>
+<p>Replay a GAM ad request and preview the returned creative with creative ID, line item ID, advertiser ID and campaign ID.</p>
+</article>
 
 <script>
-
-    /* =========================
-       LOAD EXAMPLE
-    ========================== */
-
-    function loadExample() {
-
-        document.getElementById(
-            "urlInput"
-        ).value =
-            "https://securepubads.g.doubleclick.net/gampad/ads?iu=%2F123456%2Fexample%2Fhomepage&sz=300x250&description_url=https%3A%2F%2Fexample.com%2Fnews%3Fcategory%3Dtechnology&env=vp&output=vast&gdfp_req=1&correlator=123456789";
-
-    }
-
-
-    /* =========================
-       CLEAR
-    ========================== */
-
-    function clearDecoder() {
-
-        document.getElementById(
-            "urlInput"
-        ).value = "";
-
-
-        document.getElementById(
-            "result"
-        ).classList.remove(
-            "visible"
-        );
-
-
-        document.getElementById(
-            "resultHeader"
-        ).innerHTML = "";
-
-
-        document.getElementById(
-            "summary"
-        ).innerHTML = "";
-
-
-        document.getElementById(
-            "baseURL"
-        ).innerHTML = "";
-
-
-        document.getElementById(
-            "parameterBody"
-        ).innerHTML = "";
-
-
-        document.getElementById(
-            "highlights"
-        ).innerHTML = "";
-
-    }
-
-
-    /* =========================
-       DECODE URL
-    ========================== */
-
-    function decodeURL() {
-
-        const input =
-            document.getElementById(
-                "urlInput"
-            ).value.trim();
-
-
-        if (!input) {
-
-            alert(
-                "Please enter an ad request URL."
-            );
-
-            return;
-
-        }
-
-
-        let parsedURL;
-
-
-        try {
-
-            parsedURL =
-                new URL(input);
-
-        }
-
-        catch (error) {
-
-            alert(
-                "Invalid URL. Please enter a complete URL such as https://example.com/ad?param=value"
-            );
-
-            return;
-
-        }
-
-
-        const parameters = [];
-
-
-        parsedURL.searchParams.forEach(
-            (
-                value,
-                key
-            ) => {
-
-                const encodedValue =
-                    getEncodedParameter(
-                        parsedURL.search,
-                        key
-                    );
-
-
-                parameters.push({
-
-                    key:
-                        key,
-
-                    encoded:
-                        encodedValue,
-
-                    decoded:
-                        value
-
-                });
-
-            }
-        );
-
-
-        displayResult(
-            parsedURL,
-            parameters
-        );
-
-    }
-
-
-    /* =========================
-       GET ENCODED VALUE
-    ========================== */
-
-    function getEncodedParameter(
-        search,
-        targetKey
-    ) {
-
-        const query =
-            search.startsWith("?")
-                ? search.substring(1)
-                : search;
-
-
-        const parts =
-            query.split("&");
-
-
-        for (
-            let i = 0;
-            i < parts.length;
-            i++
-        ) {
-
-            const equalIndex =
-                parts[i].indexOf("=");
-
-
-            if (
-                equalIndex === -1
-            ) {
-
-                if (
-                    decodeURIComponent(
-                        parts[i]
-                    ) === targetKey
-                ) {
-
-                    return "";
-
-                }
-
-                continue;
-
-            }
-
-
-            const rawKey =
-                parts[i].substring(
-                    0,
-                    equalIndex
-                );
-
-
-            let decodedKey;
-
-
-            try {
-
-                decodedKey =
-                    decodeURIComponent(
-                        rawKey.replace(
-                            /\+/g,
-                            " "
-                        )
-                    );
-
-            }
-
-            catch (error) {
-
-                decodedKey =
-                    rawKey;
-
-            }
-
-
-            if (
-                decodedKey ===
-                targetKey
-            ) {
-
-                return parts[i].substring(
-                    equalIndex + 1
-                );
-
-            }
-
-        }
-
-
-        return "";
-
-    }
-
-
-    /* =========================
-       DISPLAY RESULT
-    ========================== */
-
-    function displayResult(
-        parsedURL,
-        parameters
-    ) {
-
-        const result =
-            document.getElementById(
-                "result"
-            );
-
-
-        result.classList.add(
-            "visible"
-        );
-
-
-        /* =========================
-           RESULT HEADER
-        ========================== */
-
-        document.getElementById(
-            "resultHeader"
-        ).innerHTML = `
-
-            <h3>
-                ✅ URL Decoded Successfully
-            </h3>
-
-            <p>
-                The advertising request URL was parsed
-                successfully and its query parameters
-                are shown below.
-            </p>
-
-        `;
-
-
-        /* =========================
-           SUMMARY
-        ========================== */
-
-        document.getElementById(
-            "summary"
-        ).innerHTML = `
-
-            <div class="summary-card">
-
-                <div class="summary-number">
-                    ${parameters.length}
-                </div>
-
-                <div class="summary-label">
-                    Parameters
-                </div>
-
-            </div>
-
-
-            <div class="summary-card">
-
-                <div class="summary-number">
-                    ${parsedURL.protocol.replace(":", "")}
-                </div>
-
-                <div class="summary-label">
-                    Protocol
-                </div>
-
-            </div>
-
-
-            <div class="summary-card">
-
-                <div
-                    class="summary-number"
-                    style="font-size:20px; word-break:break-word;"
-                >
-                    ${escapeHTML(
-                        parsedURL.hostname
-                    )}
-                </div>
-
-                <div class="summary-label">
-                    Host
-                </div>
-
-            </div>
-
-        `;
-
-
-        /* =========================
-           BASE URL
-        ========================== */
-
-        const base =
-            parsedURL.origin +
-            parsedURL.pathname;
-
-
-        document.getElementById(
-            "baseURL"
-        ).innerHTML = `
-
-            <strong>
-                Base URL
-            </strong>
-
-            <code>
-                ${escapeHTML(base)}
-            </code>
-
-        `;
-
-
-        /* =========================
-           PARAMETERS
-        ========================== */
-
-        const body =
-            document.getElementById(
-                "parameterBody"
-            );
-
-
-        body.innerHTML = "";
-
-
-        if (
-            parameters.length === 0
-        ) {
-
-            body.innerHTML = `
-
-                <tr>
-
-                    <td colspan="3">
-
-                        No query parameters found.
-
-                    </td>
-
-                </tr>
-
-            `;
-
-        } else {
-
-            parameters.forEach(
-                parameter => {
-
-                    const row =
-                        document.createElement(
-                            "tr"
-                        );
-
-
-                    row.innerHTML = `
-
-                        <td>
-                            ${escapeHTML(
-                                parameter.key
-                            )}
-                        </td>
-
-                        <td>
-                            ${escapeHTML(
-                                parameter.encoded
-                            )}
-                        </td>
-
-                        <td>
-                            ${escapeHTML(
-                                parameter.decoded
-                            )}
-                        </td>
-
-                    `;
-
-
-                    body.appendChild(
-                        row
-                    );
-
-                }
-            );
-
-        }
-
-
-        /* =========================
-           HIGHLIGHT IMPORTANT VALUES
-        ========================== */
-
-        const importantNames = [
-
-            "iu",
-            "sz",
-            "size",
-            "site",
-            "url",
-            "description_url",
-            "output",
-            "env",
-            "gdfp_req",
-            "correlator",
-            "cust_params",
-            "adunit",
-            "ad_unit",
-            "placement",
-            "domain",
-            "page_url"
-
-        ];
-
-
-        const highlights =
-            parameters.filter(
-                parameter => {
-
-                    return importantNames.includes(
-                        parameter.key.toLowerCase()
-                    );
-
-                }
-            );
-
-
-        const highlightContainer =
-            document.getElementById(
-                "highlights"
-            );
-
-
-        if (
-            highlights.length === 0
-        ) {
-
-            highlightContainer.innerHTML = "";
-
-        } else {
-
-            let html = `
-
-                <h3>
-                    Important Advertising Parameters
-                </h3>
-
-                <div class="highlight-list">
-
-            `;
-
-
-            highlights.forEach(
-                parameter => {
-
-                    html += `
-
-                        <div class="highlight-card">
-
-                            <strong>
-                                ${escapeHTML(
-                                    parameter.key
-                                )}
-                            </strong>
-
-                            <span>
-                                ${escapeHTML(
-                                    parameter.decoded
-                                )}
-                            </span>
-
-                        </div>
-
-                    `;
-
-                }
-            );
-
-
-            html += `
-                </div>
-            `;
-
-
-            highlightContainer.innerHTML =
-                html;
-
-        }
-
-
-        result.scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-
-    }
-
-
-    /* =========================
-       HTML ESCAPE
-    ========================== */
-
-    function escapeHTML(
-        value
-    ) {
-
-        return String(value)
-
-            .replace(
-                /&/g,
-                "&amp;"
-            )
-
-            .replace(
-                /</g,
-                "&lt;"
-            )
-
-            .replace(
-                />/g,
-                "&gt;"
-            )
-
-            .replace(
-                /"/g,
-                "&quot;"
-            )
-
-            .replace(
-                /'/g,
-                "&#039;"
-            );
-
-    }
-
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function addLog(kind, text, url){
+  if ($('logs').querySelector('.empty')) $('logs').innerHTML = '';
+  const d = document.createElement('div');
+  d.className = 'log ' + kind;
+  d.innerHTML = new Date().toLocaleTimeString() + ' ' + esc(text) +
+    (url ? '\n<span class="url">' + esc(url) + '</span>' : '');
+  $('logs').prepend(d);
+}
+function addRow(k,v){
+  const r = document.createElement('div');
+  r.className = 'row';
+  r.innerHTML = '<input value="' + esc(k) + '"><input value="' + esc(v) + '"><button class="del">x</button>';
+  r.querySelector('.del').onclick = () => { r.remove(); build(); };
+  r.querySelectorAll('input').forEach(i => i.addEventListener('input', build));
+  $('params').appendChild(r);
+}
+function getParam(name){
+  let val = '';
+  document.querySelectorAll('#params .row').forEach(function(r){
+    const i = r.querySelectorAll('input');
+    if (i[0].value === name) val = i[1].value;
+  });
+  return val;
+}
+function parse(){
+  const raw = $('input').value.trim();
+  if (!raw) { alert('Paste GAM request first'); return; }
+  let u;
+  try { u = new URL(raw); } catch(e) { alert('Invalid URL'); return; }
+
+  $('params').innerHTML = '';
+  u.searchParams.forEach(function(v,k){ addRow(k,v); });
+
+  /* Auto detect ad unit */
+  let iu = u.searchParams.get('iu') || '';
+  if (!iu && u.searchParams.get('iu_parts')) {
+    /* iu_parts example: 7047:22655109307,apl,displaypartner,ureklanapl,display_0.1
+       Full path cannot be rebuilt from this alone, user must confirm */
+    iu = '';
+    addLog('error', 'iu_parts found, full ad unit path cannot be rebuilt automatically. Enter Ad Unit Path manually above.');
+  }
+  if (iu) $('adUnit').value = iu;
+
+  const sz = u.searchParams.get('prev_iu_szs') || u.searchParams.get('sz') || u.searchParams.get('psz') || '';
+  const cleanSize = sz.split(',')[0].replace(/x0$/, 'x250');
+  if (cleanSize) $('size').value = cleanSize;
+  if (u.searchParams.get('ppid')) $('ppid').value = u.searchParams.get('ppid');
+
+  $('sizeText').textContent = ($('size').value || '-') + ' ' + ($('adUnit').value || '');
+  build();
+  addLog('ok', 'Parsed parameters');
+}
+function build(){
+  const raw = $('input').value.trim();
+  if (!raw) return '';
+  let base;
+  try { base = new URL(raw); } catch(e) { return ''; }
+  const u = new URL(base.origin + base.pathname);
+
+  document.querySelectorAll('#params .row').forEach(function(r){
+    const i = r.querySelectorAll('input');
+    if (i[0].value.trim()) u.searchParams.set(i[0].value.trim(), i[1].value);
+  });
+  ['cookie','gpic','eo_id_str','psts','adks','ucis'].forEach(k => u.searchParams.delete(k));
+  const now = Date.now();
+  u.searchParams.set('correlator', String(now));
+  u.searchParams.set('dt', String(now));
+  u.searchParams.set('frm', '0');
+
+  $('output').value = u.toString();
+  return u.toString();
+}
+$('parse').onclick = parse;
+$('input').addEventListener('input', function(){
+  if ($('input').value.indexOf('gampad/ads') > -1) parse();
+});
+$('clear').onclick = function(){
+  $('input').value=''; $('output').value=''; $('adUnit').value=''; $('size').value='';
+  $('statusText').textContent='Not Run'; $('creativeId').textContent='-'; $('sizeText').textContent='-';
+  $('statusBox').className='box';
+  $('params').innerHTML='<div class="empty">Paste request and click Parse</div>';
+  $('logs').innerHTML='<div class="empty">No call yet</div>';
+  $('creativeInfo').innerHTML='<div class="empty">No creative yet</div>';
+  $('preview').srcdoc='';
+};
+
+window.addEventListener('message', function(e){
+  if (!e.data || e.data.source !== 'gam-replay') return;
+  const d = e.data;
+  if (d.type === 'NET') addLog('ad', 'GAM CALL', d.url);
+  if (d.type === 'ERROR') addLog('error', d.text);
+  if (d.type === 'SLOT') {
+    const filled = !d.isEmpty;
+    $('statusText').textContent = filled ? 'FILLED' : 'UNFILLED';
+    $('statusBox').className = 'box ' + (filled ? 'filled' : 'unfilled');
+    $('creativeId').textContent = d.creativeId || '-';
+    $('sizeText').textContent = d.size + ' ' + d.adUnit;
+    addLog(filled ? 'ok' : 'error', (filled ? 'FILLED ' : 'UNFILLED ') + d.adUnit + ' ' + d.size);
+
+    $('creativeInfo').innerHTML = '<table>' +
+      [
+        ['status', filled ? 'FILLED' : 'UNFILLED'],
+        ['ad_unit', d.adUnit],
+        ['div_id', d.divId],
+        ['size', d.size],
+        ['creative_id', d.creativeId],
+        ['line_item_id', d.lineItemId],
+        ['advertiser_id', d.advertiserId],
+        ['campaign_id', d.campaignId],
+        ['source_agnostic_creative_id', d.saCreativeId],
+        ['source_agnostic_line_item_id', d.saLineItemId],
+        ['is_backfill', d.isBackfill]
+      ].map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1] ?? '-') + '</td></tr>').join('') +
+      '</table>';
+  }
+});
+
+$('run').onclick = function(){
+  if (!document.querySelector('#params .row')) parse();
+  const rawUrl = build();
+  if (rawUrl) addLog('ad', 'RAW REPLAY', rawUrl);
+
+  const adUnit = $('adUnit').value.trim();
+  if (!adUnit) {
+    alert('Enter Ad Unit Path. Your request has iu_parts only, full path like /182251254/... is required to show creative.');
+    return;
+  }
+  const parts = ($('size').value || '300x250').split('x');
+  const w = Number(parts[0]) || 300, h = Number(parts[1]) || 250;
+
+  /* cust_params from original request */
+  const cust = getParam('cust_params');
+  const targeting = [];
+  if (cust) {
+    cust.split('&').forEach(function(p){
+      const i = p.indexOf('=');
+      if (i > -1) targeting.push([p.slice(0,i), p.slice(i+1)]);
+    });
+  }
+  const pageUrl = getParam('url');
+
+  $('statusText').textContent = 'Loading...';
+  $('statusBox').className = 'box';
+  $('creativeInfo').innerHTML = '<div class="empty">Waiting for GAM response...</div>';
+
+  const cfg = {adUnit:adUnit, w:w, h:h, targeting:targeting, ppid:$('ppid').value.trim(), pageUrl:pageUrl};
+
+  $('preview').srcdoc =
+  '<!DOCTYPE html><html><head><meta charset="UTF-8">' +
+  '<script>const send=d=>parent.postMessage(Object.assign({source:"gam-replay"},d),"*");' +
+  'try{new PerformanceObserver(function(l){l.getEntries().forEach(function(en){if(en.name.indexOf("gampad/ads")>-1)send({type:"NET",url:en.name});});}).observe({entryTypes:["resource"]});}catch(e){}' +
+  'window.onerror=function(m){send({type:"ERROR",text:String(m)})};<\/script>' +
+  '<script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"><\/script>' +
+  '</head><body style="font-family:Arial;padding:16px;background:#fff;color:#111">' +
+  '<p style="font-size:13px;color:#666">' + esc(adUnit) + ' ' + w + 'x' + h + '</p>' +
+  '<div id="div-gpt-ad-replay" style="width:' + w + 'px;max-width:100%;height:' + h + 'px;border:2px dashed #f59e0b;margin:16px auto;background:#fafafa"></div>' +
+  '<script>var CFG=' + JSON.stringify(cfg) + ';' +
+  'window.googletag=window.googletag||{cmd:[]};' +
+  'googletag.cmd.push(function(){' +
+    'googletag.defineSlot(CFG.adUnit,[CFG.w,CFG.h],"div-gpt-ad-replay").addService(googletag.pubads());' +
+    'CFG.targeting.forEach(function(t){googletag.pubads().setTargeting(t[0],t[1]);});' +
+    'if(CFG.pageUrl)googletag.pubads().set("page_url",CFG.pageUrl);' +
+    'if(CFG.ppid)googletag.pubads().setPublisherProvidedId(CFG.ppid);' +
+    'googletag.pubads().addEventListener("slotRenderEnded",function(ev){' +
+      'send({type:"SLOT",isEmpty:ev.isEmpty,adUnit:ev.slot.getAdUnitPath(),divId:ev.slot.getSlotElementId(),' +
+      'size:ev.size?ev.size.join("x"):"-",creativeId:ev.creativeId,lineItemId:ev.lineItemId,' +
+      'advertiserId:ev.advertiserId,campaignId:ev.campaignId,saCreativeId:ev.sourceAgnosticCreativeId,' +
+      'saLineItemId:ev.sourceAgnosticLineItemId,isBackfill:ev.isBackfill});' +
+      'if(ev.isEmpty)document.getElementById("div-gpt-ad-replay").innerHTML="<p style=\\"text-align:center;color:red;font-weight:bold;padding-top:40px\\">UNFILLED - No Creative Returned</p>";' +
+    '});' +
+    'googletag.pubads().enableSingleRequest();googletag.enableServices();' +
+    'googletag.display("div-gpt-ad-replay");' +
+  '});<\/script></body></html>';
+};
 </script>
-
-
 </body>
-
 </html>
