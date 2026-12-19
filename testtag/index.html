@@ -4,20 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>AdTech Tools | VAST Tag Tester, Web Ad Tag Tester & HTML CSS JS Runner | PubsRate</title>
-<meta name="description" content="Free AdTech tools for publishers, AdOps teams and developers. Test VAST video ad tags, web advertising tags and run HTML CSS JavaScript code online with live preview.">
+<title>AdTech Tools | Phone vs Laptop Ad Tester, VAST & Web Ad Tag Tester | PubsRate</title>
+<meta name="description" content="Free AdTech tools for publishers, AdOps teams and developers. Test ad request in phone vs laptop, validate VAST video ad tags, test web advertising tags and run HTML CSS JavaScript code online.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://pubsrate.com/tools/">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="AdTech Tools | VAST Tag Tester, Web Ad Tag Tester & HTML CSS JS Runner | PubsRate">
-<meta property="og:description" content="Free AdTech testing tools for VAST video advertising tags, web advertising tags and HTML CSS JS code.">
+<meta property="og:title" content="AdTech Tools | Phone vs Laptop Ad Tester, VAST & Web Ad Tag Tester | PubsRate">
+<meta property="og:description" content="Free AdTech testing tools to test ad request in phone vs laptop, VAST video advertising tags, web advertising tags and HTML CSS JS code.">
 <meta property="og:url" content="https://pubsrate.com/tools/">
 <meta property="og:site_name" content="PubsRate">
 
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="AdTech Tools | VAST, Web Ad Tag & HTML Runner | PubsRate">
-<meta name="twitter:description" content="Free tools for testing VAST video ad tags, web advertising tags and running HTML CSS JS code.">
+<meta name="twitter:title" content="AdTech Tools | Phone vs Laptop, VAST & Web Ad Tag Tester | PubsRate">
+<meta name="twitter:description" content="Free tools for testing ad requests in phone vs laptop, VAST video ad tags, web advertising tags and running HTML CSS JS code.">
 
 <script type="application/ld+json">
 {
@@ -39,14 +39,15 @@
       "@type": "CollectionPage",
       "@id": "https://pubsrate.com/tools/#webpage",
       "url": "https://pubsrate.com/tools/",
-      "name": "AdTech Tools | VAST Tag Tester, Web Ad Tag Tester & HTML CSS JS Runner",
-      "description": "Free AdTech tools for testing VAST video advertising tags, web advertising tags and running HTML CSS JS code.",
+      "name": "AdTech Tools | Phone vs Laptop Ad Tester, VAST & Web Ad Tag Tester",
+      "description": "Free AdTech tools for testing ad requests in phone vs laptop, VAST video advertising tags, web advertising tags and running HTML CSS JS code.",
       "isPartOf": { "@id": "https://pubsrate.com/#website" },
       "about": [
         { "@type": "Thing", "name": "AdTech" },
         { "@type": "Thing", "name": "Digital Advertising" },
         { "@type": "Thing", "name": "VAST" },
         { "@type": "Thing", "name": "Advertising Tags" },
+        { "@type": "Thing", "name": "Mobile Advertising" },
         { "@type": "Thing", "name": "HTML CSS JavaScript" }
       ]
     },
@@ -57,36 +58,42 @@
         {
           "@type": "ListItem",
           "position": 1,
+          "name": "Phone vs Laptop Ad Request Tester",
+          "url": "https://pubsrate.com/tools/phone-vs-laptop-ad-request-tester.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
           "name": "Web Ad Tag Tester",
           "url": "https://pubsrate.com/tools/web-ad-tag-tester.html"
         },
         {
           "@type": "ListItem",
-          "position": 2,
+          "position": 3,
           "name": "Video / VAST Tag Tester",
           "url": "https://pubsrate.com/tools/vast-tag-tester.html"
         },
         {
           "@type": "ListItem",
-          "position": 3,
+          "position": 4,
           "name": "Ad Request URL Decoder",
           "url": "https://pubsrate.com/tools/ad-request-url-decoder.html"
         },
         {
           "@type": "ListItem",
-          "position": 4,
+          "position": 5,
           "name": "VMAP Validator",
           "url": "https://pubsrate.com/tools/vmap-validator.html"
         },
         {
           "@type": "ListItem",
-          "position": 5,
+          "position": 6,
           "name": "Prebid.js Configuration Checker",
           "url": "https://pubsrate.com/tools/prebid-config-checker.html"
         },
         {
           "@type": "ListItem",
-          "position": 6,
+          "position": 7,
           "name": "HTML CSS JS Runner",
           "url": "https://pubsrate.com/tools/html-css-js-runner.html"
         }
@@ -110,8 +117,10 @@ nav a:hover{color:#38bdf8}
 .hero h1{font-size:42px;margin:0 0 15px}
 .hero p{max-width:760px;margin:auto;color:#64748b;font-size:18px;line-height:1.7}
 .tools-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:25px;margin-bottom:45px}
-.tool-card{background:#fff;padding:35px;border-radius:16px;box-shadow:0 4px 15px rgba(0,0,0,.06);border:1px solid #e5e7eb;transition:transform .2s,box-shadow .2s}
+.tool-card{background:#fff;padding:35px;border-radius:16px;box-shadow:0 4px 15px rgba(0,0,0,.06);border:1px solid #e5e7eb;transition:transform .2s,box-shadow .2s;position:relative}
 .tool-card:hover{transform:translateY(-5px);box-shadow:0 8px 22px rgba(0,0,0,.09)}
+.tool-card.featured{border:2px solid #38bdf8;background:linear-gradient(180deg,#f0f9ff,#fff)}
+.new-badge{position:absolute;top:18px;right:18px;background:linear-gradient(135deg,#38bdf8,#7c3aed);color:#fff;font-size:12px;font-weight:bold;padding:6px 11px;border-radius:99px}
 .tool-icon{width:65px;height:65px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:#eff6ff;font-size:32px;margin-bottom:20px}
 .tool-card h2{margin:0 0 12px;font-size:24px}
 .tool-card p{color:#64748b;line-height:1.7;min-height:105px}
@@ -160,10 +169,26 @@ nav a{margin:0 8px}
 
 <section class="hero">
 <h1>🛠 AdTech Tools for Publishers &amp; AdOps</h1>
-<p>Free tools for testing, validating and troubleshooting advertising implementations across web and video. Test VAST video ad tags, web advertising tags and run HTML CSS JS code with practical tools built for publishers, AdOps teams, developers and AdTech professionals.</p>
+<p>Free tools for testing, validating and troubleshooting advertising implementations across web and video. Test ad request in phone vs laptop, validate VAST video ad tags, test web advertising tags and run HTML CSS JS code with practical tools built for publishers, AdOps teams, developers and AdTech professionals.</p>
 </section>
 
 <section class="tools-grid">
+
+<article class="tool-card featured">
+<span class="new-badge">NEW</span>
+<div class="tool-icon">📱</div>
+<h2>Phone vs Laptop Ad Request Tester</h2>
+<p>Test ad request in phone vs laptop. Paste your GPT tag with or without Prebid and compare how the same ad behaves on mobile and desktop.</p>
+<ul class="features">
+<li>✅ Phone and laptop view</li>
+<li>✅ Test with or without Prebid</li>
+<li>✅ Full ad request and every pixel</li>
+<li>✅ Ad unit, cust_params and PPID</li>
+<li>✅ Ads filled / unfilled status</li>
+<li>✅ SSP bid / no-bid results</li>
+</ul>
+<a class="tool-button" href="phone-vs-laptop-ad-request-tester.html">Test Phone vs Laptop →</a>
+</article>
 
 <article class="tool-card">
 <div class="tool-icon">🌐</div>
@@ -258,6 +283,10 @@ nav a{margin:0 8px}
 
 <h2>Free AdTech Testing Tools</h2>
 <p>PubsRate provides practical advertising technology tools for publishers, AdOps professionals, developers and advertising teams. Use these tools to inspect advertising implementations and troubleshoot common issues with web and video advertising.</p>
+
+<h2>Test Ad Request in Phone vs Laptop</h2>
+<p>The PubsRate Phone vs Laptop Ad Request Tester helps you compare the same GPT or Prebid ad tag on mobile and desktop. Switch between phone and laptop view to inspect the full ad request, tracking pixels, ad unit, sizes, cust_params, PPID, description URL, filled and unfilled ads, and SSP bid or no-bid responses. This is useful when an ad works on desktop but not on mobile, or when mobile sizes, targeting or demand behave differently.</p>
+<p><a href="phone-vs-laptop-ad-request-tester.html">Test ad request in phone vs laptop →</a></p>
 
 <h2>VAST Tag Testing</h2>
 <p>The PubsRate VAST Tag Tester helps you inspect and validate VAST video advertising tags. You can check VAST versions, impressions, creatives, media files and tracking events before deploying a video ad tag.</p>
