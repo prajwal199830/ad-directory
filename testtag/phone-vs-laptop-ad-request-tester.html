@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Test Ad Request in Phone vs Laptop - GPT & Prebid Tag Tester | PubsRate</title>
+<meta name="description" content="Test ad request in phone vs laptop online. Paste your GPT or Prebid tag and compare mobile and desktop view, full ad requests, pixels, parameters, filled/unfilled ads and SSP bid/no-bid.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://pubsrate.com/tools/phone-vs-laptop-ad-request-tester.html">
+
+<meta property="og:title" content="Test Ad Request in Phone vs Laptop - GPT & Prebid Tag Tester">
+<meta property="og:description" content="Compare GPT and Prebid ad requests on phone and laptop. See requests, pixels, parameters, filled/unfilled and SSP bids.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pubsrate.com/tools/phone-vs-laptop-ad-request-tester.html">
+<meta property="og:site_name" content="PubsRate">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Test Ad Request in Phone vs Laptop | PubsRate">
+<meta name="twitter:description" content="Paste your GPT tag and compare ad requests on phone and laptop with full requests, pixels and SSP bid/no-bid.">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+:root{
+  --bg:#0b1220;--panel:#111a2e;--panel2:#0f172a;--border:#24324d;
+  --text:#f8fafc;--muted:#94a3b8;--primary:#38bdf8;--primary2:#7c3aed;
+  --green:#22c55e;--red:#ef4444;--amber:#f59e0b;
+}
+body{background:radial-gradient(circle at 15% 0%,rgba(56,189,248,.22),transparent 35%),radial-gradient(circle at 88% 8%,rgba(124,58,237,.22),transparent 35%),var(--bg);color:var(--text);min-height:100vh}
+a{color:inherit;text-decoration:none}
+header{
+  position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:15px 22px;background:rgba(11,18,32,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)
+}
+.logo{font-size:23px;font-weight:950}
+.logo span{background:linear-gradient(90deg,var(--primary),#a78bfa,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{display:block;font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.6px}
+.mode-switch{display:flex;gap:8px;flex-wrap:wrap}
+.mode-btn,.device-btn,.tab-btn,.small-btn{
+  border:1px solid var(--border);background:var(--panel);color:var(--muted);
+  padding:10px 15px;border-radius:99px;font-weight:900;cursor:pointer
+}
+.mode-btn.active,.device-btn.active,.tab-btn.active{
+  color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--primary),var(--primary2));
+  box-shadow:0 12px 28px rgba(56,189,248,.25)
+}
+main{max-width:1500px;margin:auto;padding:22px}
+.hero{text-align:center;padding:22px 0 24px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.08;letter-spacing:-1.2px}
+.hero h1 span{background:linear-gradient(90deg,var(--primary),#a78bfa,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:820px;margin:13px auto 0;font-size:16px}
+.layout{display:grid;grid-template-columns:minmax(360px,5fr) 7fr;gap:16px;align-items:start}
+@media(max-width:980px){.layout{grid-template-columns:1fr}}
+.panel{
+  background:rgba(17,26,46,.86);border:1px solid var(--border);border-radius:22px;
+  overflow:hidden;backdrop-filter:blur(14px);box-shadow:0 22px 55px rgba(0,0,0,.28)
+}
+.panel-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding:15px 17px;border-bottom:1px solid var(--border);background:rgba(255,255,255,.03)
+}
+.panel-head h2{font-size:17px}
+.panel-head p{color:var(--muted);font-size:13px}
+textarea#code{
+  width:100%;height:430px;resize:vertical;border:0;outline:0;padding:17px;
+  background:#070d1a;color:#dbeafe;font-family:Consolas,Monaco,monospace;font-size:13.5px;line-height:1.6
+}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:15px 17px;border-top:1px solid var(--border)}
+@media(max-width:560px){.settings{grid-template-columns:1fr}}
+.settings label{font-size:12px;font-weight:900;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+.settings input{
+  width:100%;margin-top:6px;padding:11px 12px;border-radius:12px;outline:none;
+  border:1px solid var(--border);background:#070d1a;color:var(--text)
+}
+.actions{display:flex;gap:10px;flex-wrap:wrap;padding:0 17px 17px}
+.run-btn{
+  flex:1;border:0;color:#fff;font-weight:950;font-size:16px;padding:14px 20px;border-radius:14px;cursor:pointer;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));box-shadow:0 16px 36px rgba(56,189,248,.28)
+}
+.clear-btn{
+  border:1px solid var(--border);background:var(--panel2);color:var(--text);
+  font-weight:900;padding:14px 18px;border-radius:14px;cursor:pointer
+}
+button{transition:transform .18s,filter .18s}
+button:hover{transform:translateY(-2px);filter:brightness(1.07)}
+button:active{transform:scale(.97)}
+.device-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.device-size{
+  border:1px solid var(--border);background:#070d1a;color:var(--text);
+  padding:10px 12px;border-radius:99px;font-weight:800;outline:none
+}
+.viewport-info{color:var(--muted);font-size:13px;font-weight:800}
+.preview-stage{
+  min-height:620px;padding:24px 14px;overflow:auto;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(56,189,248,.16),transparent 42%),
+    linear-gradient(rgba(148,163,184,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(148,163,184,.08) 1px,transparent 1px),
+    #070d1a;
+  background-size:auto,34px 34px,34px 34px,auto;
+}
+.device-shell{margin:auto;transition:width .35s ease}
+.device-frame{
+  margin:auto;background:#fff;overflow:hidden;position:relative;
+  box-shadow:0 30px 80px rgba(0,0,0,.5);
+  transition:width .35s ease,height .35s ease,border-radius .35s ease;
+  transform-origin:top left;
+}
+.device-shell.desktop .device-frame{border-radius:14px;border:1px solid #334155}
+.device-shell.mobile .device-frame{
+  border-radius:42px;border:11px solid #111827;
+  box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 0 2px #334155;
+}
+.device-shell.mobile .device-frame::before{
+  content:"";position:absolute;z-index:5;top:9px;left:50%;transform:translateX(-50%);
+  width:112px;height:24px;border-radius:99px;background:#111827;pointer-events:none;
+}
+iframe#preview{width:100%;height:100%;border:0;display:block;background:#fff}
+.empty-preview{min-height:560px;display:grid;place-items:center;text-align:center;color:var(--muted);padding:30px}
+.empty-preview .big{font-size:58px;margin-bottom:12px;animation:floatIcon 4s ease-in-out infinite}
+@keyframes floatIcon{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-13px) rotate(4deg)}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:15px 17px;border-bottom:1px solid var(--border)}
+.tab-page{display:none;max-height:560px;overflow:auto;padding:16px 17px}
+.tab-page.active{display:block}
+.log-item{
+  border:1px solid var(--border);background:rgba(255,255,255,.035);
+  border-radius:15px;padding:13px 14px;margin-bottom:10px;word-break:break-all
+}
+.log-item b{color:var(--primary)}
+.log-item small{color:var(--muted);display:block;margin-top:4px}
+.log-url{font-family:Consolas,Monaco,monospace;font-size:12.5px;color:#dbeafe;margin-top:7px;white-space:pre-wrap}
+.badge{
+  display:inline-block;padding:4px 9px;border-radius:99px;font-size:11px;font-weight:950;margin-right:6px;
+  background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.35)
+}
+.badge.green{background:rgba(34,197,94,.15);color:#86efac;border-color:rgba(34,197,94,.4)}
+.badge.red{background:rgba(239,68,68,.15);color:#fca5a5;border-color:rgba(239,68,68,.4)}
+.badge.amber{background:rgba(245,158,11,.15);color:#fcd34d;border-color:rgba(245,158,11,.4)}
+.param-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.param-table th,.param-table td{border-bottom:1px solid var(--border);padding:10px;text-align:left;vertical-align:top;word-break:break-all}
+.param-table th{color:var(--muted);width:220px}
+.empty-log{color:var(--muted);text-align:center;padding:38px 16px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+.stat{background:rgba(17,26,46,.86);border:1px solid var(--border);border-radius:17px;padding:16px;text-align:center}
+.stat b{display:block;font-size:25px}
+.stat span{color:var(--muted);font-size:12px;font-weight:850;text-transform:uppercase;letter-spacing:.4px}
+.seo{margin-top:22px;padding:26px;border-radius:22px;background:rgba(17,26,46,.72);border:1px solid var(--border)}
+.seo h2{margin-bottom:10px}.seo p{color:var(--muted);line-height:1.8}
+.seo a{color:#38bdf8;font-weight:800}
+footer{text-align:center;color:var(--muted);padding:30px 20px}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="../">Pubs<span>Rate</span><small>PHONE VS LAPTOP AD TESTER</small></a>
+
+  <div class="mode-switch">
+    <button class="mode-btn active" data-mode="without">1. Without Prebid</button>
+    <button class="mode-btn" data-mode="with">2. With Prebid</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Test Ad Request in<br><span>Phone vs Laptop</span></h1>
+    <p>Paste your GPT tag and instantly check how your ad request behaves on phone and laptop. See full requests, every pixel, parameters, filled/unfilled status and Prebid SSP bid/no-bid.</p>
+  </section>
+
+  <div class="layout">
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>🧪 Paste Ad Tag</h2>
+          <p>Editor is blank. Paste GPT / HTML / JS code.</p>
+        </div>
+        <button class="small-btn" id="pasteBtn">Paste</button>
+      </div>
+
+      <textarea id="code" spellcheck="false" placeholder="Paste your ad tag here...
+
+Example:
+<script async src=&quot;https://securepubads.g.doubleclick.net/tag/js/gpt.js&quot;></script>
+..."></textarea>
+
+      <div class="settings">
+        <label>
+          Page URL
+          <input id="pageUrl" type="url" placeholder="https://example.com/page">
+        </label>
+        <label>
+          Description URL
+          <input id="descriptionUrl" type="url" placeholder="https://example.com/">
+        </label>
+        <label>
+          PPID
+          <input id="ppid" type="text" placeholder="Optional PPID">
+        </label>
+        <label>
+          Cust Params
+          <input id="custParams" type="text" placeholder="key=value&key2=value2">
+        </label>
+      </div>
+
+      <div class="actions">
+        <button class="run-btn" id="runBtn">▶ Run Tag</button>
+        <button class="clear-btn" id="clearBtn">Clear</button>
+      </div>
+    </section>
+
+    <div>
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>👀 Preview</h2>
+            <p class="viewport-info" id="viewportInfo">💻 Laptop • 1280 × 800</p>
+          </div>
+
+          <div class="device-bar">
+            <button class="device-btn active" data-device="desktop">💻 Laptop</button>
+            <button class="device-btn" data-device="mobile">📱 Phone</button>
+
+            <select class="device-size" id="deviceSize">
+              <option value="1280x800" selected>1280 × 800</option>
+              <option value="1440x900">1440 × 900</option>
+              <option value="1920x1080">1920 × 1080</option>
+            </select>
+
+            <button class="small-btn" id="rotateBtn" title="Rotate phone">🔄</button>
+          </div>
+        </div>
+
+        <div class="preview-stage" id="previewStage">
+          <div class="empty-preview" id="emptyPreview">
+            <div>
+              <div class="big">📱💻</div>
+              <h3>Your ad preview will appear here</h3>
+              <p>Paste a tag, choose Phone or Laptop, and click Run Tag.</p>
+            </div>
+          </div>
+
+          <div class="device-shell desktop" id="deviceShell" style="display:none">
+            <div class="device-frame" id="deviceFrame">
+              <iframe id="preview" title="Phone vs Laptop ad preview" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="stats">
+        <div class="stat"><b id="statRequests">0</b><span>Requests</span></div>
+        <div class="stat"><b id="statPixels">0</b><span>Pixels</span></div>
+        <div class="stat"><b id="statFilled">0</b><span>Filled</span></div>
+        <div class="stat"><b id="statUnfilled">0</b><span>Unfilled</span></div>
+        <div class="stat"><b id="statBids">0</b><span>SSP Bids</span></div>
+      </div>
+
+      <section class="panel" style="margin-top:16px">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="requests">Requests</button>
+          <button class="tab-btn" data-tab="pixels">Pixels</button>
+          <button class="tab-btn" data-tab="parameters">Parameters</button>
+          <button class="tab-btn" data-tab="ads">Ads</button>
+          <button class="tab-btn" data-tab="prebid">Prebid</button>
+          <button class="tab-btn" data-tab="console">Console</button>
+          <button class="small-btn" id="copyLogsBtn" style="margin-left:auto">Copy Logs</button>
+        </div>
+
+        <div class="tab-page active" id="tab-requests"></div>
+        <div class="tab-page" id="tab-pixels"></div>
+        <div class="tab-page" id="tab-parameters"></div>
+        <div class="tab-page" id="tab-ads"></div>
+        <div class="tab-page" id="tab-prebid"></div>
+        <div class="tab-page" id="tab-console"></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="seo">
+    <h2>Compare Mobile and Desktop Ad Requests</h2>
+    <p>
+      Use this free Phone vs Laptop Ad Request Tester to validate Google Publisher Tag and Prebid.js tags on both devices.
+      Switch between phone and laptop view to inspect the complete GAM ad request, tracking pixels, ad unit, sizes,
+      cust_params, PPID, description URL, filled and unfilled slots, and SSP bid or no-bid responses.
+      This is useful when an ad works on desktop but not on mobile, or when mobile sizes, targeting or demand behave differently.
+    </p>
+    <p style="margin-top:12px">
+      More tools: <a href="./">All AdTech Tools</a> •
+      <a href="web-ad-tag-tester.html">Web Ad Tag Tester</a> •
+      <a href="vast-tag-tester.html">VAST Tag Tester</a>
+    </p>
+  </section>
+</main>
+
+<footer>© 2026 PubsRate • Phone vs Laptop Ad Request Tester</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let mode = "without";
+let device = "desktop";
+let hasRun = false;
+let rotated = false;
+
+let logs = {
+  requests: [],
+  pixels: [],
+  parameters: [],
+  ads: [],
+  prebid: [],
+  console: []
+};
+
+const DEVICE_SIZES = {
+  desktop: [
+    ["1280x800", "1280 × 800 • Laptop"],
+    ["1440x900", "1440 × 900 • Laptop"],
+    ["1920x1080", "1920 × 1080 • Desktop"]
+  ],
+  mobile: [
+    ["360x800", "360 × 800 • Android Phone"],
+    ["390x844", "390 × 844 • iPhone"],
+    ["430x932", "430 × 932 • iPhone Max"]
+  ]
+};
+
+const USER_AGENTS = {
+  desktop: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  mobile: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1"
+};
+
+document.querySelectorAll("[data-mode]").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("[data-mode]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    mode = btn.dataset.mode;
+    if (hasRun && $("code").value.trim()) runTag();
+  };
+});
+
+document.querySelectorAll("[data-device]").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("[data-device]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    device = btn.dataset.device;
+    rotated = false;
+    fillDeviceSizes();
+    updateDeviceFrame();
+    if (hasRun && $("code").value.trim()) runTag();
+  };
+});
+
+$("deviceSize").onchange = () => {
+  updateDeviceFrame();
+  if (hasRun && $("code").value.trim()) runTag();
+};
+
+$("rotateBtn").onclick = () => {
+  if (device !== "mobile") return;
+  rotated = !rotated;
+  updateDeviceFrame();
+  if (hasRun && $("code").value.trim()) runTag();
+};
+
+function fillDeviceSizes() {
+  $("deviceSize").innerHTML = DEVICE_SIZES[device]
+    .map(([value, label], i) => `<option value="${value}" ${(device === "mobile" ? i === 1 : i === 0) ? "selected" : ""}>${label}</option>`)
+    .join("");
+}
+
+function getViewport() {
+  let [w, h] = $("deviceSize").value.split("x").map(Number);
+  if (device === "mobile" && rotated) [w, h] = [h, w];
+  return { width: w, height: h };
+}
+
+function updateDeviceFrame() {
+  const { width, height } = getViewport();
+  const shell = $("deviceShell");
+  const frame = $("deviceFrame");
+  const stage = $("previewStage");
+
+  shell.className = "device-shell " + device;
+  frame.style.width = width + "px";
+  frame.style.height = height + "px";
+
+  const available = Math.max(320, stage.clientWidth - 28);
+  const scale = Math.min(1, available / width);
+
+  frame.style.transform = `scale(${scale})`;
+  shell.style.width = (width * scale) + "px";
+  shell.style.height = (height * scale) + "px";
+
+  $("viewportInfo").textContent =
+    `${device === "desktop" ? "💻 Laptop" : "📱 Phone"} • ${width} × ${height}` +
+    (scale < 1 ? ` • scaled ${Math.round(scale * 100)}%` : "");
+}
+
+window.addEventListener("resize", updateDeviceFrame);
+
+document.querySelectorAll("[data-tab]").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("[data-tab]").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-page").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    $("tab-" + btn.dataset.tab).classList.add("active");
+  };
+});
+
+$("pasteBtn").onclick = async () => {
+  try {
+    $("code").value = await navigator.clipboard.readText();
+  } catch {
+    $("code").focus();
+    document.execCommand("paste");
+  }
+};
+
+$("clearBtn").onclick = () => {
+  $("code").value = "";
+  hasRun = false;
+  resetLogs();
+  $("preview").srcdoc = "";
+  $("deviceShell").style.display = "none";
+  $("emptyPreview").style.display = "grid";
+};
+
+$("copyLogsBtn").onclick = async () => {
+  await navigator.clipboard.writeText(JSON.stringify(logs, null, 2));
+  $("copyLogsBtn").textContent = "Copied ✓";
+  setTimeout(() => $("copyLogsBtn").textContent = "Copy Logs", 1400);
+};
+
+$("runBtn").onclick = runTag;
+
+function resetLogs() {
+  logs = { requests: [], pixels: [], parameters: [], ads: [], prebid: [], console: [] };
+  renderLogs();
+}
+
+function escapeHTML(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+}
+
+function isPixel(url, type) {
+  return type === "beacon" || type === "image" ||
+    /pixel|track|beacon|impression|view|collect|analytics|doubleclick|googlesyndication|adservice/i.test(url);
+}
+
+function addLog(kind, item) {
+  logs[kind].push({ time: new Date().toLocaleTimeString(), ...item });
+  renderLogs();
+}
+
+function renderLogs() {
+  $("statRequests").textContent = logs.requests.length;
+  $("statPixels").textContent = logs.pixels.length;
+  $("statFilled").textContent = logs.ads.filter(a => a.status === "Filled").length;
+  $("statUnfilled").textContent = logs.ads.filter(a => a.status === "Unfilled").length;
+  $("statBids").textContent = logs.prebid.filter(p => p.status === "Bid").length;
+
+  $("tab-requests").innerHTML = logs.requests.length
+    ? logs.requests.map(r => `
+      <div class="log-item">
+        <span class="badge">${escapeHTML(r.type || "request")}</span>
+        <b>${escapeHTML(r.method || "GET")}</b>
+        <small>${escapeHTML(r.time)}</small>
+        <div class="log-url">${escapeHTML(r.url)}</div>
+      </div>`).join("")
+    : `<div class="empty-log">No requests captured yet.</div>`;
+
+  $("tab-pixels").innerHTML = logs.pixels.length
+    ? logs.pixels.map(r => `
+      <div class="log-item">
+        <span class="badge amber">${escapeHTML(r.type || "pixel")}</span>
+        <small>${escapeHTML(r.time)}</small>
+        <div class="log-url">${escapeHTML(r.url)}</div>
+      </div>`).join("")
+    : `<div class="empty-log">No pixels captured yet.</div>`;
+
+  const params = logs.parameters[logs.parameters.length - 1];
+  $("tab-parameters").innerHTML = params
+    ? `<table class="param-table">${Object.entries(params.values).map(([k, v]) => `
+        <tr><th>${escapeHTML(k)}</th><td>${escapeHTML(v)}</td></tr>`).join("")}</table>`
+    : `<div class="empty-log">Run a GAM tag to see ad unit, sizes, cust_params, PPID and description URL.</div>`;
+
+  $("tab-ads").innerHTML = logs.ads.length
+    ? logs.ads.map(a => `
+      <div class="log-item">
+        <span class="badge ${a.status === "Filled" ? "green" : "red"}">${escapeHTML(a.status)}</span>
+        <b>${escapeHTML(a.adUnit || a.slot || "Ad Slot")}</b>
+        <small>${escapeHTML(a.time)} • Size: ${escapeHTML(a.size || "-")} • Creative: ${escapeHTML(a.creativeId || "-")} • Line Item: ${escapeHTML(a.lineItemId || "-")}</small>
+      </div>`).join("")
+    : `<div class="empty-log">No filled/unfilled result yet.</div>`;
+
+  $("tab-prebid").innerHTML = logs.prebid.length
+    ? logs.prebid.map(p => `
+      <div class="log-item">
+        <span class="badge ${p.status === "Bid" ? "green" : "red"}">${escapeHTML(p.status)}</span>
+        <b>${escapeHTML(p.bidder || "SSP")}</b>
+        <small>${escapeHTML(p.time)} • CPM: ${escapeHTML(p.cpm ?? "-")} • Size: ${escapeHTML(p.size || "-")} • Ad Unit: ${escapeHTML(p.adUnit || "-")}</small>
+      </div>`).join("")
+    : `<div class="empty-log">No Prebid bid/no-bid captured yet. Select “With Prebid” if your tag uses Prebid.js.</div>`;
+
+  $("tab-console").innerHTML = logs.console.length
+    ? logs.console.map(c => `
+      <div class="log-item">
+        <span class="badge ${c.level === "error" ? "red" : c.level === "warn" ? "amber" : ""}">${escapeHTML(c.level)}</span>
+        <small>${escapeHTML(c.time)}</small>
+        <div class="log-url">${escapeHTML(c.message)}</div>
+      </div>`).join("")
+    : `<div class="empty-log">No console logs yet.</div>`;
+}
+
+function parseGamParameters(url) {
+  try {
+    const u = new URL(url);
+    if (!/gampad\/ads|doubleclick|googlesyndication/i.test(url)) return;
+
+    const p = u.searchParams;
+    const values = {};
+
+    const map = {
+      "Ad Unit (iu)": p.get("iu"),
+      "IU Parts": p.get("iu_parts"),
+      "Sizes (sz)": p.get("sz"),
+      "Previous IU Sizes": p.get("prev_iu_szs"),
+      "Cust Params": p.get("cust_params"),
+      "Prev SCP": p.get("prev_scp"),
+      "PPID": p.get("ppid"),
+      "Description URL": p.get("description_url"),
+      "Page URL (url)": p.get("url"),
+      "Correlator": p.get("correlator"),
+      "Tile": p.get("tile"),
+      "GDPR": p.get("gdpr"),
+      "GDPR Consent": p.get("gdpr_consent"),
+      "US Privacy": p.get("us_privacy"),
+      "TFCD": p.get("tfcd"),
+      "TFUA": p.get("tfua"),
+      "NPA": p.get("npa")
+    };
+
+    Object.entries(map).forEach(([k, v]) => { if (v) values[k] = v; });
+
+    if (Object.keys(values).length) {
+      logs.parameters.push({ time: new Date().toLocaleTimeString(), values });
+    }
+  } catch {}
+}
+
+window.addEventListener("message", event => {
+  const data = event.data || {};
+  if (!data.__pubsRateAdTester) return;
+
+  if (data.kind === "request") {
+    addLog("requests", data);
+    if (isPixel(data.url, data.type)) addLog("pixels", data);
+    parseGamParameters(data.url);
+    renderLogs();
+  } else if (data.kind === "ad") {
+    addLog("ads", data);
+  } else if (data.kind === "prebid") {
+    addLog("prebid", data);
+  } else if (data.kind === "console") {
+    addLog("console", data);
+  }
+});
+
+function instrumentationScript() {
+  const settings = {
+    device,
+    userAgent: USER_AGENTS[device],
+    pageUrl: $("pageUrl").value.trim(),
+    descriptionUrl: $("descriptionUrl").value.trim(),
+    ppid: $("ppid").value.trim(),
+    custParams: $("custParams").value.trim()
+  };
+
+  return `
+<script>
+(function(){
+  const SETTINGS = ${JSON.stringify(settings)};
+
+  function send(kind, data){
+    try{ parent.postMessage({__pubsRateAdTester:true, kind, ...data}, "*"); }catch(e){}
+  }
+
+  try{
+    Object.defineProperty(navigator, "userAgent", {get: () => SETTINGS.userAgent});
+    Object.defineProperty(navigator, "platform", {get: () => SETTINGS.device === "mobile" ? "iPhone" : "Win32"});
+    Object.defineProperty(navigator, "maxTouchPoints", {get: () => SETTINGS.device === "mobile" ? 5 : 0});
+  }catch(e){}
+
+  window.__PUBSRATE_TEST_SETTINGS__ = SETTINGS;
+
+  ["log","warn","error","info"].forEach(level => {
+    const original = console[level];
+    console[level] = function(...args){
+      send("console", {
+        level,
+        message: args.map(a => {
+          try{ return typeof a === "string" ? a : JSON.stringify(a); }
+          catch(e){ return String(a); }
+        }).join(" ")
+      });
+      return original.apply(console, args);
+    };
+  });
+
+  window.addEventListener("error", e => {
+    send("console", {level:"error", message:e.message || "Script error"});
+  });
+
+  const originalFetch = window.fetch;
+  if(originalFetch){
+    window.fetch = function(input, init){
+      const url = typeof input === "string" ? input : input && input.url;
+      if(url) send("request", {type:"fetch", method:(init && init.method) || "GET", url:String(url)});
+      return originalFetch.apply(this, arguments);
+    };
+  }
+
+  const originalOpen = XMLHttpRequest.prototype.open;
+  XMLHttpRequest.prototype.open = function(method, url){
+    send("request", {type:"xhr", method, url:String(url)});
+    return originalOpen.apply(this, arguments);
+  };
+
+  const originalBeacon = navigator.sendBeacon && navigator.sendBeacon.bind(navigator);
+  if(originalBeacon){
+    navigator.sendBeacon = function(url, data){
+      send("request", {type:"beacon", method:"POST", url:String(url)});
+      return originalBeacon(url, data);
+    };
+  }
+
+  const imageSrc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src");
+  if(imageSrc && imageSrc.set){
+    Object.defineProperty(HTMLImageElement.prototype, "src", {
+      get(){ return imageSrc.get.call(this); },
+      set(value){
+        if(value) send("request", {type:"image", method:"GET", url:String(value)});
+        return imageSrc.set.call(this, value);
+      }
+    });
+  }
+
+  try{
+    new PerformanceObserver(list => {
+      list.getEntries().forEach(entry => {
+        send("request", {type:entry.initiatorType || "resource", method:"GET", url:entry.name});
+      });
+    }).observe({entryTypes:["resource"]});
+  }catch(e){}
+
+  let gptHooked = false;
+  setInterval(() => {
+    try{
+      if(window.googletag && googletag.pubads && !gptHooked){
+        gptHooked = true;
+        googletag.cmd.push(function(){
+          const pubads = googletag.pubads();
+
+          if(SETTINGS.ppid && pubads.setPublisherProvidedId){
+            pubads.setPublisherProvidedId(SETTINGS.ppid);
+          }
+
+          if(SETTINGS.custParams){
+            SETTINGS.custParams.split("&").forEach(pair => {
+              const [k, v] = pair.split("=");
+              if(k) pubads.setTargeting(decodeURIComponent(k), decodeURIComponent(v || ""));
+            });
+          }
+
+          if(SETTINGS.descriptionUrl){
+            pubads.setTargeting("description_url", SETTINGS.descriptionUrl);
+          }
+
+          pubads.addEventListener("slotRenderEnded", function(event){
+            const slot = event.slot;
+            send("ad", {
+              status: event.isEmpty ? "Unfilled" : "Filled",
+              adUnit: slot && slot.getAdUnitPath ? slot.getAdUnitPath() : "",
+              slot: slot && slot.getSlotElementId ? slot.getSlotElementId() : "",
+              size: event.size ? event.size.join("x") : "",
+              creativeId: event.creativeId || "",
+              lineItemId: event.lineItemId || ""
+            });
+          });
+        });
+      }
+    }catch(e){}
+  }, 500);
+
+  let prebidHooked = false;
+  setInterval(() => {
+    try{
+      if(window.pbjs && pbjs.onEvent && !prebidHooked){
+        prebidHooked = true;
+
+        pbjs.onEvent("bidResponse", function(bid){
+          send("prebid", {
+            status:"Bid",
+            bidder:bid.bidderCode || bid.bidder || "",
+            cpm:bid.cpm,
+            size:(bid.width && bid.height) ? bid.width + "x" + bid.height : "",
+            adUnit:bid.adUnitCode || ""
+          });
+        });
+
+        pbjs.onEvent("noBid", function(bid){
+          send("prebid", {
+            status:"No Bid",
+            bidder:bid.bidder || bid.bidderCode || "",
+            cpm:"-",
+            size:"",
+            adUnit:bid.adUnitCode || ""
+          });
+        });
+
+        pbjs.onEvent("bidTimeout", function(bidders){
+          (bidders || []).forEach(bid => {
+            send("prebid", {
+              status:"No Bid",
+              bidder:bid.bidder || "",
+              cpm:"Timeout",
+              size:"",
+              adUnit:bid.adUnitCode || ""
+            });
+          });
+        });
+      }
+    }catch(e){}
+  }, 500);
+})();
+<\/script>`;
+}
+
+function runTag() {
+  const userCode = $("code").value.trim();
+
+  if (!userCode) {
+    alert("Paste your ad tag first.");
+    $("code").focus();
+    return;
+  }
+
+  hasRun = true;
+  resetLogs();
+  updateDeviceFrame();
+
+  $("emptyPreview").style.display = "none";
+  $("deviceShell").style.display = "block";
+
+  const prebidScript = mode === "with"
+    ? `<script async src="https://acdn.adnxs.com/prebid/not-for-prod/prebid.js"><\/script>`
+    : "";
+
+  const instrument = instrumentationScript();
+  let html;
+
+  if (/<html[\s>]/i.test(userCode)) {
+    html = userCode;
+    if (/<head[^>]*>/i.test(html)) {
+      html = html.replace(/<head[^>]*>/i, match => match + instrument + prebidScript);
+    } else {
+      html = instrument + prebidScript + html;
+    }
+  } else {
+    html = `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+${instrument}
+${prebidScript}
+<style>
+  body{margin:0;padding:18px;font-family:Arial,sans-serif;background:#fff;color:#111827}
+  .test-label{font-size:12px;font-weight:700;color:#64748b;margin-bottom:12px;text-transform:uppercase;letter-spacing:.6px}
+</style>
+</head>
+<body>
+<div class="test-label">${device === "desktop" ? "💻 Laptop" : "📱 Phone"} preview • ${getViewport().width} × ${getViewport().height}</div>
+${userCode}
+</body>
+</html>`;
+  }
+
+  const iframe = $("preview");
+  iframe.srcdoc = "";
+  setTimeout(() => iframe.srcdoc = html, 30);
+}
+
+fillDeviceSizes();
+updateDeviceFrame();
+renderLogs();
+</script>
+
+</body>
+</html>
