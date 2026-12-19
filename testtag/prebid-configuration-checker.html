@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prebid Tester - Display & Video Adapter and oRTB Tester Free</title>
-<meta name="description" content="Free Prebid and oRTB tester for display banner and video ads. Select adapter, display or video format, enter bidder params or oRTB endpoint and check bid, no-bid, CPM and full OpenRTB request.">
-<meta name="keywords" content="prebid tester, ortb tester, video header bidding tester, prebid video tester, vast ortb tester, display ad tester, openrtb video">
+<meta name="description" content="Free Prebid and oRTB tester for display and video ads. Select adapter, edit all parameters manually, check bid, no-bid and CPM.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://YOURDOMAIN.com/prebid-tester/">
 <style>
@@ -14,14 +13,13 @@ header{display:flex;gap:10px;align-items:center;padding:10px 16px;background:#1a
 header h1{font-size:18px;margin-right:auto}
 button{border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
 #run{background:#16a34a;color:#fff}#clear{background:#262a35;color:#fff}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 16px;background:#111318}
-.mode{background:#1a1d24;border:2px solid #262a35;color:#fff;padding:18px;border-radius:16px;text-align:left}
-.mode b{font-size:17px;display:block;margin-bottom:5px}.mode span{color:#9aa0aa;font-size:13px;font-weight:400;display:block}
-.mode.active{border-color:#8b5cf6;background:#1a1033}.mode.active span{color:#c4b5fd}
-.formatBar{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 14px;background:#111318}
-.fmt{background:#1a1d24;border:2px solid #262a35;color:#fff;padding:14px;border-radius:14px;text-align:left}
-.fmt b{font-size:16px;display:block}.fmt span{color:#9aa0aa;font-size:12px;font-weight:400}
-.fmt.active{border-color:#14b8a6;background:#042f2e}.fmt.active span{color:#5eead4}
+.modes,.formatBar{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 16px;background:#111318}
+.formatBar{padding-top:0}
+.mode,.fmt{background:#1a1d24;border:2px solid #262a35;color:#fff;padding:16px;border-radius:16px;text-align:left}
+.mode b,.fmt b{font-size:16px;display:block;margin-bottom:4px}
+.mode span,.fmt span{color:#9aa0aa;font-size:13px;font-weight:400;display:block}
+.mode.active{border-color:#8b5cf6;background:#1a1033}
+.fmt.active{border-color:#14b8a6;background:#042f2e}
 .settings{background:#15181f;border-bottom:2px solid #8b5cf6;padding:10px 16px;display:grid;grid-template-columns:1.4fr 2fr .8fr .8fr .8fr;gap:10px;align-items:end}
 @media(max-width:900px){.settings,.modes,.formatBar{grid-template-columns:1fr}}
 .settings label{font-size:11px;font-weight:800;color:#c4b5fd;text-transform:uppercase;display:block;margin-bottom:5px}
@@ -29,14 +27,15 @@ button{border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:poin
 main{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0}
 @media(max-width:900px){main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}}
 .left{display:flex;flex-direction:column;border-right:1px solid #262a35;min-height:0}
-.tabs{display:flex;background:#1a1d24;flex-wrap:wrap}.tabs button{background:none;color:#9aa0aa;border-radius:0;padding:12px;font-size:13px}
+.tabs{display:flex;background:#1a1d24;flex-wrap:wrap}
+.tabs button{background:none;color:#9aa0aa;border-radius:0;padding:12px;font-size:13px}
 .tabs button.active{color:#fff;border-bottom:3px solid #8b5cf6}
 textarea{flex:1;background:#111318;color:#e5e7eb;border:0;padding:16px;font-family:Consolas,monospace;font-size:12px;line-height:1.6;resize:none;outline:none;display:none}
 textarea.active{display:block}
 .right{display:flex;flex-direction:column;min-height:0;background:#fff}
 #preview{flex:1;border:0;width:100%;background:#fff;min-height:180px}
 .panel{height:55%;background:#111318;display:flex;flex-direction:column;border-top:3px solid #8b5cf6;min-height:0}
-.panelTabs{display:flex;background:#1a1d24;align-items:center;flex-wrap:wrap}
+.panelTabs{display:flex;background:#1a1d24;flex-wrap:wrap}
 .panelTabs button{background:none;color:#9aa0aa;border-radius:0;padding:11px 10px;font-size:13px}
 .panelTabs button.active{color:#fff;border-bottom:3px solid #8b5cf6}
 .chip{background:#262a35;padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700;margin-left:6px}
@@ -44,37 +43,42 @@ textarea.active{display:block}
 #logs,#request,#response{font-family:Consolas,monospace;white-space:pre-wrap;word-break:break-all}
 #result,#request,#response{display:none}
 .log{padding:7px 9px;border-bottom:1px solid #1f232e;word-break:break-all;white-space:pre-wrap}
-.log.ad{background:#1a1033;border-left:3px solid #8b5cf6}.log.error{background:#2a0a0a;border-left:3px solid #ef4444;color:#fca5a5}.log.ok{background:#0a1f14;border-left:3px solid #22c55e}
-.tag{font-weight:800;padding:2px 6px;border-radius:5px;background:#262a35;margin-right:6px}.time{color:#9aa0aa}.url{color:#93c5fd}
+.log.ad{background:#1a1033;border-left:3px solid #8b5cf6}
+.log.error{background:#2a0a0a;border-left:3px solid #ef4444;color:#fca5a5}
+.log.ok{background:#0a1f14;border-left:3px solid #22c55e}
+.tag{font-weight:800;padding:2px 6px;border-radius:5px;background:#262a35;margin-right:6px}
+.time{color:#9aa0aa}.url{color:#93c5fd}
 .card{background:#15181f;border:1px solid #262a35;border-radius:12px;padding:12px;margin-bottom:10px}
 .card.filled{border-left:5px solid #22c55e}.card.unfilled{border-left:5px solid #ef4444}
 h3{font-size:13px;word-break:break-all;color:#93c5fd;font-family:Consolas,monospace}
-table{width:100%;border-collapse:collapse;font-size:12px}td{border-bottom:1px solid #222;padding:6px;word-break:break-all;vertical-align:top}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td{border-bottom:1px solid #222;padding:6px;word-break:break-all;vertical-align:top}
 td:first-child{color:#c4b5fd;width:150px;font-weight:700;font-family:Consolas,monospace}
 .empty{color:#9aa0aa;text-align:center;padding:30px}
 .badge{display:inline-block;padding:4px 10px;border-radius:99px;font-weight:800;font-size:12px;margin-bottom:8px}
 .badge.filled{background:#052e16;color:#86efac}.badge.unfilled{background:#2a0a0a;color:#fca5a5}
 .seo{max-width:900px;margin:0 auto;padding:50px 20px;line-height:1.8;color:#d1d5db}
-.seo h2{color:#fff;font-size:28px;margin:34px 0 12px}.seo h3{color:#c4b5fd;font-family:system-ui;font-size:19px;margin:24px 0 8px}.seo ul{padding-left:22px}
+.seo h2{color:#fff;font-size:28px;margin:34px 0 12px}
 </style>
 </head>
 <body>
 <div class="tool">
-<header><h1>⚡ Prebid / oRTB Tester</h1><button id="clear">Clear</button><button id="run">▶ Run Auction</button></header>
+<header><h1>Prebid / oRTB Tester</h1>
+<button id="clear">Clear</button><button id="run">Run Auction</button></header>
 
 <section class="modes">
-<button class="mode active" id="modeAdapter"><b>1. Test Prebid Adapter</b><span>Select adapter + bidder params + full ortb2</span></button>
-<button class="mode" id="modeOrtb"><b>2. Direct oRTB Call</b><span>oRTB endpoint + full OpenRTB request</span></button>
+<button class="mode active" id="modeAdapter"><b>1. Test Prebid Adapter</b><span>Select adapter + bidder params</span></button>
+<button class="mode" id="modeOrtb"><b>2. Direct oRTB Call</b><span>oRTB endpoint + full request</span></button>
 </section>
 
 <section class="formatBar">
-<button class="fmt active" id="fmtDisplay"><b>🖼️ Display</b><span>Banner ads - 300x250, 728x90, 300x600</span></button>
-<button class="fmt" id="fmtVideo"><b>🎬 Video</b><span>Instream / Outstream - 640x360, 640x480, VAST</span></button>
+<button class="fmt active" id="fmtDisplay"><b>Display</b><span>Banner 300x250, 728x90</span></button>
+<button class="fmt" id="fmtVideo"><b>Video</b><span>640x360, VAST</span></button>
 </section>
 
 <section class="settings">
-<div><label>⚡ Select Adapter</label><select id="adapter"></select></div>
-<div><label id="pageLabel">🌐 Page URL</label><input id="pageUrl" value="https://example.com/article"></div>
+<div><label>Select Adapter</label><select id="adapter"></select></div>
+<div><label id="pageLabel">Page URL</label><input id="pageUrl" value="https://example.com/article"></div>
 <div><label>Size</label><select id="size"></select></div>
 <div><label>Floor $</label><input id="floor" type="number" step="0.01" value="0.01"></div>
 <div><label>Timeout ms</label><input id="timeout" type="number" value="2000"></div>
@@ -95,16 +99,16 @@ td:first-child{color:#c4b5fd;width:150px;font-weight:700;font-family:Consolas,mo
 </section>
 
 <section class="right">
-<iframe id="preview" title="Ad preview" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+<iframe id="preview" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
 <div class="panel">
 <div class="panelTabs">
-<button class="active" data-panel="logs">📡 Requests</button>
-<button data-panel="result">⚡ Result <span id="resultBadge"></span></button>
-<button data-panel="request">📤 Full Request</button>
-<button data-panel="response">📥 Response</button>
+<button class="active" data-panel="logs">Requests</button>
+<button data-panel="result">Result <span id="resultBadge"></span></button>
+<button data-panel="request">Full Request</button>
+<button data-panel="response">Response</button>
 <span class="chip" id="total">0</span>
 </div>
-<div id="logs"><div class="empty">Select Display or Video, then click ▶ Run Auction</div></div>
+<div id="logs"><div class="empty">Select Display or Video, edit parameters, click Run</div></div>
 <div id="result"><div id="resultList"><div class="empty">No result yet</div></div></div>
 <div id="request">No request yet</div>
 <div id="response">No response yet</div>
@@ -115,326 +119,364 @@ td:first-child{color:#c4b5fd;width:150px;font-weight:700;font-family:Consolas,mo
 
 <article class="seo">
 <h2>Free Prebid Display and Video Tester</h2>
-<p>Test Prebid.js display banner and video header bidding, or direct OpenRTB display and video calls, with full site, device, user, regs, source, schain and impression parameters.</p>
-<h2>Display vs Video oRTB</h2>
-<ul>
-<li><strong>Display:</strong> imp.banner with format, pos, topframe and mimes.</li>
-<li><strong>Video:</strong> imp.video with mimes, protocols, linearity, duration, placement, playbackmethod, skip and api.</li>
-</ul>
+<p>Test Prebid.js display and video header bidding or direct OpenRTB calls with full editable parameters.</p>
 </article>
 
 <script>
-const $=id=>document.getElementById(id);
-let mode='adapter',format='display',total=0;
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const uid=()=>'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c=='x'?r:(r&0x3|0x8)).toString(16)});
+const $ = id => document.getElementById(id);
+let mode = 'adapter', format = 'display', total = 0;
 
-const SIZES={
- display:['300x250','728x90','300x600','320x50','336x280','970x250','1x1'],
- video:['640x360','640x480','1280x720','400x300','300x250']
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid = () => 'req-' + Date.now() + '-' + Math.random().toString(36).slice(2,10);
+
+const SIZES = {
+  display: ['300x250','728x90','300x600','320x50','336x280','970x250','1x1'],
+  video: ['640x360','640x480','1280x720','400x300','300x250']
 };
-const ADAPTERS={
- appnexus:{label:'AppNexus / Xandr',params:{placementId:13144370}},
- pubmatic:{label:'PubMatic',params:{publisherId:'156452',adSlot:'15671365@300x250'}},
- rubicon:{label:'Magnite / Rubicon',params:{accountId:1001,siteId:267318,zoneId:1861698}},
- openx:{label:'OpenX',params:{delDomain:'se-demo-d.openx.net',unit:'540216966'}},
- ix:{label:'Index Exchange',params:{siteId:'183808'}},
- criteo:{label:'Criteo',params:{networkId:12345}},
- triplelift:{label:'TripleLift',params:{inventoryCode:'test_inventory'}},
- teads:{label:'Teads',params:{placementId:12345,pageId:67890}},
- sovrn:{label:'Sovrn',params:{tagid:'123456'}},
- custom:{label:'Custom Adapter',params:{placementId:'12345'}}
+const ADAPTERS = {
+  appnexus: {label:'AppNexus / Xandr', params:{placementId:13144370}},
+  pubmatic: {label:'PubMatic', params:{publisherId:'156452', adSlot:'15671365@300x250'}},
+  rubicon: {label:'Magnite / Rubicon', params:{accountId:1001, siteId:267318, zoneId:1861698}},
+  openx: {label:'OpenX', params:{delDomain:'se-demo-d.openx.net', unit:'540216966'}},
+  ix: {label:'Index Exchange', params:{siteId:'183808'}},
+  criteo: {label:'Criteo', params:{networkId:12345}},
+  triplelift: {label:'TripleLift', params:{inventoryCode:'test_inventory'}},
+  teads: {label:'Teads', params:{placementId:12345, pageId:67890}},
+  sovrn: {label:'Sovrn', params:{tagid:'123456'}},
+  custom: {label:'Custom Adapter', params:{placementId:'12345'}}
 };
-Object.entries(ADAPTERS).forEach(([k,v])=>{
- const o=document.createElement('option');o.value=k;o.textContent=v.label+' ('+k+')';$('adapter').appendChild(o);
+
+Object.keys(ADAPTERS).forEach(function(k){
+  const o = document.createElement('option');
+  o.value = k;
+  o.textContent = ADAPTERS[k].label + ' (' + k + ')';
+  $('adapter').appendChild(o);
 });
 
 function loadSizes(){
- $('size').innerHTML=SIZES[format].map(s=>'<option>'+s+'</option>').join('');
+  $('size').innerHTML = SIZES[format].map(s => '<option>' + s + '</option>').join('');
 }
 function setFormat(f){
- format=f;
- $('fmtDisplay').classList.toggle('active',f==='display');
- $('fmtVideo').classList.toggle('active',f==='video');
- $('floor').value=f==='video'?'1.00':'0.01';
- loadSizes();refreshAll();
+  format = f;
+  $('fmtDisplay').classList.toggle('active', f === 'display');
+  $('fmtVideo').classList.toggle('active', f === 'video');
+  $('floor').value = f === 'video' ? '1.00' : '0.01';
+  loadSizes();
+  refreshAll();
 }
-$('fmtDisplay').onclick=()=>setFormat('display');
-$('fmtVideo').onclick=()=>setFormat('video');
+$('fmtDisplay').onclick = () => setFormat('display');
+$('fmtVideo').onclick = () => setFormat('video');
 
-/* ========== FULL oRTB: DISPLAY + VIDEO ========== */
 function fullOrtb(){
- const [w,h]=$('size').value.split('x').map(Number);
- const page=(mode==='adapter'&&$('pageUrl').value.startsWith('http'))
-   ?$('pageUrl').value:'https://example.com/article';
- let domain='example.com';try{domain=new URL(page).hostname}catch(e){}
- const isMobile=/Mobi|Android|iPhone/i.test(navigator.userAgent);
- const isVideo=format==='video';
+  const parts = $('size').value.split('x');
+  const w = Number(parts[0]), h = Number(parts[1]);
+  const page = (mode === 'adapter' && $('pageUrl').value.indexOf('http') === 0)
+    ? $('pageUrl').value : 'https://example.com/article';
+  let domain = 'example.com';
+  try { domain = new URL(page).hostname; } catch(e) {}
+  const isMobile = /Mobi|Android|iPhone/i.test(navigator.userAgent);
 
- const imp={
-  id:'1',
-  displaymanager:'Prebid.js',displaymanagerver:'9.x',
-  instl:0,tagid:'div-ad-1',
-  bidfloor:Number($('floor').value)||0.01,bidfloorcur:'USD',
-  secure:1,exp:3600,
-  pmp:{private_auction:0,deals:[]},
-  ext:{data:{pbadslot:'div-ad-1'}}
- };
-
- if(isVideo){
-  imp.video={
-   mimes:['video/mp4','video/x-flv','application/javascript'],
-   minduration:5,maxduration:30,
-   protocols:[2,3,5,6,7,8],
-   w:w,h:h,startdelay:0,
-   linearity:1,skip:1,skipmin:5,skipafter:5,
-   sequence:1,battr:[],maxextended:0,
-   minbitrate:300,maxbitrate:1500,
-   boxingallowed:1,playbackmethod:[2,6],
-   playbackend:1,delivery:[1,2],
-   pos:1,companionad:[],
-   api:[1,2,7],
-   companiontype:[1,2],
-   placement:1,plcmt:1,
-   ext:{}
+  const imp = {
+    id: '1',
+    displaymanager: 'Prebid.js',
+    displaymanagerver: '9.x',
+    instl: 0,
+    tagid: 'div-ad-1',
+    bidfloor: Number($('floor').value) || 0.01,
+    bidfloorcur: 'USD',
+    secure: 1,
+    exp: 3600,
+    pmp: {private_auction: 0, deals: []},
+    ext: {data: {pbadslot: 'div-ad-1'}}
   };
-  imp.banner=null;
- }else{
-  imp.banner={
-   w:w,h:h,
-   format:[{w:w,h:h},{w:300,h:250},{w:728,h:90},{w:320,h:50}],
-   pos:1,topframe:1,expdir:[2,3],
-   battr:[],api:[3,5],mimes:['text/html','text/javascript']
-  };
-  imp.video=null;
- }
- imp.native=null;
 
- return {
-  id:uid(),
-  imp:[imp],
-  site:{
-   id:'12345',name:domain,domain:domain,
-   cat:['IAB1','IAB1-2'],sectioncat:['IAB1'],pagecat:['IAB1-2'],
-   page:page,ref:page,search:'',keywords:'news,sports,technology',
-   mobile:isMobile?1:0,privacypolicy:1,
-   publisher:{id:'pub-12345',name:domain,cat:['IAB1'],domain:domain},
-   content:{id:'article-123',title:'Test Article',cat:['IAB1'],language:'en',url:page},
-   ext:{data:{section:'news',pagetype:'article'}}
-  },
-  app:null,
-  device:{
-   ua:navigator.userAgent,ip:'',ipv6:'',
-   devicetype:isMobile?4:2,
-   make:isMobile?'Apple':'',model:isMobile?'iPhone':'',
-   os:isMobile?'iOS':'Windows',osv:'',hwv:'',
-   h:window.screen.height,w:window.screen.width,
-   ppi:0,pxratio:window.devicePixelRatio||1,
-   js:1,flashver:'',language:(navigator.language||'en').split('-')[0],
-   carrier:'',connectiontype:2,
-   ifa:'',didsha1:'',didmd5:'',dpidsha1:'',dpidmd5:'',macsha1:'',macmd5:'',
-   geo:{lat:19.076,lon:72.8777,type:2,country:'IND',region:'MH',city:'Mumbai',zip:'400001',utcoffset:330},
-   ext:{}
-  },
-  user:{
-   id:'test-user-123',buyeruid:'',yob:0,gender:'',
-   keywords:'sports,technology',customdata:'',
-   geo:{country:'IND',region:'MH',city:'Mumbai',zip:'400001'},
-   data:[{id:'segment-provider',name:'segments',segment:[{id:'seg-1',name:'sports'}]}],
-   ext:{consent:'',eids:[{source:'example.com',uids:[{id:'test-user-123',atype:1}]}]}
-  },
-  test:0,at:1,tmax:Number($('timeout').value)||2000,
-  wseat:[],bseat:[],allimps:0,cur:['USD'],
-  bcat:[],badv:[],bapp:[],
-  regs:{coppa:0,ext:{gdpr:0,us_privacy:'1---',gpp:'',gpp_sid:[]}},
-  source:{fd:1,tid:uid(),pchain:'',
-   schain:{complete:1,ver:'1.0',nodes:[{asi:domain,sid:'pub-12345',hp:1,rid:uid(),name:domain,domain:domain}]},
-   ext:{}},
-  ext:{prebid:{targeting:{pricegranularity:{precision:2,ranges:[{min:0,max:5,increment:0.01}]}}}}
- };
+  if (format === 'video') {
+    imp.video = {
+      mimes: ['video/mp4','application/javascript'],
+      minduration: 5, maxduration: 30,
+      protocols: [2,3,5,6,7,8],
+      w: w, h: h, startdelay: 0,
+      linearity: 1, skip: 1, skipmin: 5, skipafter: 5,
+      sequence: 1, battr: [], maxextended: 0,
+      minbitrate: 300, maxbitrate: 1500,
+      boxingallowed: 1, playbackmethod: [2,6],
+      playbackend: 1, delivery: [1,2], pos: 1,
+      companionad: [], api: [1,2,7],
+      companiontype: [1,2], placement: 1, plcmt: 1, ext: {}
+    };
+    imp.banner = null;
+  } else {
+    imp.banner = {
+      w: w, h: h,
+      format: [{w:w,h:h},{w:300,h:250},{w:728,h:90},{w:320,h:50}],
+      pos: 1, topframe: 1, expdir: [2,3], battr: [],
+      api: [3,5], mimes: ['text/html','text/javascript']
+    };
+    imp.video = null;
+  }
+  imp.native = null;
+
+  return {
+    id: uid(),
+    imp: [imp],
+    site: {
+      id: '12345', name: domain, domain: domain,
+      cat: ['IAB1'], sectioncat: ['IAB1'], pagecat: ['IAB1'],
+      page: page, ref: page, search: '',
+      keywords: 'news,sports,technology',
+      mobile: isMobile ? 1 : 0, privacypolicy: 1,
+      publisher: {id:'pub-12345', name:domain, cat:['IAB1'], domain:domain},
+      content: {id:'article-123', title:'Test Article', cat:['IAB1'], language:'en', url:page},
+      ext: {data: {section:'news', pagetype:'article'}}
+    },
+    app: null,
+    device: {
+      ua: navigator.userAgent, ip: '', ipv6: '',
+      devicetype: isMobile ? 4 : 2,
+      make: '', model: '', os: isMobile ? 'iOS' : 'Windows', osv: '',
+      h: window.screen.height, w: window.screen.width,
+      ppi: 0, pxratio: window.devicePixelRatio || 1,
+      js: 1, language: 'en', carrier: '', connectiontype: 2,
+      ifa: '', didsha1: '', didmd5: '',
+      geo: {lat:19.076, lon:72.8777, type:2, country:'IND', region:'MH', city:'Mumbai', zip:'400001', utcoffset:330},
+      ext: {}
+    },
+    user: {
+      id: 'test-user-123', buyeruid: '', yob: 0, gender: '',
+      keywords: 'sports,technology',
+      geo: {country:'IND', region:'MH', city:'Mumbai', zip:'400001'},
+      data: [],
+      ext: {consent: ''}
+    },
+    test: 0, at: 1,
+    tmax: Number($('timeout').value) || 2000,
+    wseat: [], bseat: [], allimps: 0,
+    cur: ['USD'], bcat: [], badv: [], bapp: [],
+    regs: {coppa: 0, ext: {gdpr: 0, us_privacy: '1---'}},
+    source: {
+      fd: 1, tid: uid(), pchain: '',
+      schain: {complete:1, ver:'1.0', nodes:[{asi:domain, sid:'pub-12345', hp:1, rid:uid(), name:domain, domain:domain}]},
+      ext: {}
+    },
+    ext: {}
+  };
 }
+
 function ortb2FromFull(){
- const f=fullOrtb();
- return {site:f.site,device:f.device,user:f.user,regs:f.regs,source:f.source,bcat:f.bcat,badv:f.badv};
+  const f = fullOrtb();
+  return {site:f.site, device:f.device, user:f.user, regs:f.regs, source:f.source, bcat:f.bcat, badv:f.badv};
 }
 function mediaTypes(){
- const [w,h]=$('size').value.split('x').map(Number);
- if(format==='video'){
-  return {video:{context:'instream',playerSize:[[w,h]],
-    mimes:['video/mp4','application/javascript'],
-    protocols:[2,3,5,6,7,8],minduration:5,maxduration:30,
-    linearity:1,skip:1,playbackmethod:[2,6],placement:1,plcmt:1,api:[1,2,7]}};
- }
- return {banner:{sizes:[[w,h],[300,250],[728,90],[320,50]]}};
+  const parts = $('size').value.split('x');
+  const w = Number(parts[0]), h = Number(parts[1]);
+  if (format === 'video') {
+    return {video:{context:'instream', playerSize:[[w,h]],
+      mimes:['video/mp4','application/javascript'],
+      protocols:[2,3,5,6,7,8], minduration:5, maxduration:30,
+      linearity:1, skip:1, playbackmethod:[2,6], placement:1, plcmt:1, api:[1,2,7]}};
+  }
+  return {banner:{sizes:[[w,h],[300,250],[728,90],[320,50]]}};
 }
 function refreshAll(){
- $('ortb').value=JSON.stringify(fullOrtb(),null,2);
- $('ortb2').value=JSON.stringify(ortb2FromFull(),null,2);
- updateGenerated();
+  $('ortb').value = JSON.stringify(fullOrtb(), null, 2);
+  $('ortb2').value = JSON.stringify(ortb2FromFull(), null, 2);
+  updateGenerated();
 }
 function loadAdapter(){
- $('params').value=JSON.stringify(ADAPTERS[$('adapter').value].params,null,2);
- refreshAll();
+  $('params').value = JSON.stringify(ADAPTERS[$('adapter').value].params, null, 2);
+  refreshAll();
 }
-$('adapter').onchange=loadAdapter;
-['size','floor','timeout','pageUrl'].forEach(id=>$(id).addEventListener('input',refreshAll));
-$('params').addEventListener('input',updateGenerated);
+$('adapter').onchange = loadAdapter;
+['size','floor','timeout','pageUrl'].forEach(function(id){
+  $(id).addEventListener('input', refreshAll);
+});
+$('params').addEventListener('input', updateGenerated);
+$('ortb2').addEventListener('input', updateGenerated);
 
 function updateGenerated(){
- let params={};try{params=JSON.parse($('params').value)}catch(e){}
- $('generated').value=
-'<script async src="https://acdn.adnxs.com/prebid/not-for-prod/prebid.js"><\/script>\n<script>\n'+
-'var pbjs=pbjs||{};pbjs.que=pbjs.que||[];\n'+
-'pbjs.que.push(function(){\n'+
-' pbjs.setConfig({bidderTimeout:'+$('timeout').value+',priceGranularity:"medium",\n'+
-'  currency:{adServerCurrency:"USD"},ortb2:'+$('ortb2').value+'});\n'+
-' pbjs.addAdUnits([{code:"div-ad-1",mediaTypes:'+JSON.stringify(mediaTypes())+',\n'+
-'  bids:[{bidder:"'+$('adapter').value+'",params:'+JSON.stringify(params)+'}]}]);\n'+
-' pbjs.requestBids({bidsBackHandler:function(){console.log(pbjs.getHighestCpmBids())}});\n});\n'+
-'<\/script>\n<div id="div-ad-1"></div>';
+  let params = {};
+  try { params = JSON.parse($('params').value); } catch(e) {}
+  $('generated').value =
+    'pbjs.setConfig({bidderTimeout:' + $('timeout').value + ', ortb2:' + $('ortb2').value + '});\n' +
+    'pbjs.addAdUnits([{code:"div-ad-1", mediaTypes:' + JSON.stringify(mediaTypes()) +
+    ', bids:[{bidder:"' + $('adapter').value + '", params:' + JSON.stringify(params) + '}]}]);';
 }
 
 function showTab(id){
- document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
- ['params','ortb2','ortb','generated'].forEach(t=>$(t).classList.toggle('active',t===id));
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  ['params','ortb2','ortb','generated'].forEach(t => $(t).classList.toggle('active', t === id));
 }
 function setMode(m){
- mode=m;
- $('modeAdapter').classList.toggle('active',m==='adapter');
- $('modeOrtb').classList.toggle('active',m==='ortb');
- $('adapter').disabled=(m==='ortb');
- $('pageLabel').textContent=m==='ortb'?'🌐 oRTB Endpoint URL':'🌐 Page URL';
- if(m==='ortb'&&$('pageUrl').value==='https://example.com/article')$('pageUrl').value='';
- if(m==='adapter'&&!$('pageUrl').value)$('pageUrl').value='https://example.com/article';
- showTab(m==='ortb'?'ortb':'params');
- $('run').textContent=m==='ortb'?'▶ Send oRTB Call':'▶ Run Auction';
- refreshAll();
+  mode = m;
+  $('modeAdapter').classList.toggle('active', m === 'adapter');
+  $('modeOrtb').classList.toggle('active', m === 'ortb');
+  $('adapter').disabled = (m === 'ortb');
+  $('pageLabel').textContent = m === 'ortb' ? 'oRTB Endpoint URL' : 'Page URL';
+  if (m === 'ortb' && $('pageUrl').value === 'https://example.com/article') $('pageUrl').value = '';
+  if (m === 'adapter' && !$('pageUrl').value) $('pageUrl').value = 'https://example.com/article';
+  showTab(m === 'ortb' ? 'ortb' : 'params');
+  $('run').textContent = m === 'ortb' ? 'Send oRTB Call' : 'Run Auction';
+  refreshAll();
 }
-$('modeAdapter').onclick=()=>setMode('adapter');
-$('modeOrtb').onclick=()=>setMode('ortb');
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-document.querySelectorAll('.panelTabs button').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('.panelTabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
- ['logs','result','request','response'].forEach(id=>$(id).style.display=id===b.dataset.panel?'block':'none');
+$('modeAdapter').onclick = () => setMode('adapter');
+$('modeOrtb').onclick = () => setMode('ortb');
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+document.querySelectorAll('.panelTabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.panelTabs button').forEach(x => x.classList.remove('active'));
+  b.classList.add('active');
+  ['logs','result','request','response'].forEach(id => $(id).style.display = id === b.dataset.panel ? 'block' : 'none');
 });
 
-function addLog(type,text,url){
- total++;$('total').textContent=total;
- const d=document.createElement('div');
- d.className='log '+(type==='ERROR'?'error':type==='OK'?'ok':'ad');
- d.innerHTML='<span class="time">'+new Date().toLocaleTimeString()+'</span> <span class="tag">'+type+'</span> '+esc(text)+(url?'\n<span class="url">'+esc(url)+'</span>':'');
- $('logs').appendChild(d);$('logs').scrollTop=$('logs').scrollHeight;
+function addLog(type, text, url){
+  total++; $('total').textContent = total;
+  const d = document.createElement('div');
+  d.className = 'log ' + (type === 'ERROR' ? 'error' : type === 'OK' ? 'ok' : 'ad');
+  d.innerHTML = '<span class="time">' + new Date().toLocaleTimeString() + '</span> <span class="tag">' + type + '</span> ' + esc(text) + (url ? '\n<span class="url">' + esc(url) + '</span>' : '');
+  $('logs').appendChild(d);
+  $('logs').scrollTop = $('logs').scrollHeight;
 }
-function showResult(bid,title,rows){
- $('resultBadge').textContent=bid?'(✅ BID)':'(❌ NO BID)';
- const c=document.createElement('div');c.className='card '+(bid?'filled':'unfilled');
- c.innerHTML='<span class="badge '+(bid?'filled':'unfilled')+'">'+(bid?'✅ BID':'❌ NO BID')+' - '+format.toUpperCase()+'</span><h3>'+esc(title)+'</h3><table>'+
-  rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1]??'-')+'</td></tr>').join('')+'</table>';
- $('resultList').prepend(c);
- document.querySelector('[data-panel="result"]').click();
+function showResult(bid, title, rows){
+  $('resultBadge').textContent = bid ? '(BID)' : '(NO BID)';
+  const c = document.createElement('div');
+  c.className = 'card ' + (bid ? 'filled' : 'unfilled');
+  c.innerHTML = '<span class="badge ' + (bid ? 'filled' : 'unfilled') + '">' + (bid ? 'BID' : 'NO BID') + ' - ' + format.toUpperCase() + '</span><h3>' + esc(title) + '</h3><table>' +
+    rows.map(r => '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1] ?? '-') + '</td></tr>').join('') + '</table>';
+  $('resultList').prepend(c);
+  document.querySelector('[data-panel="result"]').click();
 }
 function reset(){
- $('logs').innerHTML='';total=0;$('total').textContent=0;$('resultBadge').textContent='';
- $('resultList').innerHTML='<div class="empty">No result yet</div>';
- $('request').textContent='No request yet';$('response').textContent='No response yet';
+  $('logs').innerHTML = ''; total = 0; $('total').textContent = 0;
+  $('resultBadge').textContent = '';
+  $('resultList').innerHTML = '<div class="empty">No result yet</div>';
+  $('request').textContent = 'No request yet';
+  $('response').textContent = 'No response yet';
 }
-$('clear').onclick=()=>{reset();addLog('SYS','Cleared');};
+$('clear').onclick = () => { reset(); addLog('SYS','Cleared'); };
 
-window.addEventListener('message',e=>{
- if(!e.data||e.data.source!=='prebid-tester')return;
- const d=e.data;
- if(d.type==='NET'){addLog('NET',d.text,d.url);if(d.body)$('request').textContent=d.text+' '+d.url+'\n\n'+d.body;}
- if(d.type==='ERROR')addLog('ERROR',d.text);
- if(d.type==='BID'){
-  addLog('OK','BID '+d.bidder+' $'+Number(d.cpm).toFixed(2));
-  $('response').textContent=JSON.stringify(d,null,2);
-  showResult(true,d.bidder+' bid',[['Format',format],['CPM','$'+Number(d.cpm).toFixed(4)],
-   ['Size',d.width+'x'+d.height],['Media Type',d.mediaType],['Ad ID',d.adId],
-   ['Creative ID',d.creativeId],['hb_pb',d.hb_pb],['VAST URL',d.vastUrl],
-   ['Response ms',d.timeToRespond]]);
- }
- if(d.type==='NOBID'){addLog('ERROR','NO BID '+d.bidder);
-  showResult(false,d.bidder+' no-bid',[['Format',format],['Bidder',d.bidder],['Reason','No bid / timeout / floor']]);}
- if(d.type==='AUCTION_END')addLog('SYS','Auction ended, winning bids: '+d.count);
+window.addEventListener('message', function(e){
+  if (!e.data || e.data.source !== 'prebid-tester') return;
+  const d = e.data;
+  if (d.type === 'NET') { addLog('NET', d.text, d.url); if (d.body) $('request').textContent = d.text + ' ' + d.url + '\n\n' + d.body; }
+  if (d.type === 'ERROR') addLog('ERROR', d.text);
+  if (d.type === 'BID') {
+    addLog('OK', 'BID ' + d.bidder + ' $' + Number(d.cpm).toFixed(2));
+    $('response').textContent = JSON.stringify(d, null, 2);
+    showResult(true, d.bidder + ' bid', [
+      ['Format',format],['CPM','$'+Number(d.cpm).toFixed(4)],
+      ['Size',d.width+'x'+d.height],['Media Type',d.mediaType],
+      ['Ad ID',d.adId],['Creative ID',d.creativeId],
+      ['hb_pb',d.hb_pb],['VAST URL',d.vastUrl],['Response ms',d.timeToRespond]
+    ]);
+  }
+  if (d.type === 'NOBID') {
+    addLog('ERROR', 'NO BID ' + d.bidder);
+    showResult(false, d.bidder + ' no-bid', [['Format',format],['Bidder',d.bidder],['Reason','No bid / timeout / floor']]);
+  }
+  if (d.type === 'AUCTION_END') addLog('SYS', 'Auction ended, winning bids: ' + d.count);
 });
 
 function runAdapter(){
- let params,ortb2;
- try{params=JSON.parse($('params').value)}catch(e){alert('Bidder Params JSON is invalid');return;}
- try{ortb2=JSON.parse($('ortb2').value)}catch(e){alert('ortb2 JSON is invalid');return;}
- const [w,h]=$('size').value.split('x').map(Number);
- const cfg={bidder:$('adapter').value,params:params,ortb2:ortb2,
-   mediaTypes:mediaTypes(),format:format,w:w,h:h,
-   timeout:Number($('timeout').value)};
- $('request').textContent='FULL oRTB EQUIVALENT ('+format.toUpperCase()+'):\n'+$('ortb').value;
- addLog('SYS','Running Prebid '+format+': '+cfg.bidder+' '+w+'x'+h);
+  let params, ortb2;
+  try { params = JSON.parse($('params').value); } catch(e) { alert('Bidder Params JSON is invalid'); return; }
+  try { ortb2 = JSON.parse($('ortb2').value); } catch(e) { alert('ortb2 JSON is invalid'); return; }
 
- $('preview').srcdoc=
-'<!DOCTYPE html><html><head><meta charset="UTF-8"><script>'+
-'const send=d=>parent.postMessage({source:"prebid-tester",...d},"*");'+
-'const oF=window.fetch;window.fetch=function(u,o){send({type:"NET",text:"FETCH "+((o&&o.method)||"GET"),url:String((u&&u.url)||u),body:o&&o.body?String(o.body).slice(0,8000):""});return oF.apply(this,arguments)};'+
-'const oO=XMLHttpRequest.prototype.open,oS=XMLHttpRequest.prototype.send;'+
-'XMLHttpRequest.prototype.open=function(m,u){this.__m=m;this.__u=u;return oO.apply(this,arguments)};'+
-'XMLHttpRequest.prototype.send=function(b){send({type:"NET",text:"XHR "+this.__m,url:String(this.__u),body:b?String(b).slice(0,8000):""});return oS.apply(this,arguments)};'+
-'window.onerror=function(m){send({type:"ERROR",text:String(m)})};'+
-'<\/script>'+
-'<script async src="https://acdn.adnxs.com/prebid/not-for-prod/prebid.js"><\/script>'+
-'</head><body style="font-family:Arial;padding:20px;background:#111;color:#fff">'+
-'<h3>Prebid '+format+' Test - '+cfg.bidder+'</h3>'+
-'<div id="div-ad-1" style="width:'+w+'px;max-width:100%;height:'+h+'px;border:2px dashed #8b5cf6;margin:20px auto;background:#000"></div><script>'+
-'var CFG='+JSON.stringify(cfg)+';var pbjs=pbjs||{};pbjs.que=pbjs.que||[];'+
-'pbjs.que.push(function(){try{'+
-'pbjs.setConfig({bidderTimeout:CFG.timeout,priceGranularity:"medium",currency:{adServerCurrency:"USD"},'+
-'consentManagement:{gdpr:{cmpApi:"iab",timeout:1000,defaultGdprScope:true},usp:{cmpApi:"iab",timeout:1000}},'+
-'userSync:{syncDelay:3000,userIds:[{name:"sharedId",storage:{type:"cookie",name:"_sharedid",expires:365}}]},'+
-'ortb2:CFG.ortb2});'+
-'pbjs.addAdUnits([{code:"div-ad-1",mediaTypes:CFG.mediaTypes,bids:[{bidder:CFG.bidder,params:CFG.params}]}]);'+
-'pbjs.onEvent("bidResponse",function(b){'+
-'send({type:"BID",bidder:b.bidderCode,cpm:b.cpm,width:b.width,height:b.height,mediaType:b.mediaType,adId:b.adId,creativeId:b.creativeId,timeToRespond:b.timeToRespond,vastUrl:b.vastUrl||"",hb_pb:(b.adserverTargeting||{}).hb_pb});'+
-'if(CFG.format==="video"&&b.vastXml){document.getElementById("div-ad-1").innerHTML="<pre style=\\"white-space:pre-wrap;font-size:11px\\">VAST received, check Response tab</pre>";}'+
-'else{try{pbjs.renderAd(document.getElementById("div-ad-1"),b.adId)}catch(e){}}'+
-'});'+
-'pbjs.onEvent("noBid",function(b){send({type:"NOBID",bidder:b.bidder})});'+
-'pbjs.requestBids({timeout:CFG.timeout,bidsBackHandler:function(){var all=pbjs.getHighestCpmBids();send({type:"AUCTION_END",count:all.length});if(!all.length)send({type:"NOBID",bidder:CFG.bidder});}});'+
-'}catch(e){send({type:"ERROR",text:e.message})}});'+
-'setTimeout(function(){if(!window.pbjs||!pbjs.requestBids)send({type:"ERROR",text:"Prebid.js did not load or adapter not in build"})},6000);'+
-'<\/script></body></html>';
+  const parts = $('size').value.split('x');
+  const w = Number(parts[0]), h = Number(parts[1]);
+  const cfg = {
+    bidder: $('adapter').value, params: params, ortb2: ortb2,
+    mediaTypes: mediaTypes(), format: format, w: w, h: h,
+    timeout: Number($('timeout').value)
+  };
+  $('request').textContent = 'FULL oRTB EQUIVALENT (' + format.toUpperCase() + '):\n' + $('ortb').value;
+  addLog('SYS', 'Running Prebid ' + format + ': ' + cfg.bidder + ' ' + w + 'x' + h);
+
+  const inner =
+    'const send=d=>parent.postMessage(Object.assign({source:"prebid-tester"},d),"*");' +
+    'const oF=window.fetch;window.fetch=function(u,o){send({type:"NET",text:"FETCH "+((o&&o.method)||"GET"),url:String((u&&u.url)||u),body:o&&o.body?String(o.body).slice(0,8000):""});return oF.apply(this,arguments)};' +
+    'const oO=XMLHttpRequest.prototype.open,oS=XMLHttpRequest.prototype.send;' +
+    'XMLHttpRequest.prototype.open=function(m,u){this.__m=m;this.__u=u;return oO.apply(this,arguments)};' +
+    'XMLHttpRequest.prototype.send=function(b){send({type:"NET",text:"XHR "+this.__m,url:String(this.__u),body:b?String(b).slice(0,8000):""});return oS.apply(this,arguments)};' +
+    'window.onerror=function(m){send({type:"ERROR",text:String(m)})};';
+
+  const auction =
+    'var CFG=' + JSON.stringify(cfg) + ';' +
+    'var pbjs=pbjs||{};pbjs.que=pbjs.que||[];' +
+    'pbjs.que.push(function(){try{' +
+    'pbjs.setConfig({bidderTimeout:CFG.timeout,priceGranularity:"medium",currency:{adServerCurrency:"USD"},ortb2:CFG.ortb2});' +
+    'pbjs.addAdUnits([{code:"div-ad-1",mediaTypes:CFG.mediaTypes,bids:[{bidder:CFG.bidder,params:CFG.params}]}]);' +
+    'pbjs.onEvent("bidResponse",function(b){' +
+      'send({type:"BID",bidder:b.bidderCode,cpm:b.cpm,width:b.width,height:b.height,mediaType:b.mediaType,adId:b.adId,creativeId:b.creativeId,timeToRespond:b.timeToRespond,vastUrl:b.vastUrl||"",hb_pb:(b.adserverTargeting||{}).hb_pb});' +
+      'if(CFG.format!=="video"){try{pbjs.renderAd(document.getElementById("div-ad-1"),b.adId)}catch(e){}}' +
+    '});' +
+    'pbjs.onEvent("noBid",function(b){send({type:"NOBID",bidder:b.bidder})});' +
+    'pbjs.requestBids({timeout:CFG.timeout,bidsBackHandler:function(){var all=pbjs.getHighestCpmBids();send({type:"AUCTION_END",count:all.length});if(!all.length)send({type:"NOBID",bidder:CFG.bidder});}});' +
+    '}catch(e){send({type:"ERROR",text:e.message})}});' +
+    'setTimeout(function(){if(!window.pbjs||!pbjs.requestBids)send({type:"ERROR",text:"Prebid.js did not load or adapter not in build"})},6000);';
+
+  $('preview').srcdoc =
+    '<!DOCTYPE html><html><head><meta charset="UTF-8">' +
+    '<script>' + inner + '<\/script>' +
+    '<script async src="https://acdn.adnxs.com/prebid/not-for-prod/prebid.js"><\/script>' +
+    '</head><body style="font-family:Arial;padding:20px;background:#111;color:#fff">' +
+    '<h3>Prebid ' + format + ' Test - ' + cfg.bidder + '</h3>' +
+    '<div id="div-ad-1" style="width:' + w + 'px;max-width:100%;height:' + h + 'px;border:2px dashed #8b5cf6;margin:20px auto;background:#000"></div>' +
+    '<script>' + auction + '<\/script></body></html>';
 }
 
 async function runOrtb(){
- const endpoint=$('pageUrl').value.trim();
- if(!endpoint){alert('Enter oRTB Endpoint URL');return;}
- let body;try{body=JSON.parse($('ortb').value)}catch(e){alert('oRTB JSON is invalid');return;}
- $('request').textContent='POST '+endpoint+'\n\n'+JSON.stringify(body,null,2);
- addLog('FETCH','POST full '+format+' oRTB',endpoint);
- const t0=performance.now();
- try{
-  const res=await fetch(endpoint,{method:'POST',
-   headers:{'Content-Type':'application/json','x-openrtb-version':'2.5'},
-   body:JSON.stringify(body)});
-  const text=await res.text(),ms=Math.round(performance.now()-t0);
-  addLog(res.ok?'OK':'ERROR','HTTP '+res.status+' in '+ms+'ms, '+text.length+' bytes');
-  $('response').textContent=text||'(empty body - 204 No Bid)';
-  if(res.status===204||!text){showResult(false,'oRTB No Bid (204)',[['Format',format],['Endpoint',endpoint],['Time',ms+'ms']]);return;}
-  const json=JSON.parse(text);
-  const bids=(json.seatbid||[]).flatMap(s=>(s.bid||[]).map(b=>Object.assign({},b,{seat:s.seat})));
-  if(!bids.length){showResult(false,'oRTB Empty seatbid',[['Format',format],['Endpoint',endpoint],['Time',ms+'ms']]);return;}
-  bids.sort((a,b)=>b.price-a.price);const b=bids[0];
-  showResult(true,'oRTB Bid $'+Number(b.price).toFixed(4),
-   [['Format',format],['Price','$'+b.price],['Seat',b.seat],['Bid ID',b.id],
-    ['Imp ID',b.impid],['Creative ID',b.crid],['Campaign ID',b.cid],
-    ['Adomain',(b.adomain||[]).join(', ')],['Size',(b.w||'-')+'x'+(b.h||'-')],
-    ['Total Bids',bids.length],['Time',ms+'ms']]);
-  if(b.adm&&format==='display')
-   $('preview').srcdoc='<!DOCTYPE html><body style="margin:0;text-align:center">'+b.adm+'</body>';
-  if(b.adm&&format==='video')
-   $('preview').srcdoc='<!DOCTYPE html><body style="font-family:Arial;padding:16px"><h3>VAST XML Received</h3><pre style="white-space:pre-wrap;font-size:11px">'+esc(b.adm)+'</pre></body>';
- }catch(e){
-  addLog('ERROR','oRTB failed / CORS: '+e.message);
-  showResult(false,'CORS / Network Error',[['Format',format],['Endpoint',endpoint],['Error',e.message]]);
- }
+  const endpoint = $('pageUrl').value.trim();
+  if (!endpoint) { alert('Enter oRTB Endpoint URL'); return; }
+  let body;
+  try { body = JSON.parse($('ortb').value); } catch(e) { alert('oRTB JSON is invalid'); return; }
+
+  $('request').textContent = 'POST ' + endpoint + '\n\n' + JSON.stringify(body, null, 2);
+  addLog('FETCH', 'POST full ' + format + ' oRTB', endpoint);
+  const t0 = performance.now();
+
+  try {
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json','x-openrtb-version':'2.5'},
+      body: JSON.stringify(body)
+    });
+    const text = await res.text();
+    const ms = Math.round(performance.now() - t0);
+    addLog(res.ok ? 'OK' : 'ERROR', 'HTTP ' + res.status + ' in ' + ms + 'ms, ' + text.length + ' bytes');
+    $('response').textContent = text || '(empty body - 204 No Bid)';
+
+    if (res.status === 204 || !text) {
+      showResult(false, 'oRTB No Bid (204)', [['Format',format],['Endpoint',endpoint],['Time',ms+'ms']]);
+      return;
+    }
+    const json = JSON.parse(text);
+    const bids = [];
+    (json.seatbid || []).forEach(function(s){
+      (s.bid || []).forEach(function(b){ b.seat = s.seat; bids.push(b); });
+    });
+    if (!bids.length) {
+      showResult(false, 'oRTB Empty seatbid', [['Format',format],['Endpoint',endpoint],['Time',ms+'ms']]);
+      return;
+    }
+    bids.sort((a,b) => b.price - a.price);
+    const b = bids[0];
+    showResult(true, 'oRTB Bid $' + Number(b.price).toFixed(4), [
+      ['Format',format],['Price','$'+b.price],['Seat',b.seat],
+      ['Bid ID',b.id],['Imp ID',b.impid],['Creative ID',b.crid],
+      ['Campaign ID',b.cid],['Adomain',(b.adomain||[]).join(', ')],
+      ['Size',(b.w||'-')+'x'+(b.h||'-')],['Total Bids',bids.length],['Time',ms+'ms']
+    ]);
+    if (b.adm && format === 'display')
+      $('preview').srcdoc = '<!DOCTYPE html><body style="margin:0;text-align:center">' + b.adm + '</body>';
+    if (b.adm && format === 'video')
+      $('preview').srcdoc = '<!DOCTYPE html><body style="font-family:Arial;padding:16px"><h3>VAST XML Received</h3><pre style="white-space:pre-wrap;font-size:11px">' + esc(b.adm) + '</pre></body>';
+  } catch(e) {
+    addLog('ERROR', 'oRTB failed / CORS: ' + e.message);
+    showResult(false, 'CORS / Network Error', [['Format',format],['Endpoint',endpoint],['Error',e.message]]);
+  }
 }
-$('run').onclick=()=>{reset();refreshAll();if(mode==='ortb')runOrtb();else runAdapter();};
+
+/* Manual edits are NOT overwritten on Run */
+$('run').onclick = () => { reset(); if (mode === 'ortb') runOrtb(); else runAdapter(); };
 
 loadSizes();
 loadAdapter();
