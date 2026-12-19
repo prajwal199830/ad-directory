@@ -1,2212 +1,443 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>
-        Prebid.js Configuration Checker | PubsRate
-    </title>
-
-    <meta
-        name="description"
-        content="Free Prebid.js Configuration Checker for publishers and AdOps professionals. Validate Prebid.js ad units, bidders, media types, bids and common configuration issues."
-    >
-
-    <meta
-        name="robots"
-        content="index, follow"
-    >
-
-    <link
-        rel="canonical"
-        href="https://pubsrate.com/tools/prebid-configuration-checker.html"
-    >
-
-    <meta
-        property="og:title"
-        content="Prebid.js Configuration Checker | PubsRate"
-    >
-
-    <meta
-        property="og:description"
-        content="Validate Prebid.js configuration, ad units, bidders, media types and common configuration issues."
-    >
-
-    <meta
-        property="og:type"
-        content="website"
-    >
-
-    <meta
-        property="og:url"
-        content="https://pubsrate.com/tools/prebid-configuration-checker.html"
-    >
-
-    <meta
-        property="og:site_name"
-        content="PubsRate"
-    >
-
-    <meta
-        name="twitter:card"
-        content="summary"
-    >
-
-    <meta
-        name="twitter:title"
-        content="Prebid.js Configuration Checker | PubsRate"
-    >
-
-    <meta
-        name="twitter:description"
-        content="Free tool to check Prebid.js configurations, ad units, bidders and media types."
-    >
-
-    <!-- =========================
-         STRUCTURED DATA
-    ========================== -->
-
-    <script type="application/ld+json">
-
-    {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "Prebid.js Configuration Checker",
-        "url": "https://pubsrate.com/tools/prebid-configuration-checker.html",
-        "description": "Free Prebid.js configuration checker for validating ad units, bidders, media types and common configuration issues.",
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Web",
-        "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-        },
-        "publisher": {
-            "@type": "Organization",
-            "name": "PubsRate",
-            "url": "https://pubsrate.com/"
-        }
-    }
-
-    </script>
-
-
-    <style>
-
-        * {
-            box-sizing: border-box;
-        }
-
-
-        body {
-            margin: 0;
-
-            font-family:
-                Arial,
-                Helvetica,
-                sans-serif;
-
-            background: #f5f7fb;
-
-            color: #1f2937;
-        }
-
-
-        /* =========================
-           HEADER
-        ========================== */
-
-        header {
-            background: #111827;
-
-            color: white;
-
-            padding: 18px 20px;
-        }
-
-
-        .header-container {
-            max-width: 1150px;
-
-            margin: auto;
-
-            display: flex;
-
-            justify-content: space-between;
-
-            align-items: center;
-        }
-
-
-        .logo {
-            color: white;
-
-            text-decoration: none;
-
-            font-size: 27px;
-
-            font-weight: bold;
-        }
-
-
-        .logo span {
-            color: #38bdf8;
-        }
-
-
-        nav a {
-            color: white;
-
-            text-decoration: none;
-
-            margin-left: 25px;
-
-            font-size: 15px;
-        }
-
-
-        nav a:hover {
-            color: #38bdf8;
-        }
-
-
-        /* =========================
-           MAIN
-        ========================== */
-
-        .container {
-            max-width: 1100px;
-
-            margin: auto;
-
-            padding: 40px 20px;
-        }
-
-
-        /* =========================
-           HERO
-        ========================== */
-
-        .hero {
-            background: white;
-
-            padding: 40px;
-
-            border-radius: 18px;
-
-            box-shadow:
-                0 4px 15px rgba(0,0,0,0.07);
-
-            margin-bottom: 25px;
-        }
-
-
-        .hero h1 {
-            margin:
-                0 0 15px;
-
-            font-size: 38px;
-
-            color: #111827;
-        }
-
-
-        .hero p {
-            margin: 0;
-
-            max-width: 850px;
-
-            color: #64748b;
-
-            line-height: 1.7;
-
-            font-size: 17px;
-        }
-
-
-        .badge {
-            display: inline-block;
-
-            background: #e0f2fe;
-
-            color: #0369a1;
-
-            padding: 7px 12px;
-
-            border-radius: 20px;
-
-            font-size: 13px;
-
-            font-weight: bold;
-
-            margin-bottom: 15px;
-        }
-
-
-        /* =========================
-           TOOL CARD
-        ========================== */
-
-        .tool-card {
-            background: white;
-
-            padding: 30px;
-
-            border-radius: 16px;
-
-            box-shadow:
-                0 4px 15px rgba(0,0,0,0.06);
-        }
-
-
-        .tool-card h2 {
-            margin-top: 0;
-
-            font-size: 24px;
-        }
-
-
-        .tool-card p {
-            color: #64748b;
-
-            line-height: 1.6;
-        }
-
-
-        /* =========================
-           TEXTAREA
-        ========================== */
-
-        textarea {
-            width: 100%;
-
-            min-height: 330px;
-
-            resize: vertical;
-
-            border: 1px solid #cbd5e1;
-
-            border-radius: 10px;
-
-            padding: 16px;
-
-            font-family:
-                Consolas,
-                Monaco,
-                monospace;
-
-            font-size: 14px;
-
-            line-height: 1.6;
-
-            outline: none;
-
-            background: #f8fafc;
-        }
-
-
-        textarea:focus {
-            border-color: #2563eb;
-
-            box-shadow:
-                0 0 0 3px rgba(37,99,235,0.1);
-        }
-
-
-        /* =========================
-           BUTTONS
-        ========================== */
-
-        .buttons {
-            display: flex;
-
-            gap: 12px;
-
-            margin-top: 18px;
-
-            flex-wrap: wrap;
-        }
-
-
-        button {
-            border: none;
-
-            cursor: pointer;
-
-            padding:
-                12px 20px;
-
-            border-radius: 8px;
-
-            font-size: 15px;
-
-            font-weight: bold;
-        }
-
-
-        .check-button {
-            background: #2563eb;
-
-            color: white;
-        }
-
-
-        .check-button:hover {
-            background: #1d4ed8;
-        }
-
-
-        .sample-button {
-            background: #e2e8f0;
-
-            color: #1e293b;
-        }
-
-
-        .sample-button:hover {
-            background: #cbd5e1;
-        }
-
-
-        .clear-button {
-            background: #fee2e2;
-
-            color: #991b1b;
-        }
-
-
-        .clear-button:hover {
-            background: #fecaca;
-        }
-
-
-        /* =========================
-           RESULTS
-        ========================== */
-
-        .results {
-            margin-top: 30px;
-
-            display: none;
-        }
-
-
-        .results h2 {
-            font-size: 25px;
-
-            margin-bottom: 18px;
-        }
-
-
-        .summary {
-            display: grid;
-
-            grid-template-columns:
-                repeat(4, 1fr);
-
-            gap: 15px;
-
-            margin-bottom: 25px;
-        }
-
-
-        .summary-card {
-            background: #f8fafc;
-
-            border: 1px solid #e2e8f0;
-
-            border-radius: 10px;
-
-            padding: 18px;
-
-            text-align: center;
-        }
-
-
-        .summary-number {
-            font-size: 28px;
-
-            font-weight: bold;
-
-            color: #111827;
-
-            display: block;
-
-            margin-bottom: 5px;
-        }
-
-
-        .summary-label {
-            font-size: 13px;
-
-            color: #64748b;
-        }
-
-
-        /* =========================
-           STATUS
-        ========================== */
-
-        .status-box {
-            padding: 18px;
-
-            border-radius: 10px;
-
-            margin-bottom: 20px;
-
-            font-weight: bold;
-        }
-
-
-        .status-valid {
-            background: #dcfce7;
-
-            color: #166534;
-
-            border: 1px solid #bbf7d0;
-        }
-
-
-        .status-warning {
-            background: #fef3c7;
-
-            color: #92400e;
-
-            border: 1px solid #fde68a;
-        }
-
-
-        .status-error {
-            background: #fee2e2;
-
-            color: #991b1b;
-
-            border: 1px solid #fecaca;
-        }
-
-
-        /* =========================
-           ISSUE CARDS
-        ========================== */
-
-        .issue {
-            padding: 16px;
-
-            border-radius: 10px;
-
-            margin-bottom: 12px;
-
-            border: 1px solid #e2e8f0;
-
-            background: #ffffff;
-        }
-
-
-        .issue-title {
-            font-weight: bold;
-
-            margin-bottom: 6px;
-        }
-
-
-        .issue-description {
-            color: #64748b;
-
-            line-height: 1.5;
-
-            font-size: 14px;
-        }
-
-
-        .issue.error {
-            border-left:
-                5px solid #ef4444;
-        }
-
-
-        .issue.warning {
-            border-left:
-                5px solid #f59e0b;
-        }
-
-
-        .issue.success {
-            border-left:
-                5px solid #22c55e;
-        }
-
-
-        /* =========================
-           AD UNIT TABLE
-        ========================== */
-
-        .table-wrapper {
-            overflow-x: auto;
-
-            margin-top: 25px;
-        }
-
-
-        table {
-            width: 100%;
-
-            border-collapse: collapse;
-
-            min-width: 700px;
-        }
-
-
-        th,
-        td {
-            padding: 12px;
-
-            border-bottom:
-                1px solid #e2e8f0;
-
-            text-align: left;
-
-            font-size: 14px;
-        }
-
-
-        th {
-            background: #f8fafc;
-
-            color: #334155;
-        }
-
-
-        td {
-            color: #475569;
-        }
-
-
-        .good {
-            color: #15803d;
-
-            font-weight: bold;
-        }
-
-
-        .bad {
-            color: #dc2626;
-
-            font-weight: bold;
-        }
-
-
-        /* =========================
-           INFO
-        ========================== */
-
-        .info-section {
-            margin-top: 25px;
-
-            background: white;
-
-            padding: 30px;
-
-            border-radius: 16px;
-
-            box-shadow:
-                0 3px 12px rgba(0,0,0,0.05);
-        }
-
-
-        .info-section h2 {
-            margin-top: 0;
-
-            font-size: 25px;
-        }
-
-
-        .info-section h3 {
-            margin-top: 25px;
-
-            font-size: 19px;
-        }
-
-
-        .info-section p,
-        .info-section li {
-            color: #64748b;
-
-            line-height: 1.7;
-        }
-
-
-        .info-section code {
-            background: #f1f5f9;
-
-            padding: 3px 6px;
-
-            border-radius: 4px;
-
-            font-family: monospace;
-
-            color: #0f172a;
-        }
-
-
-        /* =========================
-           FOOTER
-        ========================== */
-
-        footer {
-            text-align: center;
-
-            padding: 45px 20px;
-
-            color: #64748b;
-        }
-
-
-        /* =========================
-           MOBILE
-        ========================== */
-
-        @media (max-width: 800px) {
-
-            .header-container {
-                flex-direction: column;
-
-                gap: 15px;
-            }
-
-
-            nav {
-                text-align: center;
-            }
-
-
-            nav a {
-                margin:
-                    0 7px;
-            }
-
-
-            .hero {
-                padding: 28px;
-            }
-
-
-            .hero h1 {
-                font-size: 30px;
-            }
-
-
-            .tool-card {
-                padding: 22px;
-            }
-
-
-            .summary {
-                grid-template-columns:
-                    repeat(2, 1fr);
-            }
-
-        }
-
-
-        @media (max-width: 500px) {
-
-            .summary {
-                grid-template-columns: 1fr;
-            }
-
-        }
-
-    </style>
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prebid Tester - Display & Video Adapter and oRTB Tester Free</title>
+<meta name="description" content="Free Prebid and oRTB tester for display banner and video ads. Select adapter, display or video format, enter bidder params or oRTB endpoint and check bid, no-bid, CPM and full OpenRTB request.">
+<meta name="keywords" content="prebid tester, ortb tester, video header bidding tester, prebid video tester, vast ortb tester, display ad tester, openrtb video">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://YOURDOMAIN.com/prebid-tester/">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui}
+body{background:#0f1115;color:#fff}.tool{height:100vh;display:flex;flex-direction:column}
+header{display:flex;gap:10px;align-items:center;padding:10px 16px;background:#1a1d24;flex-wrap:wrap}
+header h1{font-size:18px;margin-right:auto}
+button{border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+#run{background:#16a34a;color:#fff}#clear{background:#262a35;color:#fff}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 16px;background:#111318}
+.mode{background:#1a1d24;border:2px solid #262a35;color:#fff;padding:18px;border-radius:16px;text-align:left}
+.mode b{font-size:17px;display:block;margin-bottom:5px}.mode span{color:#9aa0aa;font-size:13px;font-weight:400;display:block}
+.mode.active{border-color:#8b5cf6;background:#1a1033}.mode.active span{color:#c4b5fd}
+.formatBar{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 14px;background:#111318}
+.fmt{background:#1a1d24;border:2px solid #262a35;color:#fff;padding:14px;border-radius:14px;text-align:left}
+.fmt b{font-size:16px;display:block}.fmt span{color:#9aa0aa;font-size:12px;font-weight:400}
+.fmt.active{border-color:#14b8a6;background:#042f2e}.fmt.active span{color:#5eead4}
+.settings{background:#15181f;border-bottom:2px solid #8b5cf6;padding:10px 16px;display:grid;grid-template-columns:1.4fr 2fr .8fr .8fr .8fr;gap:10px;align-items:end}
+@media(max-width:900px){.settings,.modes,.formatBar{grid-template-columns:1fr}}
+.settings label{font-size:11px;font-weight:800;color:#c4b5fd;text-transform:uppercase;display:block;margin-bottom:5px}
+.settings input,.settings select{width:100%;background:#262a35;color:#fff;border:1px solid #333;border-radius:9px;padding:10px}
+main{flex:1;display:grid;grid-template-columns:1fr 1fr;min-height:0}
+@media(max-width:900px){main{grid-template-columns:1fr;grid-template-rows:1fr 1fr}}
+.left{display:flex;flex-direction:column;border-right:1px solid #262a35;min-height:0}
+.tabs{display:flex;background:#1a1d24;flex-wrap:wrap}.tabs button{background:none;color:#9aa0aa;border-radius:0;padding:12px;font-size:13px}
+.tabs button.active{color:#fff;border-bottom:3px solid #8b5cf6}
+textarea{flex:1;background:#111318;color:#e5e7eb;border:0;padding:16px;font-family:Consolas,monospace;font-size:12px;line-height:1.6;resize:none;outline:none;display:none}
+textarea.active{display:block}
+.right{display:flex;flex-direction:column;min-height:0;background:#fff}
+#preview{flex:1;border:0;width:100%;background:#fff;min-height:180px}
+.panel{height:55%;background:#111318;display:flex;flex-direction:column;border-top:3px solid #8b5cf6;min-height:0}
+.panelTabs{display:flex;background:#1a1d24;align-items:center;flex-wrap:wrap}
+.panelTabs button{background:none;color:#9aa0aa;border-radius:0;padding:11px 10px;font-size:13px}
+.panelTabs button.active{color:#fff;border-bottom:3px solid #8b5cf6}
+.chip{background:#262a35;padding:6px 10px;border-radius:99px;font-size:12px;font-weight:700;margin-left:6px}
+#logs,#result,#request,#response{flex:1;overflow:auto;padding:10px;font-size:12px;line-height:1.7}
+#logs,#request,#response{font-family:Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+#result,#request,#response{display:none}
+.log{padding:7px 9px;border-bottom:1px solid #1f232e;word-break:break-all;white-space:pre-wrap}
+.log.ad{background:#1a1033;border-left:3px solid #8b5cf6}.log.error{background:#2a0a0a;border-left:3px solid #ef4444;color:#fca5a5}.log.ok{background:#0a1f14;border-left:3px solid #22c55e}
+.tag{font-weight:800;padding:2px 6px;border-radius:5px;background:#262a35;margin-right:6px}.time{color:#9aa0aa}.url{color:#93c5fd}
+.card{background:#15181f;border:1px solid #262a35;border-radius:12px;padding:12px;margin-bottom:10px}
+.card.filled{border-left:5px solid #22c55e}.card.unfilled{border-left:5px solid #ef4444}
+h3{font-size:13px;word-break:break-all;color:#93c5fd;font-family:Consolas,monospace}
+table{width:100%;border-collapse:collapse;font-size:12px}td{border-bottom:1px solid #222;padding:6px;word-break:break-all;vertical-align:top}
+td:first-child{color:#c4b5fd;width:150px;font-weight:700;font-family:Consolas,monospace}
+.empty{color:#9aa0aa;text-align:center;padding:30px}
+.badge{display:inline-block;padding:4px 10px;border-radius:99px;font-weight:800;font-size:12px;margin-bottom:8px}
+.badge.filled{background:#052e16;color:#86efac}.badge.unfilled{background:#2a0a0a;color:#fca5a5}
+.seo{max-width:900px;margin:0 auto;padding:50px 20px;line-height:1.8;color:#d1d5db}
+.seo h2{color:#fff;font-size:28px;margin:34px 0 12px}.seo h3{color:#c4b5fd;font-family:system-ui;font-size:19px;margin:24px 0 8px}.seo ul{padding-left:22px}
+</style>
 </head>
-
-
 <body>
+<div class="tool">
+<header><h1>⚡ Prebid / oRTB Tester</h1><button id="clear">Clear</button><button id="run">▶ Run Auction</button></header>
 
-
-<!-- =========================
-     HEADER
-========================= -->
-
-<header>
-
-    <div class="header-container">
-
-        <a
-            href="../index.html"
-            class="logo"
-        >
-            Pubs<span>Rate</span>
-        </a>
-
-
-        <nav>
-
-            <a href="../index.html">
-                Home
-            </a>
-
-            <a href="../publishers/">
-                Publishers
-            </a>
-
-            <a href="../advertising/">
-                Advertising
-            </a>
-
-            <a href="index.html">
-                Tools
-            </a>
-
-        </nav>
-
-    </div>
-
-</header>
-
-
-<main class="container">
-
-
-<!-- =========================
-     HERO
-========================= -->
-
-<section class="hero">
-
-    <div class="badge">
-        🧪 PREBID.JS TOOL
-    </div>
-
-
-    <h1>
-        Prebid.js Configuration Checker
-    </h1>
-
-
-    <p>
-        Validate your Prebid.js configuration and identify
-        common issues with ad units, bidders, media types,
-        bid configurations and required fields.
-    </p>
-
+<section class="modes">
+<button class="mode active" id="modeAdapter"><b>1. Test Prebid Adapter</b><span>Select adapter + bidder params + full ortb2</span></button>
+<button class="mode" id="modeOrtb"><b>2. Direct oRTB Call</b><span>oRTB endpoint + full OpenRTB request</span></button>
 </section>
 
-
-
-<!-- =========================
-     TOOL
-========================= -->
-
-<section class="tool-card">
-
-    <h2>
-        Paste Your Prebid.js Configuration
-    </h2>
-
-
-    <p>
-        Paste the JavaScript configuration or JSON object
-        containing your Prebid.js ad units below.
-        The checker runs entirely in your browser.
-    </p>
-
-
-    <textarea
-        id="configInput"
-        placeholder="Example:
-
-pbjs.addAdUnits([
-    {
-        code: 'div-gpt-ad-123',
-        mediaTypes: {
-            banner: {
-                sizes: [[300, 250], [728, 90]]
-            }
-        },
-        bids: [
-            {
-                bidder: 'appnexus',
-                params: {
-                    placementId: 123456
-                }
-            }
-        ]
-    }
-]);
-
-or paste a JSON configuration object."
-    ></textarea>
-
-
-    <div class="buttons">
-
-        <button
-            class="check-button"
-            onclick="checkConfiguration()"
-        >
-            Check Configuration
-        </button>
-
-
-        <button
-            class="sample-button"
-            onclick="loadSample()"
-        >
-            Load Sample
-        </button>
-
-
-        <button
-            class="clear-button"
-            onclick="clearTool()"
-        >
-            Clear
-        </button>
-
-    </div>
-
-
-
-    <!-- =========================
-         RESULTS
-    ========================== -->
-
-    <div
-        id="results"
-        class="results"
-    >
-
-        <h2>
-            Configuration Results
-        </h2>
-
-
-        <div
-            id="status"
-            class="status-box"
-        ></div>
-
-
-        <div class="summary">
-
-            <div class="summary-card">
-
-                <span
-                    id="adUnitCount"
-                    class="summary-number"
-                >
-                    0
-                </span>
-
-                <span class="summary-label">
-                    Ad Units
-                </span>
-
-            </div>
-
-
-            <div class="summary-card">
-
-                <span
-                    id="bidCount"
-                    class="summary-number"
-                >
-                    0
-                </span>
-
-                <span class="summary-label">
-                    Bids
-                </span>
-
-            </div>
-
-
-            <div class="summary-card">
-
-                <span
-                    id="bidderCount"
-                    class="summary-number"
-                >
-                    0
-                </span>
-
-                <span class="summary-label">
-                    Unique Bidders
-                </span>
-
-            </div>
-
-
-            <div class="summary-card">
-
-                <span
-                    id="issueCount"
-                    class="summary-number"
-                >
-                    0
-                </span>
-
-                <span class="summary-label">
-                    Issues
-                </span>
-
-            </div>
-
-        </div>
-
-
-        <div id="issues"></div>
-
-
-        <div
-            id="adUnitTable"
-            class="table-wrapper"
-        ></div>
-
-    </div>
-
+<section class="formatBar">
+<button class="fmt active" id="fmtDisplay"><b>🖼️ Display</b><span>Banner ads - 300x250, 728x90, 300x600</span></button>
+<button class="fmt" id="fmtVideo"><b>🎬 Video</b><span>Instream / Outstream - 640x360, 640x480, VAST</span></button>
 </section>
 
-
-
-<!-- =========================
-     INFORMATION
-========================= -->
-
-<section class="info-section">
-
-    <h2>
-        About the Prebid.js Configuration Checker
-    </h2>
-
-
-    <p>
-        Prebid.js is an open-source header bidding framework
-        commonly used by publishers to connect multiple demand
-        partners before sending an advertising request to an
-        ad server such as Google Ad Manager.
-    </p>
-
-
-    <h3>
-        What Does This Tool Check?
-    </h3>
-
-
-    <ul>
-
-        <li>
-            Prebid.js ad unit structure
-        </li>
-
-        <li>
-            Ad unit codes
-        </li>
-
-        <li>
-            Media types such as banner, video and native
-        </li>
-
-        <li>
-            Bidder configuration
-        </li>
-
-        <li>
-            Bidder parameters
-        </li>
-
-        <li>
-            Banner sizes
-        </li>
-
-        <li>
-            Duplicate ad unit codes
-        </li>
-
-        <li>
-            Missing bid configurations
-        </li>
-
-        <li>
-            Common configuration mistakes
-        </li>
-
-    </ul>
-
-
-    <h3>
-        Example Prebid.js Ad Unit
-    </h3>
-
-
-    <p>
-        A basic Prebid.js ad unit commonly contains an
-        identifier, media types and one or more bidder
-        configurations.
-    </p>
-
-
-    <p>
-        For example, an ad unit can contain
-        <code>code</code>,
-        <code>mediaTypes</code> and
-        <code>bids</code> properties.
-    </p>
-
-
-    <h3>
-        Important Note
-    </h3>
-
-
-    <p>
-        This tool performs static configuration checks.
-        It does not execute Prebid.js, contact bidder
-        endpoints, verify bidder account credentials or
-        guarantee that an auction will work correctly in
-        production.
-    </p>
-
-
-    <p>
-        A configuration can pass these checks and still
-        experience problems caused by bidder parameters,
-        consent requirements, browser restrictions,
-        network requests, timeout settings or publisher
-        implementation issues.
-    </p>
-
+<section class="settings">
+<div><label>⚡ Select Adapter</label><select id="adapter"></select></div>
+<div><label id="pageLabel">🌐 Page URL</label><input id="pageUrl" value="https://example.com/article"></div>
+<div><label>Size</label><select id="size"></select></div>
+<div><label>Floor $</label><input id="floor" type="number" step="0.01" value="0.01"></div>
+<div><label>Timeout ms</label><input id="timeout" type="number" value="2000"></div>
 </section>
 
+<main>
+<section class="left">
+<div class="tabs">
+<button class="active" data-tab="params">Bidder Params</button>
+<button data-tab="ortb2">Prebid ortb2</button>
+<button data-tab="ortb">Full oRTB Request</button>
+<button data-tab="generated">Generated Code</button>
+</div>
+<textarea id="params" class="active" spellcheck="false"></textarea>
+<textarea id="ortb2" spellcheck="false"></textarea>
+<textarea id="ortb" spellcheck="false"></textarea>
+<textarea id="generated" spellcheck="false" readonly></textarea>
+</section>
 
-
+<section class="right">
+<iframe id="preview" title="Ad preview" allow="autoplay; fullscreen" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+<div class="panel">
+<div class="panelTabs">
+<button class="active" data-panel="logs">📡 Requests</button>
+<button data-panel="result">⚡ Result <span id="resultBadge"></span></button>
+<button data-panel="request">📤 Full Request</button>
+<button data-panel="response">📥 Response</button>
+<span class="chip" id="total">0</span>
+</div>
+<div id="logs"><div class="empty">Select Display or Video, then click ▶ Run Auction</div></div>
+<div id="result"><div id="resultList"><div class="empty">No result yet</div></div></div>
+<div id="request">No request yet</div>
+<div id="response">No response yet</div>
+</div>
+</section>
 </main>
+</div>
 
-
-<footer>
-
-    © 2026 PubsRate. All rights reserved.
-
-</footer>
-
-
+<article class="seo">
+<h2>Free Prebid Display and Video Tester</h2>
+<p>Test Prebid.js display banner and video header bidding, or direct OpenRTB display and video calls, with full site, device, user, regs, source, schain and impression parameters.</p>
+<h2>Display vs Video oRTB</h2>
+<ul>
+<li><strong>Display:</strong> imp.banner with format, pos, topframe and mimes.</li>
+<li><strong>Video:</strong> imp.video with mimes, protocols, linearity, duration, placement, playbackmethod, skip and api.</li>
+</ul>
+</article>
 
 <script>
+const $=id=>document.getElementById(id);
+let mode='adapter',format='display',total=0;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c=='x'?r:(r&0x3|0x8)).toString(16)});
 
-/* =========================
-   GLOBAL SAMPLE
-========================= */
+const SIZES={
+ display:['300x250','728x90','300x600','320x50','336x280','970x250','1x1'],
+ video:['640x360','640x480','1280x720','400x300','300x250']
+};
+const ADAPTERS={
+ appnexus:{label:'AppNexus / Xandr',params:{placementId:13144370}},
+ pubmatic:{label:'PubMatic',params:{publisherId:'156452',adSlot:'15671365@300x250'}},
+ rubicon:{label:'Magnite / Rubicon',params:{accountId:1001,siteId:267318,zoneId:1861698}},
+ openx:{label:'OpenX',params:{delDomain:'se-demo-d.openx.net',unit:'540216966'}},
+ ix:{label:'Index Exchange',params:{siteId:'183808'}},
+ criteo:{label:'Criteo',params:{networkId:12345}},
+ triplelift:{label:'TripleLift',params:{inventoryCode:'test_inventory'}},
+ teads:{label:'Teads',params:{placementId:12345,pageId:67890}},
+ sovrn:{label:'Sovrn',params:{tagid:'123456'}},
+ custom:{label:'Custom Adapter',params:{placementId:'12345'}}
+};
+Object.entries(ADAPTERS).forEach(([k,v])=>{
+ const o=document.createElement('option');o.value=k;o.textContent=v.label+' ('+k+')';$('adapter').appendChild(o);
+});
 
-function loadSample() {
+function loadSizes(){
+ $('size').innerHTML=SIZES[format].map(s=>'<option>'+s+'</option>').join('');
+}
+function setFormat(f){
+ format=f;
+ $('fmtDisplay').classList.toggle('active',f==='display');
+ $('fmtVideo').classList.toggle('active',f==='video');
+ $('floor').value=f==='video'?'1.00':'0.01';
+ loadSizes();refreshAll();
+}
+$('fmtDisplay').onclick=()=>setFormat('display');
+$('fmtVideo').onclick=()=>setFormat('video');
 
-    const sample = `pbjs.addAdUnits([
-    {
-        code: 'div-gpt-ad-123456789',
-        mediaTypes: {
-            banner: {
-                sizes: [
-                    [300, 250],
-                    [728, 90]
-                ]
-            }
-        },
-        bids: [
-            {
-                bidder: 'appnexus',
-                params: {
-                    placementId: 123456
-                }
-            },
-            {
-                bidder: 'rubicon',
-                params: {
-                    accountId: 12345,
-                    siteId: 67890,
-                    zoneId: 11111
-                }
-            }
-        ]
-    },
-    {
-        code: 'div-gpt-ad-video-123',
-        mediaTypes: {
-            video: {
-                context: 'instream',
-                playerSize: [
-                    [640, 480]
-                ],
-                mimes: [
-                    'video/mp4'
-                ]
-            }
-        },
-        bids: [
-            {
-                bidder: 'appnexus',
-                params: {
-                    placementId: 987654
-                }
-            }
-        ]
-    }
-]);`;
+/* ========== FULL oRTB: DISPLAY + VIDEO ========== */
+function fullOrtb(){
+ const [w,h]=$('size').value.split('x').map(Number);
+ const page=(mode==='adapter'&&$('pageUrl').value.startsWith('http'))
+   ?$('pageUrl').value:'https://example.com/article';
+ let domain='example.com';try{domain=new URL(page).hostname}catch(e){}
+ const isMobile=/Mobi|Android|iPhone/i.test(navigator.userAgent);
+ const isVideo=format==='video';
 
-    document.getElementById("configInput").value = sample;
+ const imp={
+  id:'1',
+  displaymanager:'Prebid.js',displaymanagerver:'9.x',
+  instl:0,tagid:'div-ad-1',
+  bidfloor:Number($('floor').value)||0.01,bidfloorcur:'USD',
+  secure:1,exp:3600,
+  pmp:{private_auction:0,deals:[]},
+  ext:{data:{pbadslot:'div-ad-1'}}
+ };
 
-    checkConfiguration();
+ if(isVideo){
+  imp.video={
+   mimes:['video/mp4','video/x-flv','application/javascript'],
+   minduration:5,maxduration:30,
+   protocols:[2,3,5,6,7,8],
+   w:w,h:h,startdelay:0,
+   linearity:1,skip:1,skipmin:5,skipafter:5,
+   sequence:1,battr:[],maxextended:0,
+   minbitrate:300,maxbitrate:1500,
+   boxingallowed:1,playbackmethod:[2,6],
+   playbackend:1,delivery:[1,2],
+   pos:1,companionad:[],
+   api:[1,2,7],
+   companiontype:[1,2],
+   placement:1,plcmt:1,
+   ext:{}
+  };
+  imp.banner=null;
+ }else{
+  imp.banner={
+   w:w,h:h,
+   format:[{w:w,h:h},{w:300,h:250},{w:728,h:90},{w:320,h:50}],
+   pos:1,topframe:1,expdir:[2,3],
+   battr:[],api:[3,5],mimes:['text/html','text/javascript']
+  };
+  imp.video=null;
+ }
+ imp.native=null;
 
+ return {
+  id:uid(),
+  imp:[imp],
+  site:{
+   id:'12345',name:domain,domain:domain,
+   cat:['IAB1','IAB1-2'],sectioncat:['IAB1'],pagecat:['IAB1-2'],
+   page:page,ref:page,search:'',keywords:'news,sports,technology',
+   mobile:isMobile?1:0,privacypolicy:1,
+   publisher:{id:'pub-12345',name:domain,cat:['IAB1'],domain:domain},
+   content:{id:'article-123',title:'Test Article',cat:['IAB1'],language:'en',url:page},
+   ext:{data:{section:'news',pagetype:'article'}}
+  },
+  app:null,
+  device:{
+   ua:navigator.userAgent,ip:'',ipv6:'',
+   devicetype:isMobile?4:2,
+   make:isMobile?'Apple':'',model:isMobile?'iPhone':'',
+   os:isMobile?'iOS':'Windows',osv:'',hwv:'',
+   h:window.screen.height,w:window.screen.width,
+   ppi:0,pxratio:window.devicePixelRatio||1,
+   js:1,flashver:'',language:(navigator.language||'en').split('-')[0],
+   carrier:'',connectiontype:2,
+   ifa:'',didsha1:'',didmd5:'',dpidsha1:'',dpidmd5:'',macsha1:'',macmd5:'',
+   geo:{lat:19.076,lon:72.8777,type:2,country:'IND',region:'MH',city:'Mumbai',zip:'400001',utcoffset:330},
+   ext:{}
+  },
+  user:{
+   id:'test-user-123',buyeruid:'',yob:0,gender:'',
+   keywords:'sports,technology',customdata:'',
+   geo:{country:'IND',region:'MH',city:'Mumbai',zip:'400001'},
+   data:[{id:'segment-provider',name:'segments',segment:[{id:'seg-1',name:'sports'}]}],
+   ext:{consent:'',eids:[{source:'example.com',uids:[{id:'test-user-123',atype:1}]}]}
+  },
+  test:0,at:1,tmax:Number($('timeout').value)||2000,
+  wseat:[],bseat:[],allimps:0,cur:['USD'],
+  bcat:[],badv:[],bapp:[],
+  regs:{coppa:0,ext:{gdpr:0,us_privacy:'1---',gpp:'',gpp_sid:[]}},
+  source:{fd:1,tid:uid(),pchain:'',
+   schain:{complete:1,ver:'1.0',nodes:[{asi:domain,sid:'pub-12345',hp:1,rid:uid(),name:domain,domain:domain}]},
+   ext:{}},
+  ext:{prebid:{targeting:{pricegranularity:{precision:2,ranges:[{min:0,max:5,increment:0.01}]}}}}
+ };
+}
+function ortb2FromFull(){
+ const f=fullOrtb();
+ return {site:f.site,device:f.device,user:f.user,regs:f.regs,source:f.source,bcat:f.bcat,badv:f.badv};
+}
+function mediaTypes(){
+ const [w,h]=$('size').value.split('x').map(Number);
+ if(format==='video'){
+  return {video:{context:'instream',playerSize:[[w,h]],
+    mimes:['video/mp4','application/javascript'],
+    protocols:[2,3,5,6,7,8],minduration:5,maxduration:30,
+    linearity:1,skip:1,playbackmethod:[2,6],placement:1,plcmt:1,api:[1,2,7]}};
+ }
+ return {banner:{sizes:[[w,h],[300,250],[728,90],[320,50]]}};
+}
+function refreshAll(){
+ $('ortb').value=JSON.stringify(fullOrtb(),null,2);
+ $('ortb2').value=JSON.stringify(ortb2FromFull(),null,2);
+ updateGenerated();
+}
+function loadAdapter(){
+ $('params').value=JSON.stringify(ADAPTERS[$('adapter').value].params,null,2);
+ refreshAll();
+}
+$('adapter').onchange=loadAdapter;
+['size','floor','timeout','pageUrl'].forEach(id=>$(id).addEventListener('input',refreshAll));
+$('params').addEventListener('input',updateGenerated);
+
+function updateGenerated(){
+ let params={};try{params=JSON.parse($('params').value)}catch(e){}
+ $('generated').value=
+'<script async src="https://acdn.adnxs.com/prebid/not-for-prod/prebid.js"><\/script>\n<script>\n'+
+'var pbjs=pbjs||{};pbjs.que=pbjs.que||[];\n'+
+'pbjs.que.push(function(){\n'+
+' pbjs.setConfig({bidderTimeout:'+$('timeout').value+',priceGranularity:"medium",\n'+
+'  currency:{adServerCurrency:"USD"},ortb2:'+$('ortb2').value+'});\n'+
+' pbjs.addAdUnits([{code:"div-ad-1",mediaTypes:'+JSON.stringify(mediaTypes())+',\n'+
+'  bids:[{bidder:"'+$('adapter').value+'",params:'+JSON.stringify(params)+'}]}]);\n'+
+' pbjs.requestBids({bidsBackHandler:function(){console.log(pbjs.getHighestCpmBids())}});\n});\n'+
+'<\/script>\n<div id="div-ad-1"></div>';
 }
 
+function showTab(id){
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+ ['params','ortb2','ortb','generated'].forEach(t=>$(t).classList.toggle('active',t===id));
+}
+function setMode(m){
+ mode=m;
+ $('modeAdapter').classList.toggle('active',m==='adapter');
+ $('modeOrtb').classList.toggle('active',m==='ortb');
+ $('adapter').disabled=(m==='ortb');
+ $('pageLabel').textContent=m==='ortb'?'🌐 oRTB Endpoint URL':'🌐 Page URL';
+ if(m==='ortb'&&$('pageUrl').value==='https://example.com/article')$('pageUrl').value='';
+ if(m==='adapter'&&!$('pageUrl').value)$('pageUrl').value='https://example.com/article';
+ showTab(m==='ortb'?'ortb':'params');
+ $('run').textContent=m==='ortb'?'▶ Send oRTB Call':'▶ Run Auction';
+ refreshAll();
+}
+$('modeAdapter').onclick=()=>setMode('adapter');
+$('modeOrtb').onclick=()=>setMode('ortb');
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+document.querySelectorAll('.panelTabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.panelTabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ ['logs','result','request','response'].forEach(id=>$(id).style.display=id===b.dataset.panel?'block':'none');
+});
 
-/* =========================
-   CLEAR
-========================= */
+function addLog(type,text,url){
+ total++;$('total').textContent=total;
+ const d=document.createElement('div');
+ d.className='log '+(type==='ERROR'?'error':type==='OK'?'ok':'ad');
+ d.innerHTML='<span class="time">'+new Date().toLocaleTimeString()+'</span> <span class="tag">'+type+'</span> '+esc(text)+(url?'\n<span class="url">'+esc(url)+'</span>':'');
+ $('logs').appendChild(d);$('logs').scrollTop=$('logs').scrollHeight;
+}
+function showResult(bid,title,rows){
+ $('resultBadge').textContent=bid?'(✅ BID)':'(❌ NO BID)';
+ const c=document.createElement('div');c.className='card '+(bid?'filled':'unfilled');
+ c.innerHTML='<span class="badge '+(bid?'filled':'unfilled')+'">'+(bid?'✅ BID':'❌ NO BID')+' - '+format.toUpperCase()+'</span><h3>'+esc(title)+'</h3><table>'+
+  rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1]??'-')+'</td></tr>').join('')+'</table>';
+ $('resultList').prepend(c);
+ document.querySelector('[data-panel="result"]').click();
+}
+function reset(){
+ $('logs').innerHTML='';total=0;$('total').textContent=0;$('resultBadge').textContent='';
+ $('resultList').innerHTML='<div class="empty">No result yet</div>';
+ $('request').textContent='No request yet';$('response').textContent='No response yet';
+}
+$('clear').onclick=()=>{reset();addLog('SYS','Cleared');};
 
-function clearTool() {
+window.addEventListener('message',e=>{
+ if(!e.data||e.data.source!=='prebid-tester')return;
+ const d=e.data;
+ if(d.type==='NET'){addLog('NET',d.text,d.url);if(d.body)$('request').textContent=d.text+' '+d.url+'\n\n'+d.body;}
+ if(d.type==='ERROR')addLog('ERROR',d.text);
+ if(d.type==='BID'){
+  addLog('OK','BID '+d.bidder+' $'+Number(d.cpm).toFixed(2));
+  $('response').textContent=JSON.stringify(d,null,2);
+  showResult(true,d.bidder+' bid',[['Format',format],['CPM','$'+Number(d.cpm).toFixed(4)],
+   ['Size',d.width+'x'+d.height],['Media Type',d.mediaType],['Ad ID',d.adId],
+   ['Creative ID',d.creativeId],['hb_pb',d.hb_pb],['VAST URL',d.vastUrl],
+   ['Response ms',d.timeToRespond]]);
+ }
+ if(d.type==='NOBID'){addLog('ERROR','NO BID '+d.bidder);
+  showResult(false,d.bidder+' no-bid',[['Format',format],['Bidder',d.bidder],['Reason','No bid / timeout / floor']]);}
+ if(d.type==='AUCTION_END')addLog('SYS','Auction ended, winning bids: '+d.count);
+});
 
-    document.getElementById("configInput").value = "";
+function runAdapter(){
+ let params,ortb2;
+ try{params=JSON.parse($('params').value)}catch(e){alert('Bidder Params JSON is invalid');return;}
+ try{ortb2=JSON.parse($('ortb2').value)}catch(e){alert('ortb2 JSON is invalid');return;}
+ const [w,h]=$('size').value.split('x').map(Number);
+ const cfg={bidder:$('adapter').value,params:params,ortb2:ortb2,
+   mediaTypes:mediaTypes(),format:format,w:w,h:h,
+   timeout:Number($('timeout').value)};
+ $('request').textContent='FULL oRTB EQUIVALENT ('+format.toUpperCase()+'):\n'+$('ortb').value;
+ addLog('SYS','Running Prebid '+format+': '+cfg.bidder+' '+w+'x'+h);
 
-    document.getElementById("results").style.display = "none";
-
-    document.getElementById("issues").innerHTML = "";
-
-    document.getElementById("adUnitTable").innerHTML = "";
-
+ $('preview').srcdoc=
+'<!DOCTYPE html><html><head><meta charset="UTF-8"><script>'+
+'const send=d=>parent.postMessage({source:"prebid-tester",...d},"*");'+
+'const oF=window.fetch;window.fetch=function(u,o){send({type:"NET",text:"FETCH "+((o&&o.method)||"GET"),url:String((u&&u.url)||u),body:o&&o.body?String(o.body).slice(0,8000):""});return oF.apply(this,arguments)};'+
+'const oO=XMLHttpRequest.prototype.open,oS=XMLHttpRequest.prototype.send;'+
+'XMLHttpRequest.prototype.open=function(m,u){this.__m=m;this.__u=u;return oO.apply(this,arguments)};'+
+'XMLHttpRequest.prototype.send=function(b){send({type:"NET",text:"XHR "+this.__m,url:String(this.__u),body:b?String(b).slice(0,8000):""});return oS.apply(this,arguments)};'+
+'window.onerror=function(m){send({type:"ERROR",text:String(m)})};'+
+'<\/script>'+
+'<script async src="https://acdn.adnxs.com/prebid/not-for-prod/prebid.js"><\/script>'+
+'</head><body style="font-family:Arial;padding:20px;background:#111;color:#fff">'+
+'<h3>Prebid '+format+' Test - '+cfg.bidder+'</h3>'+
+'<div id="div-ad-1" style="width:'+w+'px;max-width:100%;height:'+h+'px;border:2px dashed #8b5cf6;margin:20px auto;background:#000"></div><script>'+
+'var CFG='+JSON.stringify(cfg)+';var pbjs=pbjs||{};pbjs.que=pbjs.que||[];'+
+'pbjs.que.push(function(){try{'+
+'pbjs.setConfig({bidderTimeout:CFG.timeout,priceGranularity:"medium",currency:{adServerCurrency:"USD"},'+
+'consentManagement:{gdpr:{cmpApi:"iab",timeout:1000,defaultGdprScope:true},usp:{cmpApi:"iab",timeout:1000}},'+
+'userSync:{syncDelay:3000,userIds:[{name:"sharedId",storage:{type:"cookie",name:"_sharedid",expires:365}}]},'+
+'ortb2:CFG.ortb2});'+
+'pbjs.addAdUnits([{code:"div-ad-1",mediaTypes:CFG.mediaTypes,bids:[{bidder:CFG.bidder,params:CFG.params}]}]);'+
+'pbjs.onEvent("bidResponse",function(b){'+
+'send({type:"BID",bidder:b.bidderCode,cpm:b.cpm,width:b.width,height:b.height,mediaType:b.mediaType,adId:b.adId,creativeId:b.creativeId,timeToRespond:b.timeToRespond,vastUrl:b.vastUrl||"",hb_pb:(b.adserverTargeting||{}).hb_pb});'+
+'if(CFG.format==="video"&&b.vastXml){document.getElementById("div-ad-1").innerHTML="<pre style=\\"white-space:pre-wrap;font-size:11px\\">VAST received, check Response tab</pre>";}'+
+'else{try{pbjs.renderAd(document.getElementById("div-ad-1"),b.adId)}catch(e){}}'+
+'});'+
+'pbjs.onEvent("noBid",function(b){send({type:"NOBID",bidder:b.bidder})});'+
+'pbjs.requestBids({timeout:CFG.timeout,bidsBackHandler:function(){var all=pbjs.getHighestCpmBids();send({type:"AUCTION_END",count:all.length});if(!all.length)send({type:"NOBID",bidder:CFG.bidder});}});'+
+'}catch(e){send({type:"ERROR",text:e.message})}});'+
+'setTimeout(function(){if(!window.pbjs||!pbjs.requestBids)send({type:"ERROR",text:"Prebid.js did not load or adapter not in build"})},6000);'+
+'<\/script></body></html>';
 }
 
-
-/* =========================
-   EXTRACT CONFIGURATION
-========================= */
-
-function extractConfiguration(input) {
-
-    let text = input.trim();
-
-    if (!text) {
-        throw new Error(
-            "Please paste a Prebid.js configuration."
-        );
-    }
-
-
-    /*
-       First try to find a JSON array.
-    */
-
-    const arrayMatch =
-        text.match(
-            /\[\s*\{[\s\S]*\}\s*\]/
-        );
-
-
-    if (arrayMatch) {
-
-        try {
-
-            const parsed =
-                JSON.parse(arrayMatch[0]);
-
-            if (Array.isArray(parsed)) {
-                return parsed;
-            }
-
-        } catch (e) {}
-
-    }
-
-
-    /*
-       Try JSON directly.
-    */
-
-    try {
-
-        const parsed =
-            JSON.parse(text);
-
-        if (Array.isArray(parsed)) {
-            return parsed;
-        }
-
-
-        if (
-            parsed &&
-            Array.isArray(parsed.adUnits)
-        ) {
-            return parsed.adUnits;
-        }
-
-
-        if (
-            parsed &&
-            Array.isArray(parsed.adUnits)
-        ) {
-            return parsed.adUnits;
-        }
-
-    } catch (e) {}
-
-
-    /*
-       Convert common JavaScript
-       configuration into JSON-like
-       syntax.
-    */
-
-    let normalized = text;
-
-
-    normalized =
-        normalized
-            .replace(
-                /\/\*[\s\S]*?\*\//g,
-                ""
-            )
-            .replace(
-                /\/\/.*$/gm,
-                ""
-            );
-
-
-    /*
-       Extract content inside
-       pbjs.addAdUnits(...)
-    */
-
-    const addUnitsMatch =
-        normalized.match(
-            /pbjs\.addAdUnits\s*\(\s*([\s\S]*?)\s*\)\s*;?\s*$/
-        );
-
-
-    if (addUnitsMatch) {
-
-        normalized =
-            addUnitsMatch[1].trim();
-
-    }
-
-
-    /*
-       Try JSON5-like conversion.
-    */
-
-    let converted =
-        normalized
-            .replace(
-                /([{,]\s*)([A-Za-z_$][\w$]*)\s*:/g,
-                '$1"$2":'
-            )
-            .replace(
-                /'/g,
-                '"'
-            )
-            .replace(
-                /,\s*([}\]])/g,
-                '$1'
-            );
-
-
-    try {
-
-        const parsed =
-            JSON.parse(converted);
-
-        if (Array.isArray(parsed)) {
-            return parsed;
-        }
-
-    } catch (e) {}
-
-
-    /*
-       Last attempt:
-       Extract individual ad unit objects.
-    */
-
-    const objects = [];
-
-    const objectRegex =
-        /\{[\s\S]*?\}(?=\s*,|\s*\])/g;
-
-    const matches =
-        normalized.match(objectRegex);
-
-
-    if (matches) {
-
-        matches.forEach((item) => {
-
-            let obj =
-                item
-                    .replace(
-                        /([{,]\s*)([A-Za-z_$][\w$]*)\s*:/g,
-                        '$1"$2":'
-                    )
-                    .replace(
-                        /'/g,
-                        '"'
-                    )
-                    .replace(
-                        /,\s*([}\]])/g,
-                        '$1'
-                    );
-
-            try {
-
-                objects.push(
-                    JSON.parse(obj)
-                );
-
-            } catch (e) {}
-
-        });
-
-    }
-
-
-    if (objects.length > 0) {
-        return objects;
-    }
-
-
-    throw new Error(
-        "The configuration could not be parsed. Try using JSON or a standard pbjs.addAdUnits([...]) configuration."
-    );
-
+async function runOrtb(){
+ const endpoint=$('pageUrl').value.trim();
+ if(!endpoint){alert('Enter oRTB Endpoint URL');return;}
+ let body;try{body=JSON.parse($('ortb').value)}catch(e){alert('oRTB JSON is invalid');return;}
+ $('request').textContent='POST '+endpoint+'\n\n'+JSON.stringify(body,null,2);
+ addLog('FETCH','POST full '+format+' oRTB',endpoint);
+ const t0=performance.now();
+ try{
+  const res=await fetch(endpoint,{method:'POST',
+   headers:{'Content-Type':'application/json','x-openrtb-version':'2.5'},
+   body:JSON.stringify(body)});
+  const text=await res.text(),ms=Math.round(performance.now()-t0);
+  addLog(res.ok?'OK':'ERROR','HTTP '+res.status+' in '+ms+'ms, '+text.length+' bytes');
+  $('response').textContent=text||'(empty body - 204 No Bid)';
+  if(res.status===204||!text){showResult(false,'oRTB No Bid (204)',[['Format',format],['Endpoint',endpoint],['Time',ms+'ms']]);return;}
+  const json=JSON.parse(text);
+  const bids=(json.seatbid||[]).flatMap(s=>(s.bid||[]).map(b=>Object.assign({},b,{seat:s.seat})));
+  if(!bids.length){showResult(false,'oRTB Empty seatbid',[['Format',format],['Endpoint',endpoint],['Time',ms+'ms']]);return;}
+  bids.sort((a,b)=>b.price-a.price);const b=bids[0];
+  showResult(true,'oRTB Bid $'+Number(b.price).toFixed(4),
+   [['Format',format],['Price','$'+b.price],['Seat',b.seat],['Bid ID',b.id],
+    ['Imp ID',b.impid],['Creative ID',b.crid],['Campaign ID',b.cid],
+    ['Adomain',(b.adomain||[]).join(', ')],['Size',(b.w||'-')+'x'+(b.h||'-')],
+    ['Total Bids',bids.length],['Time',ms+'ms']]);
+  if(b.adm&&format==='display')
+   $('preview').srcdoc='<!DOCTYPE html><body style="margin:0;text-align:center">'+b.adm+'</body>';
+  if(b.adm&&format==='video')
+   $('preview').srcdoc='<!DOCTYPE html><body style="font-family:Arial;padding:16px"><h3>VAST XML Received</h3><pre style="white-space:pre-wrap;font-size:11px">'+esc(b.adm)+'</pre></body>';
+ }catch(e){
+  addLog('ERROR','oRTB failed / CORS: '+e.message);
+  showResult(false,'CORS / Network Error',[['Format',format],['Endpoint',endpoint],['Error',e.message]]);
+ }
 }
+$('run').onclick=()=>{reset();refreshAll();if(mode==='ortb')runOrtb();else runAdapter();};
 
-
-/* =========================
-   MAIN CHECKER
-========================= */
-
-function checkConfiguration() {
-
-    const input =
-        document.getElementById(
-            "configInput"
-        ).value;
-
-
-    const results =
-        document.getElementById(
-            "results"
-        );
-
-
-    results.style.display =
-        "block";
-
-
-    const issuesContainer =
-        document.getElementById(
-            "issues"
-        );
-
-
-    issuesContainer.innerHTML = "";
-
-
-    let adUnits;
-
-
-    try {
-
-        adUnits =
-            extractConfiguration(input);
-
-    } catch (error) {
-
-        document.getElementById(
-            "status"
-        ).className =
-            "status-box status-error";
-
-
-        document.getElementById(
-            "status"
-        ).textContent =
-            "❌ Configuration Error: " +
-            error.message;
-
-
-        document.getElementById(
-            "adUnitCount"
-        ).textContent = "0";
-
-
-        document.getElementById(
-            "bidCount"
-        ).textContent = "0";
-
-
-        document.getElementById(
-            "bidderCount"
-        ).textContent = "0";
-
-
-        document.getElementById(
-            "issueCount"
-        ).textContent = "1";
-
-
-        return;
-
-    }
-
-
-    const issues = [];
-
-    const bidders = new Set();
-
-    let bidCount = 0;
-
-
-    /*
-       No ad units
-    */
-
-    if (
-        !Array.isArray(adUnits) ||
-        adUnits.length === 0
-    ) {
-
-        issues.push({
-            type: "error",
-            title: "No ad units found",
-            description:
-                "The configuration does not contain any recognizable Prebid.js ad units."
-        });
-
-    }
-
-
-    const codes = new Set();
-
-
-    /*
-       Validate each ad unit
-    */
-
-    adUnits.forEach(
-        (adUnit, index) => {
-
-            if (
-                !adUnit ||
-                typeof adUnit !== "object"
-            ) {
-
-                issues.push({
-                    type: "error",
-                    title:
-                        "Invalid ad unit #" +
-                        (index + 1),
-
-                    description:
-                        "The ad unit must be a JavaScript object."
-                });
-
-                return;
-
-            }
-
-
-            /*
-               CODE
-            */
-
-            if (!adUnit.code) {
-
-                issues.push({
-                    type: "error",
-                    title:
-                        "Missing ad unit code",
-
-                    description:
-                        "Ad unit #" +
-                        (index + 1) +
-                        " does not contain a code property."
-                });
-
-            } else {
-
-                if (
-                    codes.has(
-                        String(adUnit.code)
-                    )
-                ) {
-
-                    issues.push({
-                        type: "warning",
-                        title:
-                            "Duplicate ad unit code",
-
-                        description:
-                            "The code '" +
-                            adUnit.code +
-                            "' appears more than once."
-                    });
-
-                }
-
-                codes.add(
-                    String(adUnit.code)
-                );
-
-            }
-
-
-            /*
-               MEDIA TYPES
-            */
-
-            if (
-                !adUnit.mediaTypes ||
-                typeof adUnit.mediaTypes !== "object"
-            ) {
-
-                issues.push({
-                    type: "error",
-                    title:
-                        "Missing mediaTypes",
-
-                    description:
-                        "Ad unit " +
-                        (adUnit.code ||
-                            "#" + (index + 1)) +
-                        " does not contain a mediaTypes object."
-                });
-
-            } else {
-
-                const mediaTypes =
-                    Object.keys(
-                        adUnit.mediaTypes
-                    );
-
-
-                if (
-                    mediaTypes.length === 0
-                ) {
-
-                    issues.push({
-                        type: "warning",
-                        title:
-                            "Empty mediaTypes",
-
-                        description:
-                            "No banner, video or native media type was found."
-                    });
-
-                }
-
-
-                /*
-                   BANNER
-                */
-
-                if (
-                    adUnit.mediaTypes.banner
-                ) {
-
-                    const banner =
-                        adUnit.mediaTypes.banner;
-
-
-                    if (
-                        !banner.sizes ||
-                        !Array.isArray(
-                            banner.sizes
-                        ) ||
-                        banner.sizes.length === 0
-                    ) {
-
-                        issues.push({
-                            type: "warning",
-                            title:
-                                "Banner sizes missing",
-
-                            description:
-                                "The banner media type does not contain a sizes array."
-                        });
-
-                    }
-
-                }
-
-
-                /*
-                   VIDEO
-                */
-
-                if (
-                    adUnit.mediaTypes.video
-                ) {
-
-                    const video =
-                        adUnit.mediaTypes.video;
-
-
-                    if (
-                        !video.context
-                    ) {
-
-                        issues.push({
-                            type: "warning",
-                            title:
-                                "Video context missing",
-
-                            description:
-                                "Video media type does not specify a context such as instream or outstream."
-                        });
-
-                    }
-
-                }
-
-
-                /*
-                   NATIVE
-                */
-
-                if (
-                    adUnit.mediaTypes.native
-                ) {
-
-                    if (
-                        typeof
-                        adUnit.mediaTypes.native
-                        !== "object"
-                    ) {
-
-                        issues.push({
-                            type: "warning",
-                            title:
-                                "Native configuration",
-
-                            description:
-                                "Native media type should contain a valid configuration object."
-                        });
-
-                    }
-
-                }
-
-            }
-
-
-            /*
-               BIDS
-            */
-
-            if (
-                !Array.isArray(
-                    adUnit.bids
-                )
-            ) {
-
-                issues.push({
-                    type: "error",
-                    title:
-                        "Missing bids",
-
-                    description:
-                        "Ad unit " +
-                        (adUnit.code ||
-                            "#" + (index + 1)) +
-                        " does not contain a bids array."
-                });
-
-            } else if (
-                adUnit.bids.length === 0
-            ) {
-
-                issues.push({
-                    type: "warning",
-                    title:
-                        "No bidders configured",
-
-                    description:
-                        "This ad unit contains an empty bids array."
-                });
-
-            } else {
-
-                adUnit.bids.forEach(
-                    (bid, bidIndex) => {
-
-                        bidCount++;
-
-
-                        if (
-                            !bid ||
-                            typeof bid !== "object"
-                        ) {
-
-                            issues.push({
-                                type: "error",
-                                title:
-                                    "Invalid bid",
-
-                                description:
-                                    "Ad unit " +
-                                    (adUnit.code ||
-                                        "#" + (index + 1)) +
-                                    " contains an invalid bid at position " +
-                                    (bidIndex + 1) +
-                                    "."
-                            });
-
-                            return;
-
-                        }
-
-
-                        if (
-                            !bid.bidder
-                        ) {
-
-                            issues.push({
-                                type: "error",
-                                title:
-                                    "Bidder name missing",
-
-                                description:
-                                    "A bid configuration does not specify a bidder."
-                            });
-
-                        } else {
-
-                            bidders.add(
-                                String(
-                                    bid.bidder
-                                )
-                            );
-
-                        }
-
-
-                        if (
-                            !bid.params ||
-                            typeof bid.params !== "object"
-                        ) {
-
-                            issues.push({
-                                type: "warning",
-                                title:
-                                    "Bidder parameters missing",
-
-                                description:
-                                    "Bidder '" +
-                                    (
-                                        bid.bidder ||
-                                        "unknown"
-                                    ) +
-                                    "' does not contain a params object."
-                            });
-
-                        }
-
-                    }
-                );
-
-            }
-
-        }
-    );
-
-
-    /*
-       Display summary
-    */
-
-    document.getElementById(
-        "adUnitCount"
-    ).textContent =
-        adUnits.length;
-
-
-    document.getElementById(
-        "bidCount"
-    ).textContent =
-        bidCount;
-
-
-    document.getElementById(
-        "bidderCount"
-    ).textContent =
-        bidders.size;
-
-
-    document.getElementById(
-        "issueCount"
-    ).textContent =
-        issues.length;
-
-
-    /*
-       Overall status
-    */
-
-    const status =
-        document.getElementById(
-            "status"
-        );
-
-
-    const errors =
-        issues.filter(
-            issue =>
-                issue.type === "error"
-        ).length;
-
-
-    const warnings =
-        issues.filter(
-            issue =>
-                issue.type === "warning"
-        ).length;
-
-
-    if (
-        errors > 0
-    ) {
-
-        status.className =
-            "status-box status-error";
-
-
-        status.textContent =
-            "❌ Configuration has " +
-            errors +
-            " error(s) and " +
-            warnings +
-            " warning(s).";
-
-    } else if (
-        warnings > 0
-    ) {
-
-        status.className =
-            "status-box status-warning";
-
-
-        status.textContent =
-            "⚠️ Configuration structure looks valid, but " +
-            warnings +
-            " warning(s) should be reviewed.";
-
-    } else {
-
-        status.className =
-            "status-box status-valid";
-
-
-        status.textContent =
-            "✅ No common configuration issues were detected.";
-
-    }
-
-
-    /*
-       Display issues
-    */
-
-    if (
-        issues.length === 0
-    ) {
-
-        issuesContainer.innerHTML = `
-
-            <div class="issue success">
-
-                <div class="issue-title">
-                    Configuration looks good
-                </div>
-
-                <div class="issue-description">
-                    No common structural problems were detected
-                    in the supplied Prebid.js configuration.
-                </div>
-
-            </div>
-
-        `;
-
-    } else {
-
-        issues.forEach(
-            issue => {
-
-                const div =
-                    document.createElement(
-                        "div"
-                    );
-
-
-                div.className =
-                    "issue " +
-                    issue.type;
-
-
-                div.innerHTML = `
-
-                    <div class="issue-title">
-                        ${
-                            issue.type === "error"
-                                ? "❌"
-                                : "⚠️"
-                        }
-                        ${escapeHTML(
-                            issue.title
-                        )}
-                    </div>
-
-                    <div class="issue-description">
-                        ${escapeHTML(
-                            issue.description
-                        )}
-                    </div>
-
-                `;
-
-
-                issuesContainer.appendChild(
-                    div
-                );
-
-            }
-        );
-
-    }
-
-
-    /*
-       Build ad unit table
-    */
-
-    buildAdUnitTable(
-        adUnits
-    );
-
-}
-
-
-/* =========================
-   AD UNIT TABLE
-========================= */
-
-function buildAdUnitTable(
-    adUnits
-) {
-
-    const container =
-        document.getElementById(
-            "adUnitTable"
-        );
-
-
-    if (
-        !adUnits ||
-        adUnits.length === 0
-    ) {
-
-        container.innerHTML = "";
-
-        return;
-
-    }
-
-
-    let html = `
-
-        <h3>
-            Ad Unit Details
-        </h3>
-
-        <table>
-
-            <thead>
-
-                <tr>
-
-                    <th>
-                        Ad Unit
-                    </th>
-
-                    <th>
-                        Media Types
-                    </th>
-
-                    <th>
-                        Bidders
-                    </th>
-
-                    <th>
-                        Status
-                    </th>
-
-                </tr>
-
-            </thead>
-
-            <tbody>
-
-    `;
-
-
-    adUnits.forEach(
-        (adUnit) => {
-
-            const mediaTypes =
-                adUnit.mediaTypes
-                    ? Object.keys(
-                        adUnit.mediaTypes
-                    )
-                    : [];
-
-
-            const bids =
-                Array.isArray(
-                    adUnit.bids
-                )
-                    ? adUnit.bids
-                    : [];
-
-
-            const bidderNames =
-                bids
-                    .map(
-                        bid =>
-                            bid &&
-                            bid.bidder
-                                ? bid.bidder
-                                : "Unknown"
-                    );
-
-
-            const valid =
-                adUnit.code &&
-                mediaTypes.length > 0 &&
-                bids.length > 0 &&
-                bids.every(
-                    bid =>
-                        bid &&
-                        bid.bidder
-                );
-
-
-            html += `
-
-                <tr>
-
-                    <td>
-                        ${escapeHTML(
-                            adUnit.code ||
-                            "Missing"
-                        )}
-                    </td>
-
-                    <td>
-                        ${escapeHTML(
-                            mediaTypes.join(
-                                ", "
-                            ) ||
-                            "None"
-                        )}
-                    </td>
-
-                    <td>
-                        ${escapeHTML(
-                            bidderNames.join(
-                                ", "
-                            ) ||
-                            "None"
-                        )}
-                    </td>
-
-                    <td class="${
-                        valid
-                            ? "good"
-                            : "bad"
-                    }">
-
-                        ${
-                            valid
-                                ? "✓ Looks OK"
-                                : "⚠ Review"
-                        }
-
-                    </td>
-
-                </tr>
-
-            `;
-
-        }
-    );
-
-
-    html += `
-
-            </tbody>
-
-        </table>
-
-    `;
-
-
-    container.innerHTML =
-        html;
-
-}
-
-
-/* =========================
-   HTML SECURITY
-========================= */
-
-function escapeHTML(value) {
-
-    return String(value)
-
-        .replace(
-            /&/g,
-            "&amp;"
-        )
-
-        .replace(
-            /</g,
-            "&lt;"
-        )
-
-        .replace(
-            />/g,
-            "&gt;"
-        )
-
-        .replace(
-            /"/g,
-            "&quot;"
-        )
-
-        .replace(
-            /'/g,
-            "&#039;"
-        );
-
-}
-
+loadSizes();
+loadAdapter();
 </script>
-
-
 </body>
-
 </html>
