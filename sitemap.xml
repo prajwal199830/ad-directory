@@ -1,186 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-    <!-- Main Website -->
-    <url>
-        <loc>https://pubsrate.com/</loc>
-        <changefreq>daily</changefreq>
-        <priority>1.0</priority>
-    </url>
+  <!-- Main -->
+  <url><loc>https://pubsrate.com/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/publisher/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/advertising/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/tools/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/testtag/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/adtech-quiz-hub.html</loc><lastmod>2026-12-24</lastmod></url>
 
-    <!-- Publisher -->
-    <url>
-        <loc>https://pubsrate.com/publisher/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
+  <!-- Tools -->
+  <url><loc>https://pubsrate.com/tools/cpm-calculator.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/tools/ecpm-calculator.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/tools/cpm-ecpm-converter.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/tools/ctr-calculator.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/tools/rpm-calculator.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/tools/fill-rate-calculator.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/tools/viewability-calculator.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/tools/ad-revenue-calculator.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/tools/video-ad-revenue-calculator.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/tools/ad-impression-calculator.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/tools/header-bidding-revenue-estimator.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/tools/header-bidding-timeout-calculator.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/tools/publisher-revenue-comparison.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/tools/ssp-recommendation.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/tools/ad-unit-naming-generator.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/tools/ads-txt-validator.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/tools/sellers-json-lookup.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/tools/seller.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/tools/supplychain-object-checker.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/tools/consent-privacy-guide.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/tools/web-ad-tag-tester.html</loc><lastmod>2026-12-24</lastmod></url>
 
-    <!-- Advertising -->
-    <url>
-        <loc>https://pubsrate.com/advertising/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- Tools Main Page -->
-    <url>
-        <loc>https://pubsrate.com/tools/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <!-- Tag Testing -->
-    <url>
-        <loc>https://pubsrate.com/testtag/</loc>
-        <changefreq>weekly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <!-- Ad Revenue Calculator -->
-    <url>
-        <loc>https://pubsrate.com/tools/ad-revenue-calculator.html</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- Ad Impression Calculator -->
-    <url>
-        <loc>https://pubsrate.com/tools/adimp.html</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- Ads.txt -->
-    <url>
-        <loc>https://pubsrate.com/tools/adstxt.html</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- Ad Unit -->
-    <url>
-        <loc>https://pubsrate.com/tools/adunit.html</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- Consent -->
-    <url>
-        <loc>https://pubsrate.com/tools/consent.html</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- CPM Calculator -->
-    <url>
-        <loc>https://pubsrate.com/tools/cpm-calculator.html</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <!-- CTR Calculator -->
-    <url>
-        <loc>https://pubsrate.com/tools/ctr-calculator.html</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <!-- eCPM Calculator -->
-    <url>
-        <loc>https://pubsrate.com/tools/ecpm-calculator.html</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <!-- eCPM Converter -->
-    <url>
-        <loc>https://pubsrate.com/tools/ecpmconv.html</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- Fill Rate Calculator -->
-    <url>
-        <loc>https://pubsrate.com/tools/fill-rate-calculator.html</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <!-- Header Bidding -->
-    <url>
-        <loc>https://pubsrate.com/tools/hb.html</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- Tools Index -->
-    <url>
-        <loc>https://pubsrate.com/tools/index.html</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-
-    <!-- Publisher Revenue -->
-    <url>
-        <loc>https://pubsrate.com/tools/pubrev.html</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- RPM Calculator -->
-    <url>
-        <loc>https://pubsrate.com/tools/rpm-calculator.html</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <!-- Seller -->
-    <url>
-        <loc>https://pubsrate.com/tools/seller.html</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- Sellers.json Lookup -->
-    <url>
-        <loc>https://pubsrate.com/tools/sellers-json-lookup.html</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- Supply Value -->
-    <url>
-        <loc>https://pubsrate.com/tools/suppval.html</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- Timeout -->
-    <url>
-        <loc>https://pubsrate.com/tools/timeout.html</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- Video Revenue -->
-    <url>
-        <loc>https://pubsrate.com/tools/videorev.html</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- Viewability Calculator -->
-    <url>
-        <loc>https://pubsrate.com/tools/viewability-calculator.html</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <!-- Web Ad Tag Tester -->
-    <url>
-        <loc>https://pubsrate.com/tools/web-ad-tag-tester.html</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
+  <!-- Tag Testing -->
+  <url><loc>https://pubsrate.com/testtag/vast-tag-tester.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/testtag/vmap-validator.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/testtag/ad-request-url-decoder.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/testtag/ad-request-differentiator.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/testtag/prebid-configuration-checker.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/testtag/phone-vs-laptop-ad-request-tester.html</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://pubsrate.com/testtag/html-css-js-runner.html</loc><lastmod>2026-12-24</lastmod></url>
 
 </urlset>
