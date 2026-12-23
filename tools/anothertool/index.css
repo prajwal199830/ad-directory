@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #eef2ff;
+  --bg-soft: #e0e7ff;
+  --surface: #ffffff;
+  --surface-2: #f5f7ff;
+  --surface-3: #eef1ff;
+  --ink: #131a36;
+  --muted: #5b6486;
+  --faint: #8a92b5;
+  --line: #dde3f5;
+  --accent: #4f46e5;
+  --accent-2: #9333ea;
+  --good: #059669;
+  --good-bg: #ecfdf5;
+  --warn: #d97706;
+  --warn-bg: #fffbeb;
+  --bad: #ea580c;
+  --bad-bg: #fff7ed;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --input-bg: #fbfcff;
+  --shadow: 0 18px 45px rgba(49, 46, 129, 0.12);
+}
+
+.theme-dark {
+  --bg: #0a0e24;
+  --bg-soft: #141a3d;
+  --surface: #151b3d;
+  --surface-2: #1a2149;
+  --surface-3: #212a5c;
+  --ink: #eef0ff;
+  --muted: #aab2d8;
+  --faint: #7e88b8;
+  --line: #2a3468;
+  --accent: #818cf8;
+  --accent-2: #c084fc;
+  --good: #34d399;
+  --good-bg: rgba(5, 150, 105, 0.16);
+  --warn: #fbbf24;
+  --warn-bg: rgba(217, 119, 6, 0.16);
+  --bad: #fb923c;
+  --bad-bg: rgba(234, 88, 12, 0.16);
+  --danger: #f87171;
+  --danger-bg: rgba(220, 38, 38, 0.16);
+  --input-bg: #101736;
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+}
+
+.font-display {
+  font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.gradient-text {
+  background: linear-gradient(92deg, #2563eb 0%, #6d28d9 55%, #c026d3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.theme-dark .gradient-text {
+  background: linear-gradient(92deg, #60a5fa 0%, #a78bfa 55%, #e879f9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(560px 280px at 12% -10%, rgba(37, 99, 235, 0.22), transparent 65%),
+    radial-gradient(560px 300px at 88% -20%, rgba(147, 51, 234, 0.24), transparent 65%);
+}
+
+.theme-dark .hero-glow {
+  background:
+    radial-gradient(560px 280px at 12% -10%, rgba(37, 99, 235, 0.32), transparent 65%),
+    radial-gradient(560px 300px at 88% -20%, rgba(147, 51, 234, 0.34), transparent 65%);
+}
+
+.card-shadow {
+  box-shadow: var(--shadow);
+}
+
+.gauge-ring {
+  transition: stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.4s ease;
+}
+
+.meter-marker {
+  transition: left 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.rise-in {
+  animation: rise-in 0.45s ease both;
+}
+
+input, textarea, button {
+  font: inherit;
+}
